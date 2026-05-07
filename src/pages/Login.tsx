@@ -6,6 +6,7 @@ export function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -13,13 +14,14 @@ export function Login() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
 
     const success = await login(username, password);
 
     if (success) {
       navigate('/services');
     } else {
-      alert("Invalid username or password.");
+      setError("Invalid username or password.");
     }
     setLoading(false);
   };
@@ -33,6 +35,13 @@ export function Login() {
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-6">
+
+          {error && (
+            <div className="p-3 bg-red-500/10 border border-red-500/50 text-red-400 text-sm rounded-lg">
+              {error}
+            </div>
+          )}
+
           <div className="flex flex-col gap-2">
             <label htmlFor="username-input" className="text-sm font-semibold text-slate-300">
               USERNAME:
