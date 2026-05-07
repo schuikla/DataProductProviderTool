@@ -33,7 +33,7 @@ export default function App() {
 }
 
 export function ProtectedRoute() {
-  const { isLoggedIn, isLoading } = useAuth();
+  const { user, isLoading } = useAuth();
 
   if (isLoading) {
     return (
@@ -46,5 +46,5 @@ export function ProtectedRoute() {
     );
   }
 
-  return isLoggedIn ? <Outlet /> : <Navigate to="/login" replace />;
+  return user ? <Outlet /> : <Navigate to="/login" replace />;
 }

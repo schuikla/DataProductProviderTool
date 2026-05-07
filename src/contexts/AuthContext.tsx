@@ -1,7 +1,11 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
+interface User {
+  username: string;
+}
+
 interface AuthContextType {
-  isLoggedIn: boolean;
+  user: User | null;
   isLoading: boolean;
   login: (user: string, pass: string) => Promise<boolean>;
   logout: () => void;
@@ -10,29 +14,32 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const STORAGE_TOKEN = '@dp-management-platform:auth_token';
+const STORAGE_USER = '@dp-management-platform:user';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+const [user, setUser] = useState<User | null>(null);  
+const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const token = getStoredToken();
-    
-    if (token) {
-      setIsLoggedIn(true);
+    const storedUser = getStoredUser();
+
+    if (token && storedUser) {
+      setUser(storedUser);
     }
     
     setIsLoading(false);
   }, []);
 
   const login = async (user: string, pass: string): Promise<boolean> => {
-    await new Promise((resolve) => setTimeout(resolve, 800));
-
     if (user === 'admin' && pass === '123456') {
       const mockToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjMiLCJpYXQiOjE1MTYyMzkwMjJ9.mocksignature"; 
-      
+      const mockUser: User = { username: 'admin' };
+
+      localStorage.setItem(STORAGE_USER, JSON.stringify(mockUser));
       localStorage.setItem(STORAGE_TOKEN, mockToken);
-      setIsLoggedIn(true);
+      
+      setUser(mockUser);
       return true;
     }
     return false;
@@ -40,11 +47,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     localStorage.removeItem(STORAGE_TOKEN);
-    setIsLoggedIn(false);
+    localStorage.removeItem(STORAGE_USER);
+    setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
@@ -58,4 +66,9 @@ export const useAuth = () => {
 
 function getStoredToken() {
   return localStorage.getItem(STORAGE_TOKEN);
+}
+
+function getStoredUser() {
+  const storedUser = localStorage.getItem(STORAGE_USER);
+  return storedUser ? JSON.parse(storedUser) : null;
 }
