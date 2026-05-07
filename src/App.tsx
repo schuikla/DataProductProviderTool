@@ -38,7 +38,7 @@ export default function App() {
             />
 
             <Route 
-              path="/services/data-marketplace/DP-Admin" 
+              path="/services/data-marketplace/DP-admin" 
               element={
                 isLoggedIn ? <DataProductAdminTool /> : <Navigate to="/login" />
               } 

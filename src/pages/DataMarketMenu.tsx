@@ -6,7 +6,7 @@ export const AVAILABLE_SERVICES: MenuOptionType[] = [
         id: 'data-product-admin-tool',
         title: 'Data Product Admin Tool',
         description: 'Manage your data products.',
-        to: '/services/data-marketplace/DP-Admin',
+        to: '/services/data-marketplace/DP-admin',
     },
     {
         id: 'data-shop',
