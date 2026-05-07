@@ -1,0 +1,65 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+export function Login({ onLogin }: { onLogin: () => void; }) {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+
+  const handleSubmit = () => {
+    if (username && password) {
+      onLogin();
+      navigate('/services');
+    }
+  };
+
+  return (
+    <div className="flex-1 flex items-center justify-center p-4">
+      <div className="relative w-full max-w-md p-8 bg-slate-900 border border-slate-700 rounded-xl shadow-xl">
+
+        <div className="absolute -top-3 left-6 bg-blue-600 text-white px-3 py-1 text-xs font-bold rounded shadow-sm">
+          LOGIN
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="username-input" className="text-sm font-semibold text-slate-300">
+              USERNAME:
+            </label>
+            <input
+              id="username-input"
+              type="text"
+              required
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="username"
+              className="px-4 py-2 text-slate-100 bg-slate-800 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="password-input" className="text-sm font-semibold text-slate-300">
+              PASSWORD:
+            </label>
+            <input
+              id="password-input"
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="********"
+              className="px-4 py-2 text-slate-100 bg-slate-800 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="self-center mt-2 px-8 py-2.5 font-bold text-white bg-blue-600 rounded-full hover:bg-blue-500 transition-colors"
+          >
+            LOGIN
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
