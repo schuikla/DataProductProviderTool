@@ -1,16 +1,27 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 
-export function Login({ onLogin }: { onLogin: () => void; }) {
+export function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = () => {
-    if (username && password) {
-      onLogin();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const success = await login(username, password);
+
+    if (success) {
       navigate('/services');
+    } else {
+      alert("Invalid username or password.");
     }
+    setLoading(false);
   };
 
   return (
@@ -54,6 +65,7 @@ export function Login({ onLogin }: { onLogin: () => void; }) {
 
           <button
             type="submit"
+            disabled={loading}
             className="self-center mt-2 px-8 py-2.5 font-bold text-white bg-blue-600 rounded-full hover:bg-blue-500 transition-colors"
           >
             LOGIN
