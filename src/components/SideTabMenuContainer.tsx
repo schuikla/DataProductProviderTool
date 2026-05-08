@@ -1,6 +1,7 @@
 import { useEffect, useState, type JSX } from "react";
+import type { SideTabType } from "../types/SideTabType";
 
-export function SideTabMenuContainer({ SideTabs }: { SideTabs: { id: string; label: string; component: () => JSX.Element }[]; }) {
+export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; }) {
     const [activeSideTab, setActiveSideTab] = useState(SideTabs[0].id);
 
     useEffect(() => {

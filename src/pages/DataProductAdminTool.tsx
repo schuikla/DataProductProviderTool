@@ -1,19 +1,20 @@
 import { useState } from 'react';
 import { SideTabMenuContainer } from '../components/SideTabMenuContainer';
 import { OperationTabContent } from '../components/OperationTabContent';
+import type { SideTabType } from '../types/SideTabType';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
     { id: 'build-your-data-product', label: 'Build Your Own Data Product' },
 ];
 
-const SIDE_TABS_MY_DP = [
+const SIDE_TABS_MY_DP: SideTabType[] = [
     { id: 'operation', label: 'Operation', component: () => <OperationTabContent /> },
     { id: 'maintenance', label: 'Maintenance', component: () => <div>Maintenance Content</div> },
     { id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div> },
 ];
 
-const SIDE_TABS_BUILD_DP = [
+const SIDE_TABS_BUILD_DP: SideTabType[] = [
     { id: 'invention', label: 'Invention', component: () => <div>Invention Content</div> },
     { id: 'design', label: 'Design', component: () => <div>Design Content</div> },
     { id: 'implementation', label: 'Implementation', component: () => <div>Implementation Content</div> },
