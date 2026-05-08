@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SideTabMenuContainer } from '../components/SideTabMenuContainer';
+import { OperationTabContent } from '../components/OperationTabContent';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -7,7 +8,7 @@ const MAIN_TABS = [
 ];
 
 const SIDE_TABS_MY_DP = [
-    { id: 'operation', label: 'Operation', component: () => <div>Operation Content</div> },
+    { id: 'operation', label: 'Operation', component: () => <OperationTabContent /> },
     { id: 'maintenance', label: 'Maintenance', component: () => <div>Maintenance Content</div> },
     { id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div> },
 ];
@@ -24,7 +25,7 @@ export function DataProductAdminTool() {
 
     return (
         <div className="flex-1 p-8 bg-gray-950 text-slate-100 min-h-screen">
-            <div className="max-w-6xl mx-auto">
+            <div className="max-w-full mx-auto">
 
                 {/* Main Tabs Menu */}
                 <div className="flex items-end gap-1">
