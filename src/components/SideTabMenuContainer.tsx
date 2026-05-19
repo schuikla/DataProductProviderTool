@@ -1,39 +1,75 @@
-import { useEffect, useState, type JSX } from "react";
+import { useEffect, useState } from "react";
 import type { SideTabType } from "../types/SideTabType";
 
 export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; }) {
-    const [activeSideTab, setActiveSideTab] = useState(SideTabs[0].id);
-
+    const [activeMainTabId, setActiveMainTabId] = useState(SideTabs[0]?.id);
+    
+    const [activeSubTabId, setActiveSubTabId] = useState<string | null>(null);
+    
     useEffect(() => {
-        setActiveSideTab(SideTabs[0].id);
+        setActiveMainTabId(SideTabs[0].id);
     }, [SideTabs]);
-    const activeTab = SideTabs.find((t) => t.id === activeSideTab);
+
+    const activeMainTab = SideTabs.find((t) => t.id === activeMainTabId);
+    const activeSubTab = activeMainTab?.subTabs?.find((s) => s.id === activeSubTabId);
+
+    const handleMainTabClick = (tabId: string) => {
+        setActiveMainTabId(tabId);
+        setActiveSubTabId(null); 
+    };
+
+    const handleSubTabClick = (subTabId: string) => {
+        setActiveSubTabId(subTabId);
+    };
+
+    const getButtonClass = (isActive: boolean) =>
+        `w-full text-left px-4 py-2 text-sm rounded transition-colors border ${
+            isActive
+                ? "bg-blue-500 border-blue-500 text-white font-semibold"
+                : "bg-transparent border-slate-600 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+        }`;
 
     return (
         <>
             <div className="w-56 border-r-4 border-blue-500 p-4 flex flex-col gap-2">
-                {SideTabs.map((sideTab) => {
-                    const isActive = activeSideTab === sideTab.id;
+                {SideTabs.map((mainTab) => {
+                    const isMainActive = activeMainTabId === mainTab.id && activeSubTabId === null;
+
                     return (
-                        <button
-                            key={sideTab.id}
-                            onClick={() => setActiveSideTab(sideTab.id)}
-                            className={`w-full text-left px-4 py-2 text-sm rounded transition-colors border ${isActive
-                                ? 'bg-blue-500 border-blue-500 text-white font-semibold'
-                                : 'bg-transparent border-slate-600 text-slate-400 hover:bg-slate-800 hover:text-slate-200'
-                                }`}
-                        >
-                            {sideTab.label}
-                        </button>
+                        <div key={mainTab.id}>
+                            <button
+                                onClick={() => handleMainTabClick(mainTab.id)}
+                                className={getButtonClass(isMainActive)}
+                            >
+                                {mainTab.label}
+                            </button>
+
+                            {mainTab.subTabs && mainTab.subTabs.length > 0 && (
+                                <div className="ml-4 mt-2 space-y-2">
+                                    {mainTab.subTabs.map((subTab) => (
+                                        <button
+                                            key={subTab.id}
+                                            onClick={() => handleSubTabClick(subTab.id)}
+                                            className={getButtonClass(activeSubTabId === subTab.id)}
+                                        >
+                                            {subTab.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                     );
                 })}
             </div>
 
             <div className="flex-1 p-8">
                 <h2 className="text-2xl font-bold text-slate-100 mb-6 border-b border-slate-800 pb-4">
-                    {activeTab?.label}
+                    {activeSubTab ? `${activeMainTab?.label} -> ${activeSubTab.label}` : activeMainTab?.label}
                 </h2>
-                {activeTab?.component()}
+                
+                {activeSubTab?.component
+                    ? activeSubTab.component()
+                    : activeMainTab?.component && activeMainTab.component()}
             </div>
         </>
     );
