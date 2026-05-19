@@ -10,6 +10,8 @@ function StatusToColor(status: string) {
     const STATUS_COLORS: Record<string, string> = {
         'Pending': 'bg-amber-500/10 text-amber-500 border border-amber-500/20',
         'Answered': 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20',
+        'Accepted': 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20',
+        'Rejected': 'bg-rose-500/10 text-rose-500 border border-rose-500/20',
         'Draft': 'bg-blue-500/10 text-blue-500 border border-blue-500/20',
     };
     return STATUS_COLORS[status] || 'bg-gray-500/10 text-gray-500 border border-gray-500/20';
