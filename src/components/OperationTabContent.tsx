@@ -1,8 +1,12 @@
 import { useState } from "react";
-import { GeneralDataProductStartRating } from "../mocks/DataProductRatings";
+import { monitoringMock } from "../mocks/monitoringMock";
 import { StarRating } from "./StarRating";
 import { MetricCard } from "./MetricCard";
 import { InfoIcon } from "./InfoIcon";
+import type { Metric, MonitoringData, Period } from "../types/MetricsType";
+import { DropDownFilter } from "./DropDownFilter";
+
+const FILTER_OPTIONS = monitoringMock ? Object.keys(monitoringMock).filter((key) => key !== 'General').concat(['All']) : [];
 
 export function OperationTabContent() {
     return (
@@ -14,12 +18,23 @@ export function OperationTabContent() {
 }
 
 export function MonitoringContent() {
-    const [metricTimeFilter, setMetricTimeFilter] = useState("Today");
+    const [filter, setFilter] = useState("All");
+    const [metricTimeFilter, setMetricTimeFilter] = useState<Period>("today");
 
-    const rating = GeneralDataProductStartRating.rating;
+    const generalMetrics = getGeneralMetrics(
+    monitoringMock,
+    metricTimeFilter,
+    );
+
+    const metrics = filter === 'All' ? generalMetrics : monitoringMock[filter][metricTimeFilter];
+    const rating = metrics?.consumerRating;
+    const availability = metrics?.availability;
+    const upstreamAvailability = metrics?.upstreamAvailability;
 
     return (
         <div className="w-full h-full xl:w-[600px] 2xl:w-[700px] flex flex-col">
+            <DropDownFilter options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
+            
             <div className="flex items-center gap-3 mb-8">
                 <span className="text-slate-200 text-md">Consumer Rating:</span>
                 {rating !== undefined && <StarRating rating={rating} />}
@@ -31,23 +46,57 @@ export function MonitoringContent() {
                 <div className="w-32">
                     <select
                         value={metricTimeFilter}
-                        onChange={(e) => setMetricTimeFilter(e.target.value)}
+                        onChange={(e) => setMetricTimeFilter(e.target.value as Period)}
                         className="w-full bg-slate-900 border border-slate-600 text-slate-200 text-sm rounded px-3 py-1 focus:outline-none focus:border-blue-500"
                     >
-                        <option value="Today">Today</option>
-                        <option value="Week">Week</option>
-                        <option value="Month">Month</option>
-                        <option value="Year">Year</option>
+                        <option value="today">Today</option>
+                        <option value="week">Week</option>
+                        <option value="month">Month</option>
+                        <option value="year">Year</option>
                     </select>
                 </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-                <MetricCard title="Availability of my data product" percentage={80} type="success" />
-                <MetricCard title="Availability of data products used by my data product" percentage={35} type="danger" />
-                <MetricCard title="Other metrics" percentage={50} type="warning" />
-                <MetricCard title="Other metrics" percentage={35} type="danger" />
+                {availability !== undefined && (
+                    <MetricCard title="Availability of my data product" percentage={availability} type="success" />
+                )}
+                {upstreamAvailability !== undefined && (
+                    <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} type="danger" />
+                )}
             </div>
         </div>
     );
 }
+
+function getGeneralMetrics(
+    data: MonitoringData,
+    period: Period,
+): Metric {
+    const values = Object.values(data).map(
+        (dp) => dp[period],
+    );
+
+    const total = values.length;
+
+    return {
+        availability:
+            values.reduce(
+                (acc, item) => acc + item.availability,
+                0,
+            ) / total,
+
+        consumerRating:
+            values.reduce(
+                (acc, item) => acc + item.consumerRating,
+                0,
+            ) / total,
+
+        upstreamAvailability:
+            values.reduce(
+                (acc, item) => acc + item.upstreamAvailability,
+                0,
+            ) / total,
+    };
+}
+
