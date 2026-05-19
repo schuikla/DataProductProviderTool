@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { monitoringMock } from "../mocks/monitoringMock";
+import { metricsMock, ratingMock } from "../mocks/monitoringMock";
 import { StarRating } from "./StarRating";
 import { MetricCard } from "./MetricCard";
 import { InfoIcon } from "./InfoIcon";
-import type { Metric, MonitoringData, Period } from "../types/MetricsType";
+import type { ConsumerRating, Metric, MonitoringData, Period } from "../types/MetricsType";
 import { DropDownFilter } from "./DropDownFilter";
 
-const FILTER_OPTIONS = monitoringMock ? Object.keys(monitoringMock).filter((key) => key !== 'General').concat(['All']) : [];
+const FILTER_OPTIONS = metricsMock ? Object.keys(metricsMock).filter((key) => key !== 'General').concat(['All']) : [];
 
 export function OperationTabContent() {
     return (
@@ -22,12 +22,12 @@ export function MonitoringContent() {
     const [metricTimeFilter, setMetricTimeFilter] = useState<Period>("today");
 
     const generalMetrics = getGeneralMetrics(
-    monitoringMock,
+    metricsMock,
     metricTimeFilter,
     );
 
-    const metrics = filter === 'All' ? generalMetrics : monitoringMock[filter][metricTimeFilter];
-    const rating = metrics?.consumerRating;
+    const metrics = filter === 'All' ? generalMetrics : metricsMock[filter][metricTimeFilter];
+    const rating = getGeneralRating(ratingMock);
     const availability = metrics?.availability;
     const upstreamAvailability = metrics?.upstreamAvailability;
 
@@ -86,12 +86,6 @@ function getGeneralMetrics(
                 0,
             ) / total,
 
-        consumerRating:
-            values.reduce(
-                (acc, item) => acc + item.consumerRating,
-                0,
-            ) / total,
-
         upstreamAvailability:
             values.reduce(
                 (acc, item) => acc + item.upstreamAvailability,
@@ -100,3 +94,15 @@ function getGeneralMetrics(
     };
 }
 
+function getGeneralRating(
+    data: ConsumerRating,
+): number {
+    const values = Object.values(data);
+
+    const total = values.length;
+
+    return values.reduce(
+        (acc, item) => acc + item,
+        0,
+    ) / total;
+}
