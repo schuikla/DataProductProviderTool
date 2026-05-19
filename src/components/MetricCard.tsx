@@ -1,13 +1,13 @@
 import { InfoIcon } from "./InfoIcon";
 
-export function MetricCard({ title, percentage, type }: { title: string, percentage: number, type: 'success' | 'danger' | 'warning' }) {
-
+export function MetricCard({ title, percentage }: { title: string, percentage: number }) {
+    const type = percentage >= 80 ? 'success' : percentage >= 40 ? 'warning' : 'danger';
     return (
         <div className="bg-white rounded p-4 flex flex-col items-center relative shadow-sm h-40 justify-between">
             <span className="text-slate-600 text-xs font-medium uppercase tracking-wider">{title}</span>
             <div className="flex-1 flex items-center justify-center">
                 <DonutChart
-                    percentage={percentage}
+                    percentage={Math.trunc(percentage)}
                     colorClass={type === 'success' ? 'text-emerald-500' : type === 'danger' ? 'text-rose-500' : 'text-yellow-500'}
                     strokeColor={type === 'success' ? '#10b981' : type === 'danger' ? '#f43f5e' : '#fbbf24'}
                 />

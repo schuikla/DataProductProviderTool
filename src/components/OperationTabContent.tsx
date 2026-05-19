@@ -32,7 +32,7 @@ export function MonitoringContent() {
     const upstreamAvailability = metrics?.upstreamAvailability;
 
     return (
-        <div className="w-full h-full xl:w-[600px] 2xl:w-[700px] flex flex-col">
+        <div className="w-full h-full xl:w-[700px] 2xl:w-[800px] flex flex-col">
             <DropDownFilter options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
             
             <div className="flex items-center gap-3 mb-8">
@@ -59,10 +59,10 @@ export function MonitoringContent() {
 
             <div className="grid grid-cols-2 gap-4">
                 {availability !== undefined && (
-                    <MetricCard title="Availability of my data product" percentage={availability} type="success" />
+                    <MetricCard title="Availability of my data product" percentage={availability} />
                 )}
                 {upstreamAvailability !== undefined && (
-                    <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} type="danger" />
+                    <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} />
                 )}
             </div>
         </div>
