@@ -3,11 +3,13 @@ import type { SideTabType } from "../types/SideTabType";
 
 export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; }) {
     const [activeMainTabId, setActiveMainTabId] = useState(SideTabs[0]?.id);
-    
     const [activeSubTabId, setActiveSubTabId] = useState<string | null>(null);
     
     useEffect(() => {
-        setActiveMainTabId(SideTabs[0].id);
+        if (SideTabs && SideTabs.length > 0) {
+            setActiveMainTabId(SideTabs[0].id);
+            setActiveSubTabId(null); 
+        }
     }, [SideTabs]);
 
     const activeMainTab = SideTabs.find((t) => t.id === activeMainTabId);
@@ -18,7 +20,8 @@ export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; })
         setActiveSubTabId(null); 
     };
 
-    const handleSubTabClick = (subTabId: string) => {
+    const handleSubTabClick = (mainTabId: string, subTabId: string) => {
+        setActiveMainTabId(mainTabId);
         setActiveSubTabId(subTabId);
     };
 
@@ -46,15 +49,19 @@ export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; })
 
                             {mainTab.subTabs && mainTab.subTabs.length > 0 && (
                                 <div className="ml-4 mt-2 space-y-2">
-                                    {mainTab.subTabs.map((subTab) => (
-                                        <button
-                                            key={subTab.id}
-                                            onClick={() => handleSubTabClick(subTab.id)}
-                                            className={getButtonClass(activeSubTabId === subTab.id)}
-                                        >
-                                            {subTab.label}
-                                        </button>
-                                    ))}
+                                    {mainTab.subTabs.map((subTab) => {
+                                        const isSubActive = activeMainTabId === mainTab.id && activeSubTabId === subTab.id;
+                                        
+                                        return (
+                                            <button
+                                                key={subTab.id}
+                                                onClick={() => handleSubTabClick(mainTab.id, subTab.id)}
+                                                className={getButtonClass(isSubActive)}
+                                            >
+                                                {subTab.label}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                             )}
                         </div>
