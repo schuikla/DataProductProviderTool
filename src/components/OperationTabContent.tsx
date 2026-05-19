@@ -1,37 +1,33 @@
 import { useState } from "react";
-import { RequestsTable } from "./RequestsTable";
 import { GeneralDataProductStartRating } from "../mocks/DataProductRatings";
 import { StarRating } from "./StarRating";
 import { MetricCard } from "./MetricCard";
 import { InfoIcon } from "./InfoIcon";
 
 export function OperationTabContent() {
-    const [filter, setFilter] = useState("All");
-    const [metricTimeFilter, setMetricTimeFilter] = useState("Today");
-
     return (
         <div className="flex flex-col xl:flex-row gap-8 w-full h-full">
-            <RequestsTable filter={filter} setFilter={setFilter} />
-            <MonitoringContainer metricTimeFilter={metricTimeFilter} setMetricTimeFilter={setMetricTimeFilter} />
+            <span className="text-slate-200 text-sm mb-4">Operation area explanation.
+            </span>
         </div>
     );
 }
 
-function MonitoringContainer({ metricTimeFilter, setMetricTimeFilter }: { metricTimeFilter: string, setMetricTimeFilter: (value: string) => void }) {
-    const rating = GeneralDataProductStartRating.rating;
-    
-    return (
-        <div className="w-full xl:w-[450px] 2xl:w-[500px] flex flex-col">
-            <h3 className="text-lg font-medium text-slate-100 mb-6">Monitoring</h3>
+export function MonitoringContent() {
+    const [metricTimeFilter, setMetricTimeFilter] = useState("Today");
 
+    const rating = GeneralDataProductStartRating.rating;
+
+    return (
+        <div className="w-full h-full xl:w-[600px] 2xl:w-[700px] flex flex-col">
             <div className="flex items-center gap-3 mb-8">
-                <span className="text-slate-200 text-sm">Consumer Rating:</span>
+                <span className="text-slate-200 text-md">Consumer Rating:</span>
                 {rating !== undefined && <StarRating rating={rating} />}
                 <InfoIcon />
             </div>
 
             <div className="flex items-center justify-between mb-4">
-                <span className="text-slate-200 text-sm">Metrics:</span>
+                <span className="text-slate-200 text-md">Metrics:</span>
                 <div className="w-32">
                     <select
                         value={metricTimeFilter}

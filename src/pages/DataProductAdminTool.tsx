@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { SideTabMenuContainer } from '../components/SideTabMenuContainer';
-import { OperationTabContent } from '../components/OperationTabContent';
+import { MonitoringContent, OperationTabContent } from '../components/OperationTabContent';
 import type { SideTabType } from '../types/SideTabType';
+import { RequestsTable } from '../components/RequestsTable';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -9,7 +10,10 @@ const MAIN_TABS = [
 ];
 
 const SIDE_TABS_MY_DP: SideTabType[] = [
-    { id: 'operation', label: 'Operation', component: () => <OperationTabContent /> },
+    { id: 'operation', label: 'Operation', component: () => <OperationTabContent />, subTabs: [
+        { id: 'requests', label: 'Requests', component: () => <RequestsTable /> },
+        { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent /> },],
+     },
     { id: 'maintenance', label: 'Maintenance', component: () => <div>Maintenance Content</div> },
     { id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div> },
 ];
