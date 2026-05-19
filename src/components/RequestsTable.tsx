@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { DataProductRequests } from "../mocks/DataProductRequests";
+import { requestsMock } from "../mocks/requestsMock";
 import { StatusBadge } from "./StatusBadge";
+import { DropDownFilter } from "./DropDownFilter";
 
-const FILTER_OPTIONS = DataProductRequests.reduce((options, req) => {
+const FILTER_OPTIONS = requestsMock.reduce((options, req) => {
     if (!options.includes(req.dp)) {
         options.push(req.dp);
     }
@@ -15,20 +16,7 @@ export function RequestsTable() {
     return (
         <div className="flex-1 flex flex-col w-full h-full min-w-[600px]">
 
-            {/* Tabel header (dropdown filter) */}
-            <div className="mb-6 w-48">
-                <select
-                    value={filter}
-                    onChange={(e) => setFilter(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-600 text-slate-200 text-sm rounded px-3 py-2 focus:outline-none focus:border-blue-500"
-                >
-                    {FILTER_OPTIONS.map((option) => (
-                        <option key={option} value={option}>
-                            {option}
-                        </option>
-                    ))}
-                </select>
-            </div>
+            <DropDownFilter options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
 
             {/* Tabel */}
             <div className="border border-slate-700 rounded-md overflow-hidden bg-slate-950">
@@ -43,7 +31,7 @@ export function RequestsTable() {
                         </tr>
                     </thead>
                     <tbody className="text-slate-300">
-                        {DataProductRequests.filter((req) => req.dp === filter || filter === 'All').map((req) => (
+                        {requestsMock.filter((req) => req.dp === filter || filter === 'All').map((req) => (
                             <tr key={req.id} className="hover:bg-slate-800/50 transition-colors">
                                 <td className="px-4 py-3 border-b border-r border-slate-700">{req.date}</td>
                                 <td className="px-4 py-3 border-b border-r border-slate-700">{req.sender}</td>

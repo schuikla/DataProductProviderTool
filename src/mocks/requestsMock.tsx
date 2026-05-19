@@ -1,4 +1,4 @@
-export const DataProductRequests = [
+export const requestsMock = [
     {
         id: '1',
         date: '27.04.2026',
