@@ -3,6 +3,7 @@ export type Period = 'today' | 'week' | 'month' | 'year';
 export type Metric = {
     availability: number;
     upstreamAvailability: number;
+    consumptionMode: { name: string, value: number }[];
 };
 
 export type DataProductMetrics = {

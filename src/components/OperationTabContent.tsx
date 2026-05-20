@@ -5,6 +5,7 @@ import { MetricCard } from "./MetricCard";
 import { InfoIcon } from "./InfoIcon";
 import type { ConsumerRating, Metric, MonitoringData, Period } from "../types/MetricsType";
 import { DropDownFilter } from "./DropDownFilter";
+import { MetricPieChart } from "./MetricPieChart";
 
 const FILTER_OPTIONS = metricsMock ? Object.keys(metricsMock).filter((key) => key !== 'General').concat(['All']) : [];
 
@@ -22,19 +23,20 @@ export function MonitoringContent() {
     const [metricTimeFilter, setMetricTimeFilter] = useState<Period>("today");
 
     const generalMetrics = getGeneralMetrics(
-    metricsMock,
-    metricTimeFilter,
+        metricsMock,
+        metricTimeFilter,
     );
 
     const metrics = filter === 'All' ? generalMetrics : metricsMock[filter][metricTimeFilter];
     const rating = getGeneralRating(ratingMock);
     const availability = metrics?.availability;
     const upstreamAvailability = metrics?.upstreamAvailability;
+    const consumptionModeData = metrics?.consumptionMode
 
     return (
         <div className="w-full h-full xl:w-[700px] 2xl:w-[800px] flex flex-col">
             <DropDownFilter options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
-            
+
             <div className="flex items-center gap-3 mb-8">
                 <span className="text-slate-200 text-md">Consumer Rating:</span>
                 {rating !== undefined && <StarRating rating={rating} />}
@@ -64,6 +66,9 @@ export function MonitoringContent() {
                 {upstreamAvailability !== undefined && (
                     <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} />
                 )}
+                {consumptionModeData && (
+                    <MetricPieChart title="Consumption Mode" data={consumptionModeData} />
+                )}
             </div>
         </div>
     );
@@ -91,6 +96,62 @@ function getGeneralMetrics(
                 (acc, item) => acc + item.upstreamAvailability,
                 0,
             ) / total,
+
+        consumptionMode: [
+            {
+                name: 'Download',
+
+                value:
+                    values.reduce(
+                        (acc, item) =>
+                            acc +
+                            (
+                                item.consumptionMode.find(
+                                    (mode) =>
+                                        mode.name ===
+                                        'Download',
+                                )?.value || 0
+                            ),
+                        0,
+                    ) / total,
+            },
+
+            {
+                name: 'Direct Access',
+
+                value:
+                    values.reduce(
+                        (acc, item) =>
+                            acc +
+                            (
+                                item.consumptionMode.find(
+                                    (mode) =>
+                                        mode.name ===
+                                        'Direct Access',
+                                )?.value || 0
+                            ),
+                        0,
+                    ) / total,
+            },
+
+            {
+                name: 'API Access',
+
+                value:
+                    values.reduce(
+                        (acc, item) =>
+                            acc +
+                            (
+                                item.consumptionMode.find(
+                                    (mode) =>
+                                        mode.name ===
+                                        'API Access',
+                                )?.value || 0
+                            ),
+                        0,
+                    ) / total,
+            },
+        ],
     };
 }
 
