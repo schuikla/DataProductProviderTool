@@ -40,7 +40,7 @@ export function MonitoringContent() {
             <div className="flex items-center gap-3 mb-8">
                 <span className="text-slate-200 text-md">Consumer Rating:</span>
                 {rating !== undefined && <StarRating rating={rating} />}
-                <InfoIcon />
+                <InfoIcon infoText="This is the consumer rating for your data product." />
             </div>
 
             <div className="flex items-center justify-between mb-4">
@@ -61,10 +61,10 @@ export function MonitoringContent() {
 
             <div className="grid grid-cols-2 gap-4">
                 {availability !== undefined && (
-                    <MetricCard title="Availability of my data product" percentage={availability} />
+                    <MetricCard title="Availability of my data product" percentage={availability} infoText="This is the availability of your data product." />
                 )}
                 {upstreamAvailability !== undefined && (
-                    <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} />
+                    <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} infoText="This is the availability of data products used by your data product." />
                 )}
                 {consumptionModeData && (
                     <MetricPieChart title="Consumption Mode" data={consumptionModeData} />
