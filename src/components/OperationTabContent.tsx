@@ -6,6 +6,7 @@ import { InfoIcon } from "./InfoIcon";
 import type { ConsumerRating, Metric, MonitoringData, Period } from "../types/MetricsType";
 import { DropDownFilter } from "./DropDownFilter";
 import { MetricPieChart } from "./MetricPieChart";
+import { PortionBarChart } from "./PortionBarChart";
 
 const FILTER_OPTIONS = metricsMock ? Object.keys(metricsMock).filter((key) => key !== 'General').concat(['All']) : [];
 
@@ -32,6 +33,7 @@ export function MonitoringContent() {
     const availability = metrics?.availability;
     const upstreamAvailability = metrics?.upstreamAvailability;
     const consumptionModeData = metrics?.consumptionMode
+    const accessRequests = metrics?.accessRequests;
 
     return (
         <div className="w-full h-full xl:w-[700px] 2xl:w-[800px] flex flex-col">
@@ -40,7 +42,7 @@ export function MonitoringContent() {
             <div className="flex items-center gap-3 mb-8">
                 <span className="text-slate-200 text-md">Consumer Rating:</span>
                 {rating !== undefined && <StarRating rating={rating} />}
-                <InfoIcon infoText="This is the consumer rating for your data product." />
+                <InfoIcon />
             </div>
 
             <div className="flex items-center justify-between mb-4">
@@ -69,6 +71,15 @@ export function MonitoringContent() {
                 {consumptionModeData && (
                     <MetricPieChart title="Consumption Mode" data={consumptionModeData} />
                 )}
+                {accessRequests !== undefined && (
+                    <PortionBarChart title="Access Requests" chartData={[
+                        {
+                            name: "Requests",
+                            successful: accessRequests.successful,
+                            total: accessRequests.total
+                        }
+                    ]} />
+                )}
             </div>
         </div>
     );
@@ -96,6 +107,19 @@ function getGeneralMetrics(
                 (acc, item) => acc + item.upstreamAvailability,
                 0,
             ) / total,
+
+        accessRequests: {
+            successful:
+                values.reduce(
+                    (acc, item) => acc + item.accessRequests.successful,
+                    0,
+                ) / total,
+            total:
+                values.reduce(
+                    (acc, item) => acc + item.accessRequests.total,
+                    0,
+                ) / total,
+        },
 
         consumptionMode: [
             {
