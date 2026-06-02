@@ -37,7 +37,7 @@ export function MonitoringContent() {
     const accessRequests = metrics?.accessRequests;
 
     return (
-        <div className="w-full h-full xl:w-[700px] 2xl:w-[800px] flex flex-col">
+        <div className="w-full h-full flex flex-col">
             <DropDownFilter options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
 
             <div className="flex items-center gap-3 mb-8">
@@ -61,24 +61,26 @@ export function MonitoringContent() {
                     </select>
                 </div>
             </div>
-
-            <div className="grid grid-cols-2 gap-4">
-                {availability !== undefined && (
-                    <MetricCard title="Availability of my data product" percentage={availability} infoText="This is the availability of your data product." />
-                )}
-                {upstreamAvailability !== undefined && (
-                    <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} infoText="This is the availability of data products used by your data product." />
-                )}
-                {consumptionModeData && (
-                    <MetricPieChart title="Consumption Mode" data={consumptionModeData} />
-                )}
+        
+            <div className="flex flex-col gap-4">
                 {accessRequests !== undefined && (
-                    <AccessRequestsLineChart 
-                        generalData={generalMetrics.accessRequests} 
+                    <AccessRequestsLineChart
+                        generalData={generalMetrics.accessRequests}
                         specificData={filter !== 'All' ? metrics.accessRequests : undefined}
                         specificName={filter !== 'All' ? filter : undefined}
                     />
                 )}
+                <div className="grid grid-cols-3 gap-4">
+                    {availability !== undefined && (
+                        <MetricCard title="Availability of my data product" percentage={availability} infoText="This is the availability of your data product." />
+                    )}
+                    {upstreamAvailability !== undefined && (
+                        <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} infoText="This is the availability of data products used by your data product." />
+                    )}
+                    {consumptionModeData && (
+                        <MetricPieChart title="Consumption Mode" data={consumptionModeData} />
+                    )}
+                </div>
             </div>
         </div>
     );
@@ -110,10 +112,10 @@ function getGeneralMetrics(
         accessRequests: values[0].accessRequests.map((_, index) => {
             const label = values[0].accessRequests[index].label;
             const sumOfSuccessful = values.reduce(
-                (acc, item) => acc + item.accessRequests[index].successful, 
+                (acc, item) => acc + item.accessRequests[index].successful,
                 0
             );
-            
+
             return {
                 label,
                 successful: sumOfSuccessful
