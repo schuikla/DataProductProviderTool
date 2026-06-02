@@ -71,7 +71,7 @@ export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; })
 
             <div className="flex-1 p-8">
                 <h2 className="text-2xl font-bold text-slate-100 mb-6 border-b border-slate-800 pb-4">
-                    {activeSubTab ? `${activeMainTab?.label} -> ${activeSubTab.label}` : activeMainTab?.label}
+                    {activeSubTab ? `${activeSubTab.label}` : activeMainTab?.label}
                 </h2>
                 
                 {activeSubTab?.component
