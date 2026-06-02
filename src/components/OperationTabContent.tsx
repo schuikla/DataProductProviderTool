@@ -7,6 +7,7 @@ import type { ConsumerRating, Metric, MonitoringData, Period } from "../types/Me
 import { DropDownFilter } from "./DropDownFilter";
 import { MetricPieChart } from "./MetricPieChart";
 import { PortionBarChart } from "./PortionBarChart";
+import { AccessRequestsLineChart } from "./AccessRequestsLineChart";
 
 const FILTER_OPTIONS = metricsMock ? Object.keys(metricsMock).filter((key) => key !== 'General').concat(['All']) : [];
 
@@ -72,13 +73,11 @@ export function MonitoringContent() {
                     <MetricPieChart title="Consumption Mode" data={consumptionModeData} />
                 )}
                 {accessRequests !== undefined && (
-                    <PortionBarChart title="Access Requests" chartData={[
-                        {
-                            name: "Requests",
-                            successful: accessRequests.successful,
-                            total: accessRequests.total
-                        }
-                    ]} />
+                    <AccessRequestsLineChart 
+                        generalData={generalMetrics.accessRequests} 
+                        specificData={filter !== 'All' ? metrics.accessRequests : undefined}
+                        specificName={filter !== 'All' ? filter : undefined}
+                    />
                 )}
             </div>
         </div>
@@ -108,18 +107,18 @@ function getGeneralMetrics(
                 0,
             ) / total,
 
-        accessRequests: {
-            successful:
-                values.reduce(
-                    (acc, item) => acc + item.accessRequests.successful,
-                    0,
-                ) / total,
-            total:
-                values.reduce(
-                    (acc, item) => acc + item.accessRequests.total,
-                    0,
-                ) / total,
-        },
+        accessRequests: values[0].accessRequests.map((_, index) => {
+            const label = values[0].accessRequests[index].label;
+            const sumOfSuccessful = values.reduce(
+                (acc, item) => acc + item.accessRequests[index].successful, 
+                0
+            );
+            
+            return {
+                label,
+                successful: sumOfSuccessful
+            };
+        }),
 
         consumptionMode: [
             {

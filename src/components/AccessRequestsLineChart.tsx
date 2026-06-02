@@ -1,0 +1,106 @@
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+
+const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+        return (
+            <div className="bg-white border border-slate-200 p-3 rounded shadow-lg flex flex-col gap-1 z-50 min-w-[120px]">
+                <span className="text-slate-500 text-xs font-semibold uppercase border-b border-slate-100 pb-1 mb-1">
+                    {label}
+                </span>
+                {payload.map((entry: any, index: number) => (
+                    <div key={index} className="flex justify-between items-center gap-4">
+                        <span style={{ color: entry.color }} className="text-xs font-medium">
+                            {entry.name}
+                        </span>
+                        <span style={{ color: entry.color }} className="text-sm font-bold">
+                            {entry.value}
+                        </span>
+                    </div>
+                ))}
+            </div>
+        );
+    }
+    return null;
+};
+
+interface TimeSeriesData {
+    label: string;
+    successful: number;
+}
+
+interface AccessRequestsLineChartProps {
+    generalData: TimeSeriesData[];
+    specificData?: TimeSeriesData[];
+    specificName?: string;
+}
+
+export function AccessRequestsLineChart({ generalData, specificData, specificName }: AccessRequestsLineChartProps) {
+    const chartData = generalData.map((genItem, index) => {
+        const dataPoint: any = { 
+            label: genItem.label, 
+            "Total Requests": genItem.successful 
+        };
+        
+        if (specificData && specificData[index]) {
+            dataPoint[specificName || "Specific DP"] = specificData[index].successful;
+        }
+        
+        return dataPoint;
+    });
+
+    const isComparing = !!specificData;
+
+    return (
+        <div className="bg-white rounded p-4 flex flex-col items-center relative shadow-sm h-64 justify-between">
+            <span className="text-slate-600 text-xs font-medium uppercase tracking-wider w-full text-left mb-4">
+                Successful Access Requests
+            </span>
+            
+            <div className="flex-1 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                        
+                        <XAxis 
+                            dataKey="label" 
+                            stroke="#64748b" 
+                            fontSize={12} 
+                            tickLine={false} 
+                            axisLine={false}
+                            dy={10} 
+                        />
+                        <YAxis 
+                            stroke="#64748b" 
+                            fontSize={12} 
+                            tickLine={false} 
+                            axisLine={false} 
+                        />
+                        
+                        <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#e2e8f0', strokeWidth: 2 }} />
+
+                        <Line 
+                            type="monotone" 
+                            dataKey="Total Requests" 
+                            stroke={isComparing ? "#cbd5e1" : "#3b82f6"} 
+                            strokeWidth={isComparing ? 2 : 3}
+                            strokeDasharray={isComparing ? "5 5" : ""}
+                            dot={false}
+                            activeDot={{ r: isComparing ? 4 : 6, fill: isComparing ? "#cbd5e1" : "#3b82f6" }} 
+                        />
+
+                        {isComparing && (
+                            <Line 
+                                type="monotone" 
+                                dataKey={specificName || "Specific DP"} 
+                                stroke="#3b82f6" 
+                                strokeWidth={3}
+                                dot={false}
+                                activeDot={{ r: 6, fill: "#3b82f6", stroke: "#fff", strokeWidth: 2 }} 
+                            />
+                        )}
+                    </LineChart>
+                </ResponsiveContainer>
+            </div>
+        </div>
+    );
+}
