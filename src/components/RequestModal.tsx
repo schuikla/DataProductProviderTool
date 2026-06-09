@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { RequestModalProps } from "../types/RequestsType";
+import { StatusBadge } from "./StatusBadge";
 
 export function RequestModal({ request, onClose, onSave }: RequestModalProps) {
     const [replyMessage, setReplyMessage] = useState(request.response || "");
@@ -8,17 +9,18 @@ export function RequestModal({ request, onClose, onSave }: RequestModalProps) {
         if (request.status === "Rejected") return "reject";
         return null;
     });
-    
+
     const isAccessRequest = request.type === "Access Request";
+    const isAnswered = request.status === "Answered" || request.status === "Accepted" || request.status === "Rejected";
 
     const handleModalClick = (e: React.MouseEvent) => e.stopPropagation();
 
     return (
-        <div 
+        <div
             className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
             onClick={onClose}
         >
-            <div 
+            <div
                 className="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-lg shadow-xl flex flex-col"
                 onClick={handleModalClick}
             >
@@ -29,11 +31,11 @@ export function RequestModal({ request, onClose, onSave }: RequestModalProps) {
                         <p><span className="font-semibold text-slate-100">Sender:</span> {request.sender}</p>
                         <p><span className="font-semibold text-slate-100">Date:</span> {request.date}</p>
                     </div>
-                    <button 
+                    <button
                         onClick={onClose}
                         className="text-slate-400 hover:text-white transition-colors"
                     >
-                        ✕ 
+                        ✕
                     </button>
                 </div>
 
@@ -49,22 +51,22 @@ export function RequestModal({ request, onClose, onSave }: RequestModalProps) {
                             <span className="text-sm font-semibold text-slate-200">Answer:</span>
                             <div className="flex gap-4 text-sm text-slate-300">
                                 <label className="flex items-center gap-2 cursor-pointer">
-                                    <input 
-                                        type="radio" 
-                                        name="decision" 
+                                    <input
+                                        type="radio"
+                                        name="decision"
                                         value="accept"
-                                        checked={decision === "accept"}
+                                        checked={decision === "accept" || request.status === "Accepted"}
                                         onChange={() => setDecision("accept")}
                                         className="accent-blue-500"
                                     />
                                     Accept
                                 </label>
                                 <label className="flex items-center gap-2 cursor-pointer">
-                                    <input 
-                                        type="radio" 
-                                        name="decision" 
+                                    <input
+                                        type="radio"
+                                        name="decision"
                                         value="reject"
-                                        checked={decision === "reject"}
+                                        checked={decision === "reject" || request.status === "Rejected"}
                                         onChange={() => setDecision("reject")}
                                         className="accent-blue-500"
                                     />
@@ -75,30 +77,36 @@ export function RequestModal({ request, onClose, onSave }: RequestModalProps) {
                     )}
 
                     <div>
-                        <textarea 
+                        <textarea
                             value={replyMessage}
+                            disabled={isAnswered}
                             onChange={(e) => setReplyMessage(e.target.value)}
                             placeholder="Type your response here..."
                             className="w-full border border-slate-700 bg-slate-950 rounded-md p-4 min-h-[120px] text-slate-300 text-sm resize-none focus:outline-none focus:border-blue-500 transition-colors"
                         />
                     </div>
+
+                    <div className="max-w-[120px] shrink-0">
+                        <StatusBadge status={request.status} />
+                    </div>
                 </div>
 
                 <div className="flex justify-start gap-3 p-6 border-t border-slate-800 bg-slate-900/50 rounded-b-lg">
-                    <button 
+                    <button
                         className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        disabled={isAccessRequest && !decision}
+                        disabled={(isAccessRequest && !decision) || isAnswered}
                         onClick={() => {
                             onSave({ ...request, response: replyMessage, status: !isAccessRequest ? "Answered" : decision === "accept" ? "Accepted" : "Rejected" });
                         }}
                     >
                         Send
                     </button>
-                    <button 
+                    <button
                         className="bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-500/10 px-6 py-2 rounded text-sm font-semibold transition-colors"
                         onClick={() => {
                             onSave({ ...request, response: replyMessage, status: "Draft" });
                         }}
+                        disabled={isAnswered}
                     >
                         Save
                     </button>

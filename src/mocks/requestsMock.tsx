@@ -26,7 +26,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'Access Request',
         dp: 'Customer Analytics DP',
         subject: 'Requesting access to historical churn datasets',
-        status: 'Accepted',
+        status: 'Pending',
     },
     {
         id: '4',
