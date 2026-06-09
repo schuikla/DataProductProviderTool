@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { requestsMock } from "../mocks/requestsMock";
 import { StatusBadge } from "./StatusBadge";
 import { DropDownFilter } from "./DropDownFilter";
+import type { DataProductRequest } from "../types/RequestsType";
+import { RequestModal } from "./RequestModal";
 
 const FILTER_OPTIONS = requestsMock.reduce((options, req) => {
     if (!options.includes(req.dp)) {
@@ -12,6 +14,9 @@ const FILTER_OPTIONS = requestsMock.reduce((options, req) => {
 
 export function RequestsTable() {
     const [filter, setFilter] = useState("All");
+    const [requests, setRequests] = useState<DataProductRequest[]>(requestsMock.map((req) => ({...req, response: ""})));
+    
+    const [selectedRequest, setSelectedRequest] = useState<DataProductRequest | null>(null);
 
     return (
         <div className="flex-1 flex flex-col w-full h-full min-w-[600px]">
@@ -31,8 +36,8 @@ export function RequestsTable() {
                         </tr>
                     </thead>
                     <tbody className="text-slate-300">
-                        {requestsMock.filter((req) => req.dp === filter || filter === 'All').map((req) => (
-                            <tr key={req.id} className="hover:bg-slate-800/50 transition-colors">
+                        {requests.filter((req) => req.dp === filter || filter === 'All').map((req) => (
+                            <tr key={req.id} onClick={() => setSelectedRequest(req)} className="hover:bg-slate-800/50 transition-colors cursor-pointer">
                                 <td className="px-4 py-3 border-b border-r border-slate-700">{req.date}</td>
                                 <td className="px-4 py-3 border-b border-r border-slate-700">{req.sender}</td>
                                 <td className="px-4 py-3 border-b border-r border-slate-700">{req.type}</td>
@@ -47,6 +52,18 @@ export function RequestsTable() {
                     </tbody>
                 </table>
             </div>
+
+            {selectedRequest && (
+                <RequestModal 
+                    request={selectedRequest} 
+                    onClose={() => setSelectedRequest(null)} 
+                    onSave={(updatedReq) => {
+                        setRequests((prevRequests) => prevRequests.map((req) => req.id === updatedReq.id ? updatedReq : req));
+                        setSelectedRequest(null);
+                    }}
+                        
+                />
+            )}
         </div>
     );
 }

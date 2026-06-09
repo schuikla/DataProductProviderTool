@@ -1,4 +1,6 @@
-export const requestsMock = [
+import { type DataProductRequest } from "../types/RequestsType";
+
+export const requestsMock: DataProductRequest[] = [
     {
         id: '1',
         date: '27.04.2026',

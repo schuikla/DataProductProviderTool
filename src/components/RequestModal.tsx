@@ -1,0 +1,109 @@
+import { useState } from "react";
+import type { RequestModalProps } from "../types/RequestsType";
+
+export function RequestModal({ request, onClose, onSave }: RequestModalProps) {
+    const [replyMessage, setReplyMessage] = useState(request.response || "");
+    const [decision, setDecision] = useState<"accept" | "reject" | null>(() => {
+        if (request.status === "Accepted") return "accept";
+        if (request.status === "Rejected") return "reject";
+        return null;
+    });
+    
+    const isAccessRequest = request.type === "Access Request";
+
+    const handleModalClick = (e: React.MouseEvent) => e.stopPropagation();
+
+    return (
+        <div 
+            className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+            onClick={onClose}
+        >
+            <div 
+                className="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-lg shadow-xl flex flex-col"
+                onClick={handleModalClick}
+            >
+                <div className="flex justify-between items-start p-6 border-b border-slate-800">
+                    <div className="text-slate-300 text-sm space-y-1">
+                        <p><span className="font-semibold text-slate-100">Subject:</span> {request.subject}</p>
+                        <p><span className="font-semibold text-slate-100">Type:</span> {request.type}</p>
+                        <p><span className="font-semibold text-slate-100">Sender:</span> {request.sender}</p>
+                        <p><span className="font-semibold text-slate-100">Date:</span> {request.date}</p>
+                    </div>
+                    <button 
+                        onClick={onClose}
+                        className="text-slate-400 hover:text-white transition-colors"
+                    >
+                        ✕ 
+                    </button>
+                </div>
+
+                <div className="p-6 flex flex-col gap-6">
+                    {/* <div>
+                        <div className="border border-slate-700 bg-slate-950 rounded-md p-4 min-h-[120px] text-slate-300 text-sm">
+                            {request.message || "No message content provided in this request."}
+                        </div>
+                    </div> */}
+
+                    {isAccessRequest && (
+                        <div className="flex flex-col gap-2">
+                            <span className="text-sm font-semibold text-slate-200">Answer:</span>
+                            <div className="flex gap-4 text-sm text-slate-300">
+                                <label className="flex items-center gap-2 cursor-pointer">
+                                    <input 
+                                        type="radio" 
+                                        name="decision" 
+                                        value="accept"
+                                        checked={decision === "accept"}
+                                        onChange={() => setDecision("accept")}
+                                        className="accent-blue-500"
+                                    />
+                                    Accept
+                                </label>
+                                <label className="flex items-center gap-2 cursor-pointer">
+                                    <input 
+                                        type="radio" 
+                                        name="decision" 
+                                        value="reject"
+                                        checked={decision === "reject"}
+                                        onChange={() => setDecision("reject")}
+                                        className="accent-blue-500"
+                                    />
+                                    Reject
+                                </label>
+                            </div>
+                        </div>
+                    )}
+
+                    <div>
+                        <textarea 
+                            value={replyMessage}
+                            onChange={(e) => setReplyMessage(e.target.value)}
+                            placeholder="Type your response here..."
+                            className="w-full border border-slate-700 bg-slate-950 rounded-md p-4 min-h-[120px] text-slate-300 text-sm resize-none focus:outline-none focus:border-blue-500 transition-colors"
+                        />
+                    </div>
+                </div>
+
+                <div className="flex justify-start gap-3 p-6 border-t border-slate-800 bg-slate-900/50 rounded-b-lg">
+                    <button 
+                        className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled={isAccessRequest && !decision}
+                        onClick={() => {
+                            onSave({ ...request, response: replyMessage, status: !isAccessRequest ? "Answered" : decision === "accept" ? "Accepted" : "Rejected" });
+                        }}
+                    >
+                        Send
+                    </button>
+                    <button 
+                        className="bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-500/10 px-6 py-2 rounded text-sm font-semibold transition-colors"
+                        onClick={() => {
+                            onSave({ ...request, response: replyMessage, status: "Draft" });
+                        }}
+                    >
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+}

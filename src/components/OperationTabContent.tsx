@@ -6,7 +6,6 @@ import { InfoIcon } from "./InfoIcon";
 import type { ConsumerRating, Metric, MonitoringData, Period } from "../types/MetricsType";
 import { DropDownFilter } from "./DropDownFilter";
 import { MetricPieChart } from "./MetricPieChart";
-import { PortionBarChart } from "./PortionBarChart";
 import { AccessRequestsLineChart } from "./AccessRequestsLineChart";
 
 const FILTER_OPTIONS = metricsMock ? Object.keys(metricsMock).filter((key) => key !== 'General').concat(['All']) : [];

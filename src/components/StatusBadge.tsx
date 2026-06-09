@@ -1,4 +1,6 @@
-export function StatusBadge({ status }: { status: string }) {
+import type { RequestStatus } from "../types/RequestsType";
+
+export function StatusBadge({ status }: { status: RequestStatus }) {
     return (
         <span className={`px-2 py-1 rounded text-xs font-medium ${StatusToColor(status)}`}>
             {status}
@@ -6,8 +8,8 @@ export function StatusBadge({ status }: { status: string }) {
     )
 }
 
-function StatusToColor(status: string) {
-    const STATUS_COLORS: Record<string, string> = {
+function StatusToColor(status: RequestStatus) {
+    const STATUS_COLORS: Record<RequestStatus, string> = {
         'Pending': 'bg-amber-500/10 text-amber-500 border border-amber-500/20',
         'Answered': 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20',
         'Accepted': 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20',
