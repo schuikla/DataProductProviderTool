@@ -40,11 +40,19 @@ export function RequestModal({ request, onClose, onSave }: RequestModalProps) {
                 </div>
 
                 <div className="p-6 flex flex-col gap-6">
-                    {/* <div>
-                        <div className="border border-slate-700 bg-slate-950 rounded-md p-4 min-h-[120px] text-slate-300 text-sm">
-                            {request.message || "No message content provided in this request."}
+                    {request.message && (
+                        <div className="flex flex-col gap-2">
+                            <span className="text-sm font-semibold text-slate-200">
+                                Message
+                            </span>
+
+                            <div className="rounded-lg border border-slate-700 bg-slate-800/50 p-4">
+                                <p className="text-sm text-slate-300 whitespace-pre-wrap">
+                                    {request.message}
+                                </p>
+                            </div>
                         </div>
-                    </div> */}
+                    )}
 
                     {isAccessRequest && (
                         <div className="flex flex-col gap-2">

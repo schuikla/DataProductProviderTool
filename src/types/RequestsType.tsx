@@ -2,6 +2,7 @@ export type DataProductRequest = {
     id: string;
     date: string;
     sender: string;
+    message?: string;
     type: RequestType;
     dp: string;
     subject: string;

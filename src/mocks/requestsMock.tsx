@@ -8,6 +8,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'New DP',
         dp: 'General',
         subject: 'Need new DP for my super important use case',
+        message: 'Hi team,\n\nI would like to request the creation of a new data product for my project. The data product should include the following datasets:\n- Customer demographics\n- Purchase history\n- Web analytics\n\nThe main use case for this data product is to perform advanced customer segmentation and personalized marketing campaigns. Please let me know if you need any additional information or if there are any specific requirements for the data product.\n\nThank you!\nLaura',
         status: 'Pending',
     },
     {
@@ -17,6 +18,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'General Inquiry',
         dp: 'General',
         subject: 'Do you have data on preprocessing for ML models',
+        message: 'Hello, I am looking for datasets or documentation related to preprocessing steps used in machine learning projects. Could you point me to the available resources?',
         status: 'Answered',
     },
     {
@@ -26,6 +28,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'Access Request',
         dp: 'Customer Analytics DP',
         subject: 'Requesting access to historical churn datasets',
+        message: 'I need access to the historical churn datasets for an ongoing retention analysis project. Access for the next few weeks would be sufficient.',
         status: 'Pending',
     },
     {
@@ -35,6 +38,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'Problem Report',
         dp: 'Fraud Detection DP',
         subject: 'Dataset export is failing for large CSV files',
+        message: 'When exporting datasets larger than 500 MB, the download process fails with a timeout error. Smaller exports work as expected.',
         status: 'Draft',
     },
     {
@@ -44,6 +48,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'Change Request',
         dp: 'Sales Forecasting DP',
         subject: 'Need access mode changed from read-only to read-write for my team',
+        message: 'Our team now needs to contribute corrections and annotations directly to the data product. Please update our permissions accordingly.',
         status: 'Answered',
     },
     {
@@ -53,6 +58,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'New DP',
         dp: 'General',
         subject: 'Proposal for a new logistics optimization DP',
+        message: 'I would like to propose a new data product focused on shipment tracking, warehouse utilization, and delivery performance metrics.',
         status: 'Pending',
     },
     {
@@ -62,6 +68,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'Problem Report',
         dp: 'Customer Analytics DP',
         subject: 'Several records are missing customer segments',
+        message: 'We noticed that a portion of customer records returned by the latest dataset refresh do not contain segment information.',
         status: 'Draft',
     },
     {
@@ -71,6 +78,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'General Inquiry',
         dp: 'General',
         subject: 'How often are the public datasets updated?',
+        message: 'Could you clarify the update frequency for the publicly available datasets? I would like to understand how fresh the data is.',
         status: 'Answered',
     },
     {
@@ -80,6 +88,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'Access Request',
         dp: 'Fraud Detection DP',
         subject: 'Need temporary analyst access for audit purposes',
+        message: 'I require temporary access to support an internal audit review. The access would only be needed until the audit process is completed.',
         status: 'Rejected',
     },
     {
@@ -89,6 +98,7 @@ export const requestsMock: DataProductRequest[] = [
         type: 'Problem Report',
         dp: 'Sales Forecasting DP',
         subject: 'Would like API support for automated reporting',
+        message: 'Our reporting workflow is currently manual. An API endpoint would allow us to automate data extraction and reporting tasks.',
         status: 'Draft',
     },
 ];
