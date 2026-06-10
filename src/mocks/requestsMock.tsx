@@ -20,6 +20,7 @@ export const requestsMock: DataProductRequest[] = [
         subject: 'Do you have data on preprocessing for ML models',
         message: 'Hello, I am looking for datasets or documentation related to preprocessing steps used in machine learning projects. Could you point me to the available resources?',
         status: 'Answered',
+        response: 'Documentation on preprocessing workflows is available in the ML Knowledge Hub. We have also shared links to the feature engineering and data cleaning guidelines.',
     },
     {
         id: '3',
@@ -50,6 +51,7 @@ export const requestsMock: DataProductRequest[] = [
         subject: 'Need access mode changed from read-only to read-write for my team',
         message: 'Our team now needs to contribute corrections and annotations directly to the data product. Please update our permissions accordingly.',
         status: 'Answered',
+        response: 'I have updated your permissions to read-write access for the Sales Forecasting DP.',
     },
     {
         id: '6',
@@ -80,6 +82,7 @@ export const requestsMock: DataProductRequest[] = [
         subject: 'How often are the public datasets updated?',
         message: 'Could you clarify the update frequency for the publicly available datasets? I would like to understand how fresh the data is.',
         status: 'Answered',
+        response: 'The public datasets are updated on a monthly basis to ensure you have access to the most recent information.',
     },
     {
         id: '9',
@@ -90,6 +93,7 @@ export const requestsMock: DataProductRequest[] = [
         subject: 'Need temporary analyst access for audit purposes',
         message: 'I require temporary access to support an internal audit review. The access would only be needed until the audit process is completed.',
         status: 'Rejected',
+        response: 'Unfortunately, I cannot grant temporary access for audit purposes. Please contact the data governance team for further assistance.',
     },
     {
         id: '10',
