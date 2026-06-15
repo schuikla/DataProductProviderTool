@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from '
 
 interface User {
   username: string;
+  roles: string[];
 }
 
 interface AuthContextType {
@@ -17,8 +18,8 @@ const STORAGE_TOKEN = '@dp-management-platform:auth_token';
 const STORAGE_USER = '@dp-management-platform:user';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-const [user, setUser] = useState<User | null>(null);  
-const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(null);  
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const token = getStoredToken();
@@ -34,7 +35,11 @@ const [isLoading, setIsLoading] = useState(true);
   const login = async (user: string, pass: string): Promise<boolean> => {
     if (user === 'admin' && pass === '123456') {
       const mockToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjMiLCJpYXQiOjE1MTYyMzkwMjJ9.mocksignature"; 
-      const mockUser: User = { username: 'admin' };
+      
+      const mockUser: User = { 
+        username: 'admin',
+        roles: ['Data Owner', 'Developer'] 
+      };
 
       localStorage.setItem(STORAGE_USER, JSON.stringify(mockUser));
       localStorage.setItem(STORAGE_TOKEN, mockToken);
