@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { RequestModalProps } from "../types/RequestsType";
+import type { ReceivedRequestModalProps } from "../types/RequestsType";
 import { StatusBadge } from "./StatusBadge";
 
-export function RequestModal({ request, onClose, onSave }: RequestModalProps) {
+export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedRequestModalProps) {
     const [replyMessage, setReplyMessage] = useState(request.response || "");
     const [decision, setDecision] = useState<"accept" | "reject" | null>(() => {
         if (request.status === "Accepted") return "accept";

@@ -1,4 +1,4 @@
-export type DataProductRequest = {
+export type DataProductReceivedRequest = {
     id: string;
     date: string;
     sender: string;
@@ -6,16 +6,36 @@ export type DataProductRequest = {
     type: RequestType;
     dp: string;
     subject: string;
-    status: RequestStatus;
+    status: ReceivedRequestStatus;
     response?: string;
 };
 
-export type RequestStatus = 'Pending' | 'Answered' | 'Accepted' | 'Rejected' | 'Draft';
+export type DataProductSentRequest = {
+    id: string;
+    date: string;
+    type: RequestType;
+    message?: string;
+    receiver: string;
+    subject: string;
+    status: SentRequestStatus;
+    response?: string;
+};
+
+export type RequestUnion = DataProductReceivedRequest | DataProductSentRequest;
+
+export type ReceivedRequestStatus = 'Pending' | 'Answered' | 'Accepted' | 'Rejected' | 'Draft';
+export type SentRequestStatus = 'Answer Received' | 'Sent' | 'Draft';
 
 export type RequestType = 'New DP' | 'General Inquiry' | 'Access Request' | 'Problem Report' | 'Change Request';
 
-export type RequestModalProps = {
-    request: DataProductRequest; 
+export type ReceivedRequestModalProps = {
+    request: DataProductReceivedRequest;
     onClose: () => void;
-    onSave: (updatedRequest: DataProductRequest) => void;
+    onSave: (updatedRequest: DataProductReceivedRequest) => void;
+}
+
+export type RequestsBaseTableProps = {
+    requests: RequestUnion[];
+    isSent: boolean;
+    onRowClick?: (request: RequestUnion) => void;
 }

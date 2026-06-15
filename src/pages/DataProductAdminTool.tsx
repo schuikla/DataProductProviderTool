@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { SideTabMenuContainer } from '../components/SideTabMenuContainer';
 import { MonitoringContent, OperationTabContent } from '../components/OperationTabContent';
 import type { SideTabType } from '../types/SideTabType';
-import { RequestsTable } from '../components/RequestsTable';
+import { ReceivedRequests } from '../components/ReceivedRequests';
+import { SentRequests } from '../components/SentRequests';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -10,29 +11,37 @@ const MAIN_TABS = [
 ];
 
 const SIDE_TABS_MY_DP: SideTabType[] = [
-    { id: 'operation', label: 'Operation', component: () => <OperationTabContent />, subTabs: [
-        { id: 'requests', label: 'Requests', component: () => <RequestsTable /> },
-        { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent /> },],
-     },
-    { id: 'maintenance', label: 'Maintenance', component: () => <div>Maintenance Content</div>, subTabs: [
-        { id: 'change data product', label: 'Change Data Product', component: () => <div>Change Data Product Content</div> },]
+    {
+        id: 'operation', label: 'Operation', component: () => <OperationTabContent />, subTabs: [
+            { id: 'received-requests', label: 'Received Requests', component: () => <ReceivedRequests /> },
+            { id: 'sent-requests', label: 'Sent Requests', component: () => <SentRequests /> },
+            { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent /> },],
     },
-    { id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div>, subTabs: [
-        { id: 'retire data product', label: 'Retire Data Product', component: () => <div>Retire Data Product Content</div> },]
+    {
+        id: 'maintenance', label: 'Maintenance', component: () => <div>Maintenance Content</div>, subTabs: [
+            { id: 'change data product', label: 'Change Data Product', component: () => <div>Change Data Product Content</div> },]
+    },
+    {
+        id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div>, subTabs: [
+            { id: 'retire data product', label: 'Retire Data Product', component: () => <div>Retire Data Product Content</div> },]
     },
 ];
 
 const SIDE_TABS_BUILD_DP: SideTabType[] = [
-    { id: 'invention', label: 'Invention', component: () => <div>Invention Content</div>, subTabs: [
-        { id: 'draft', label: 'Draft', component: () => <div>Drafting Content</div> },
-        { id: 'validate', label: 'Validate', component: () => <div>Validation Content</div> },
-    ] },
+    {
+        id: 'invention', label: 'Invention', component: () => <div>Invention Content</div>, subTabs: [
+            { id: 'draft', label: 'Draft', component: () => <div>Drafting Content</div> },
+            { id: 'validate', label: 'Validate', component: () => <div>Validation Content</div> },
+        ]
+    },
     { id: 'design', label: 'Design', component: () => <div>Design Content</div> },
-    { id: 'implementation', label: 'Implementation', component: () => <div>Implementation Content</div>, subTabs: [
-        { id: 'components', label: 'Components', component: () => <div>Components Content</div> },
-        { id: 'metadata', label: 'Metadata', component: () => <div>Metadata Content</div> },
-        { id: 'deployment', label: 'Deployment', component: () => <div>Deployment Content</div> },
-    ] },
+    {
+        id: 'implementation', label: 'Implementation', component: () => <div>Implementation Content</div>, subTabs: [
+            { id: 'components', label: 'Components', component: () => <div>Components Content</div> },
+            { id: 'metadata', label: 'Metadata', component: () => <div>Metadata Content</div> },
+            { id: 'deployment', label: 'Deployment', component: () => <div>Deployment Content</div> },
+        ]
+    },
 ];
 
 export function DataProductAdminTool() {

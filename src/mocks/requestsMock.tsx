@@ -1,6 +1,6 @@
-import { type DataProductRequest } from "../types/RequestsType";
+import { type DataProductReceivedRequest, type DataProductSentRequest } from "../types/RequestsType";
 
-export const requestsMock: DataProductRequest[] = [
+export const receivedRequestsMock: DataProductReceivedRequest[] = [
     {
         id: '1',
         date: '27.04.2026',
@@ -104,5 +104,17 @@ export const requestsMock: DataProductRequest[] = [
         subject: 'Would like API support for automated reporting',
         message: 'Our reporting workflow is currently manual. An API endpoint would allow us to automate data extraction and reporting tasks.',
         status: 'Draft',
+    },
+];
+
+export const sentRequestsMock: DataProductSentRequest[] = [
+    {
+        id: '1',
+        date: '27.04.2026',
+        type: 'General Inquiry',
+        receiver: 'Data Product Team',
+        subject: 'Requesting new data product for market analysis',
+        message: 'Hi team,\n\nI would like to request the creation of a new data product focused on market analysis. The data product should include datasets such as:\n- Market trends\n- Competitor analysis\n- Customer feedback\n\nThis data product will help us gain insights into market dynamics and improve our strategic decision-making. Please let me know if you need any additional information or if there are specific requirements for this request.\n\nThank you!',
+        status: 'Sent',
     },
 ];
