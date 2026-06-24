@@ -16,11 +16,11 @@ const CustomLegend = (props: any) => {
                             className="w-2 h-2 rounded-full block"
                             style={{ backgroundColor: entry.color }}
                         />
-                        <span className="text-slate-600 truncate max-w-[80px]" title={entry.value}>
+                        <span className="text-slate-400 truncate max-w-[80px]" title={entry.value}>
                             {entry.value}
                         </span>
                     </div>
-                    <span className="font-bold text-slate-800">
+                    <span className="font-bold text-slate-200">
                         {Math.trunc(entry.payload.value)}%
                     </span>
                 </li>
@@ -31,8 +31,8 @@ const CustomLegend = (props: any) => {
 
 export function MetricPieChart({ data, title, infoText }: { data: { name: string, value: number }[], title: string, infoText?: string }) {
     return (
-        <div className="bg-white rounded p-4 flex flex-col relative shadow-sm h-40 justify-between">
-            <span className="text-slate-600 text-xs font-medium uppercase tracking-wider text-center mb-1">
+        <div className="bg-slate-900 border border-slate-800 rounded p-4 flex flex-col relative shadow-sm h-40 justify-between">
+            <span className="text-slate-400 text-xs font-medium uppercase tracking-wider text-center mb-1">
                 {title}
             </span>
 

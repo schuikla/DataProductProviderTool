@@ -3,8 +3,8 @@ import { InfoIcon } from "./InfoIcon";
 export function MetricCard({ title, percentage, infoText }: { title: string, percentage: number, infoText: string }) {
     const type = percentage >= 80 ? 'success' : percentage >= 40 ? 'warning' : 'danger';
     return (
-        <div className="bg-white rounded p-4 flex flex-col items-center relative shadow-sm h-40 justify-between">
-            <span className="text-slate-600 text-xs font-medium uppercase tracking-wider">{title}</span>
+        <div className="bg-slate-900 border border-slate-800 rounded p-4 flex flex-col items-center relative shadow-sm h-40 justify-between">
+            <span className="text-slate-400 text-xs font-medium uppercase tracking-wider">{title}</span>
             <div className="flex-1 flex items-center justify-center">
                 <DonutChart
                     percentage={Math.trunc(percentage)}
@@ -32,8 +32,7 @@ function DonutChart({ percentage, colorClass, strokeColor }: { percentage: numbe
     return (
         <div className="relative flex items-center justify-center">
             <svg className="transform -rotate-90 w-24 h-24">
-                <circle cx="48" cy="48" r={radius} stroke="currentColor" strokeWidth="8" fill="transparent" className="text-slate-200" />
-                <circle
+                <circle cx="48" cy="48" r={radius} stroke="currentColor" strokeWidth="8" fill="transparent" className="text-slate-800" />                <circle
                     cx="48" cy="48" r={radius}
                     stroke={strokeColor}
                     strokeWidth="8" fill="transparent"

@@ -4,8 +4,8 @@ import { InfoIcon } from "./InfoIcon";
 const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
         return (
-            <div className="bg-white border border-slate-200 p-3 rounded shadow-lg flex flex-col gap-1 z-50 min-w-[120px]">
-                <span className="text-slate-500 text-xs font-semibold uppercase border-b border-slate-100 pb-1 mb-1">
+            <div className="bg-slate-950 border border-slate-800 p-3 rounded shadow-xl flex flex-col gap-1 z-50 min-w-[120px]">
+                <span className="text-slate-400 text-xs font-semibold uppercase border-b border-slate-800 pb-1 mb-1">
                     {label}
                 </span>
                 {payload.map((entry: any, index: number) => (
@@ -53,16 +53,15 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
     const isComparing = !!specificData;
 
     return (
-        <div className="bg-white rounded p-4 flex flex-col items-center relative shadow-sm h-64 justify-between">
-            <span className="text-slate-600 text-xs font-medium uppercase tracking-wider w-full text-left mb-4">
+        <div className="bg-slate-900 border border-slate-800 rounded p-4 flex flex-col items-center relative h-64 justify-between">
+            <span className="text-slate-400 text-xs font-medium uppercase tracking-wider w-full text-left mb-4">
                 Successful Access Requests
             </span>
 
             <div className="flex-1 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-
+                        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
                         <XAxis
                             dataKey="label"
                             stroke="#64748b"
@@ -78,8 +77,8 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
                             axisLine={false}
                         />
 
-                        <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#e2e8f0', strokeWidth: 2 }} />
-
+                        <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#334155', strokeWidth: 2 }} />
+                        
                         <Line
                             type="monotone"
                             dataKey="Total Requests"
