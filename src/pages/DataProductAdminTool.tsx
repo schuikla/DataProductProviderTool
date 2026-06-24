@@ -29,10 +29,7 @@ const SIDE_TABS_MY_DP: SideTabType[] = [
 
 const SIDE_TABS_BUILD_DP: SideTabType[] = [
     {
-        id: 'invention', label: 'Invention', component: () => <div>Invention Content</div>, subTabs: [
-            { id: 'draft', label: 'Draft', component: () => <div>Drafting Content</div> },
-            { id: 'validate', label: 'Validate', component: () => <div>Validation Content</div> },
-        ]
+        id: 'invention', label: 'Invention', component: () => <div>Invention Content</div>
     },
     { id: 'design', label: 'Design', component: () => <div>Design Content</div> },
     {
