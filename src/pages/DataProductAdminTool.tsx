@@ -4,6 +4,7 @@ import { MonitoringContent, OperationTabContent } from '../components/OperationT
 import type { SideTabType } from '../types/SideTabType';
 import { ReceivedRequests } from '../components/ReceivedRequests';
 import { SentRequests } from '../components/SentRequests';
+import { MetadataManager } from '../components/MetadataManager';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -35,7 +36,7 @@ const SIDE_TABS_BUILD_DP: SideTabType[] = [
     {
         id: 'implementation', label: 'Implementation', component: () => <div>Implementation Content</div>, subTabs: [
             { id: 'components', label: 'Components', component: () => <div>Components Content</div> },
-            { id: 'metadata', label: 'Metadata', component: () => <div>Metadata Content</div> },
+            { id: 'metadata', label: 'Metadata', component: () => <MetadataManager /> },
             { id: 'deployment', label: 'Deployment', component: () => <div>Deployment Content</div> },
         ]
     },
