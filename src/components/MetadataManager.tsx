@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../mocks/implementationMock"; 
+import { LAST_SELECTED_DP, LAST_SELECTED_VER, STORAGE_KEY} from "./ComponentsManager";
 import { MetadataForm } from "./MetadataForm";
-
-const STORAGE_KEY = '@dp-management-platform:dps_database';
 
 export function MetadataManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
@@ -12,6 +11,8 @@ export function MetadataManager() {
 
     useEffect(() => {
         const savedJSON = localStorage.getItem(STORAGE_KEY);
+        const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
+        const lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
         let initialData: DataProduct[];
 
         if (savedJSON) {
@@ -21,9 +22,9 @@ export function MetadataManager() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(initialData));
         }
 
+        setSelectedDpId(lastDp && initialData.find(d => d.id === lastDp) ? lastDp : initialData[0].id);
+        setSelectedVersionNum(lastVer || initialData[0].versions[0].versionNumber);
         setDatabase(initialData);
-        setSelectedDpId(initialData[0].id);
-        setSelectedVersionNum(initialData[0].versions[0].versionNumber);
     }, []);
 
     useEffect(() => {
@@ -35,6 +36,9 @@ export function MetadataManager() {
             
             setDraftMetadata(JSON.parse(JSON.stringify(activeVersion.metadata)));
             
+            sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
+            sessionStorage.setItem(LAST_SELECTED_VER, activeVersion.versionNumber);
+
             if (!activeDP.versions.find(v => v.versionNumber === selectedVersionNum)) {
                 setSelectedVersionNum(activeVersion.versionNumber);
             }

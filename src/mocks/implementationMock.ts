@@ -12,7 +12,7 @@ export type DataProductVersion = {
         estimatedEOL: string; slas: SLA[]; regulations: Regulation[]; endpoints: Endpoint[]; contacts: Contact[];
     };
     implementation: {
-        transformationsFile: string | null; accessModesFile: string | null; complianceCheckedBy: string | null;
+        transformationsFile: string[]; accessModesFile: string[]; complianceCheckedBy: string | null;
     }
 };
 
@@ -37,7 +37,7 @@ export type DataProduct = {
 //                     regulations: [{ id: "1", name: "GDPR", description: "PII data masked" }],
 //                     endpoints: [{ id: "1", name: "Prod API", deliveryFormat: "JSON", authMethod: "OAuth2", description: "Main access" }]
 //                 },
-//                 implementation: { transformationsFile: null, accessModesFile: null, complianceCheckedBy: null }
+//                 implementation: { transformationsFile: [], accessModesFile: [], complianceCheckedBy: null }
 //             }
 //         ]
 //     },
@@ -68,7 +68,7 @@ export const generateEmptyDP = (idSuffix: number): DataProduct => ({
                 id: "", name: "", domain: "", owner: "", source: "", dataModel: "", description: "",
                 estimatedEOL: "", slas: [], regulations: [], endpoints: [], contacts: []
             },
-            implementation: { transformationsFile: null, accessModesFile: null, complianceCheckedBy: null }
+            implementation: { transformationsFile: [], accessModesFile: [], complianceCheckedBy: null }
         }
     ]
 });
