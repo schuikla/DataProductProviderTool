@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { metricsMock, ratingMock } from "../mocks/monitoringMock";
-import { StarRating } from "./StarRating";
+import { RatingLegendTooltip, StarRating } from "./StarRating";
 import { MetricCard } from "./MetricCard";
 import { InfoIcon } from "./InfoIcon";
 import type { ConsumerRating, Metric, MonitoringData, Period } from "../types/MetricsType";
@@ -42,7 +42,10 @@ export function MonitoringContent() {
             <div className="flex items-center gap-3 mb-8">
                 <span className="text-slate-200 text-md">Consumer Rating:</span>
                 {rating !== undefined && <StarRating rating={rating} />}
-                <InfoIcon />
+                <div className="relative flex items-center group cursor-pointer">
+                    <InfoIcon />
+                    <RatingLegendTooltip />
+                </div>
             </div>
 
             <div className="flex items-center justify-between mb-4">
