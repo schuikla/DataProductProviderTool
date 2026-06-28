@@ -69,7 +69,7 @@ export const generateEmptyDP = (idSuffix: number): DataProduct => ({
     name: `New Data Product ${idSuffix}`,
     versions: [
         {
-            versionNumber: "1.0",
+            versionNumber: "1",
             metadata: {
                 id: "", name: "", domain: "", owner: "", source: "", dataModel: "", description: "",
                 estimatedEOL: "", slas: [], regulations: [], endpoints: [], contacts: []

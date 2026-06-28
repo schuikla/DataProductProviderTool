@@ -21,8 +21,7 @@ const SIDE_TABS_MY_DP: SideTabType[] = [
             { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent /> },],
     },
     {
-        id: 'maintenance', label: 'Maintenance', component: () => <div>Maintenance Content</div>, subTabs: [
-            { id: 'change data product', label: 'Change Data Product', component: () => <div>Change Data Product Content</div> },]
+        id: 'maintenance', label: 'Maintenance', component: () => <div>Maintenance Content</div>
     },
     {
         id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div>, subTabs: [
