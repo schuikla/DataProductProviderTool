@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../mocks/implementationMock"; 
+import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType"; 
 import { LAST_SELECTED_DP, LAST_SELECTED_VER, STORAGE_KEY} from "./ComponentsManager";
 import { MetadataForm } from "./MetadataForm";
 

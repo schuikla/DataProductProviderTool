@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { metricsMock, ratingMock } from "../mocks/monitoringMock";
-import { RatingLegendTooltip, StarRating } from "./StarRating";
-import { MetricCard } from "./MetricCard";
-import { InfoIcon } from "./InfoIcon";
-import type { ConsumerRating, Metric, MonitoringData, Period } from "../types/MetricsType";
-import { DropDownFilter } from "./DropDownFilter";
-import { MetricPieChart } from "./MetricPieChart";
+import { metricsMock, ratingMock } from "../../../mocks/monitoringMock";
+import { RatingLegendTooltip, StarRating } from "../../StarRating";
+import { MetricCard } from "../../MetricCard";
+import { InfoIcon } from "../../InfoIcon";
+import type { ConsumerRating, Metric, MonitoringData, Period } from "../../../types/MetricsType";
+import { DropDownFilter } from "../../DropDownFilter";
+import { MetricPieChart } from "../../MetricPieChart";
 import { AccessRequestsLineChart } from "./AccessRequestsLineChart";
 
 const FILTER_OPTIONS = metricsMock ? Object.keys(metricsMock).filter((key) => key !== 'General').concat(['All']) : [];

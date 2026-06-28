@@ -1,4 +1,4 @@
-import type { DeploymentStatus } from "../mocks/implementationMock";
+import type { DeploymentStatus } from "../types/DataProductType";
 import type { ReceivedRequestStatus, SentRequestStatus, } from "../types/RequestsType";
 
 export function StatusBadge({ status }: { status: ReceivedRequestStatus | SentRequestStatus | DeploymentStatus }) {

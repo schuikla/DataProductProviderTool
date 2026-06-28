@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { sentRequestsMock } from "../mocks/requestsMock";
-import type { DataProductSentRequest } from "../types/RequestsType";
-import { RequestsBaseTable } from "./RequestsBaseTable";
+import { sentRequestsMock } from "../../../mocks/requestsMock";
+import type { DataProductSentRequest } from "../../../types/RequestsType";
+import { RequestsBaseTable } from "../../RequestsBaseTable";
 import { SentRequestModal } from "./SentRequestModal";
 
 export function SentRequests() {

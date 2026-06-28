@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { ReceivedRequestModalProps } from "../types/RequestsType";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge } from "../../StatusBadge";
+import type { ReceivedRequestModalProps } from "../../../types/RequestsType";
 
 export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedRequestModalProps) {
     const [replyMessage, setReplyMessage] = useState(request.response || "");

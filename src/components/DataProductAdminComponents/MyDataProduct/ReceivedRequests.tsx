@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { receivedRequestsMock } from "../mocks/requestsMock";
-import { DropDownFilter } from "./DropDownFilter";
+import { receivedRequestsMock } from "../../../mocks/requestsMock";
+import { DropDownFilter } from "../../DropDownFilter";
 import { ReceivedRequestModal } from "./ReceivedRequestModal";
-import type { DataProductReceivedRequest } from "../types/RequestsType";
-import { RequestsBaseTable } from "./RequestsBaseTable";
+import type { DataProductReceivedRequest } from "../../../types/RequestsType";
+import { RequestsBaseTable } from "../../RequestsBaseTable";
 
 const FILTER_OPTIONS = ["All", ...Array.from(new Set(receivedRequestsMock.map(req => req.dp)))];
 
@@ -34,7 +34,7 @@ export function ReceivedRequests() {
                 <ReceivedRequestModal
                     request={selectedRequest}
                     onClose={() => setSelectedRequest(null)}
-                    onSave={(updatedReq) => {
+                    onSave={(updatedReq: DataProductReceivedRequest) => {
                         setRequests((prev) => prev.map((req) => req.id === updatedReq.id ? updatedReq : req));
                         setSelectedRequest(null);
                     }}

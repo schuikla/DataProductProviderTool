@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { StatusBadge } from "./StatusBadge";
-import type { DataProductSentRequest } from "../types/RequestsType";
+import { StatusBadge } from "../../StatusBadge";
+import type { DataProductSentRequest } from "../../../types/RequestsType";
 
 export function SentRequestModal({
     initialRequest,

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { SideTabMenuContainer } from '../components/SideTabMenuContainer';
-import { MonitoringContent, OperationTabContent } from '../components/OperationTabContent';
+import { MonitoringContent, OperationTabContent } from '../components/DataProductAdminComponents/MyDataProduct/OperationTabContent';
 import type { SideTabType } from '../types/SideTabType';
-import { ReceivedRequests } from '../components/ReceivedRequests';
-import { SentRequests } from '../components/SentRequests';
-import { MetadataManager } from '../components/MetadataManager';
-import { ComponentsManager } from '../components/ComponentsManager';
-import { DeploymentManager } from '../components/DeploymentManager';
+import { ReceivedRequests } from '../components/DataProductAdminComponents/MyDataProduct/ReceivedRequests';
+import { SentRequests } from '../components/DataProductAdminComponents/MyDataProduct/SentRequests';
+import { MetadataManager } from '../components/DataProductAdminComponents/BuildDataProduct/MetadataManager';
+import { ComponentsManager } from '../components/DataProductAdminComponents/BuildDataProduct/ComponentsManager';
+import { DeploymentManager } from '../components/DataProductAdminComponents/BuildDataProduct/DeploymentManager';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },

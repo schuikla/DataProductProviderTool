@@ -19,7 +19,7 @@ export const metricsMock: MonitoringData = {
         today: {
             availability: 80,
             upstreamAvailability: 72,
-            accessRequests: generateTimeSeries('today', 45), // Base de 45 acessos por hora
+            accessRequests: generateTimeSeries('today', 45),
             consumptionMode: [
                 { name: 'Download', value: 60 }, { name: 'Direct Access', value: 25 }, { name: 'API Access', value: 15 },
             ],
@@ -27,7 +27,7 @@ export const metricsMock: MonitoringData = {
         week: {
             availability: 84,
             upstreamAvailability: 76,
-            accessRequests: generateTimeSeries('week', 310), // Base de 310 por dia
+            accessRequests: generateTimeSeries('week', 310),
             consumptionMode: [
                 { name: 'Download', value: 54 }, { name: 'Direct Access', value: 31 }, { name: 'API Access', value: 15 },
             ],

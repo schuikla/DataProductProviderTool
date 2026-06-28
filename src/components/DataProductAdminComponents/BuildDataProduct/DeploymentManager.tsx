@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../mocks/implementationMock"; 
+import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType"; 
 import { LAST_SELECTED_DP, LAST_SELECTED_VER, STORAGE_KEY } from "./ComponentsManager";
 import { PublicationRequestModal } from "./PublicationRequestModal";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge } from "../../StatusBadge";
 
 export function DeploymentManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);

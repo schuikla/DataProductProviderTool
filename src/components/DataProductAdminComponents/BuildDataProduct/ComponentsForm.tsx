@@ -1,4 +1,4 @@
-import type { DataProductVersion } from "../mocks/implementationMock";
+import type { DataProductVersion } from "../../../types/DataProductType";
 
 interface ComponentsFormProps {
     data: DataProductVersion['implementation'];

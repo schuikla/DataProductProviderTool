@@ -1,5 +1,5 @@
-import { InfoIcon } from "./InfoIcon";
-import type { DataProductVersion } from "../mocks/implementationMock";
+import { InfoIcon } from "../../InfoIcon";
+import type { DataProductVersion } from "../../../types/DataProductType";
 
 interface MetadataFormProps {
     data: DataProductVersion['metadata'];

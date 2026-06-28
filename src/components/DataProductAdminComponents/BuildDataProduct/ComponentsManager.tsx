@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../mocks/implementationMock";
+import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType";
 import { ComponentsForm } from "./ComponentsForm";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../../../contexts/AuthContext";
 
 export const STORAGE_KEY = '@dp-management-platform:dps_database';
 export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
