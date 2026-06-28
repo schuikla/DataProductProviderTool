@@ -6,6 +6,7 @@ import { ReceivedRequests } from '../components/ReceivedRequests';
 import { SentRequests } from '../components/SentRequests';
 import { MetadataManager } from '../components/MetadataManager';
 import { ComponentsManager } from '../components/ComponentsManager';
+import { DeploymentManager } from '../components/DeploymentManager';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -38,7 +39,7 @@ const SIDE_TABS_BUILD_DP: SideTabType[] = [
         id: 'implementation', label: 'Implementation', component: () => <div>Implementation Content</div>, subTabs: [
             { id: 'components', label: 'Components', component: () => <ComponentsManager /> },
             { id: 'metadata', label: 'Metadata', component: () => <MetadataManager /> },
-            { id: 'deployment', label: 'Deployment', component: () => <div>Deployment Content</div> },
+            { id: 'deployment', label: 'Deployment', component: () => <DeploymentManager /> },
         ]
     },
 ];

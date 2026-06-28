@@ -2,7 +2,7 @@ export type Contact = { id: string; name: string; role: string };
 export type SLA = { id: string; name: string; description: string };
 export type Regulation = { id: string; name: string; description: string };
 export type Endpoint = { id: string; name: string; deliveryFormat: string; authMethod: string; description: string };
-
+export type DeploymentStatus = "Not created" | "Draft" | "Pending" | "Approved" | "Denied";
 
 export type DataProductVersion = {
     versionNumber: string;
@@ -13,6 +13,12 @@ export type DataProductVersion = {
     };
     implementation: {
         transformationsFile: string[]; accessModesFile: string[]; complianceCheckedBy: string | null;
+    };
+    deployment: {
+        requestStatus: DeploymentStatus;
+        requestMessage: string;
+        isPublished: boolean;
+        hasUnpublishedChanges: boolean;
     }
 };
 
@@ -68,7 +74,13 @@ export const generateEmptyDP = (idSuffix: number): DataProduct => ({
                 id: "", name: "", domain: "", owner: "", source: "", dataModel: "", description: "",
                 estimatedEOL: "", slas: [], regulations: [], endpoints: [], contacts: []
             },
-            implementation: { transformationsFile: [], accessModesFile: [], complianceCheckedBy: null }
+            implementation: { transformationsFile: [], accessModesFile: [], complianceCheckedBy: null },
+            deployment: {
+                requestStatus: "Not created",
+                requestMessage: "",
+                isPublished: false,
+                hasUnpublishedChanges: false
+            }
         }
     ]
 });
