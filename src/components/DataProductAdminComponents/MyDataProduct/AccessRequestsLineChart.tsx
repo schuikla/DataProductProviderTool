@@ -26,7 +26,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 
 interface TimeSeriesData {
     label: string;
-    successful: number;
+    value: number;
 }
 
 interface AccessRequestsLineChartProps {
@@ -40,11 +40,11 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
     const chartData = generalData.map((genItem, index) => {
         const dataPoint: any = {
             label: genItem.label,
-            "Total Requests": genItem.successful
+            "Total Requests": genItem.value
         };
 
         if (specificData && specificData[index]) {
-            dataPoint[specificName || "Specific DP"] = specificData[index].successful;
+            dataPoint[specificName || "Specific DP"] = specificData[index].value;
         }
 
         return dataPoint;

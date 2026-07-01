@@ -1,0 +1,615 @@
+{
+  "receivedRequests": [
+    {
+      "id": "1",
+      "date": "27.04.2026",
+      "sender": "Laura Schuiki",
+      "type": "New DP",
+      "dp": "General",
+      "subject": "Need new DP for my super important use case",
+      "message": "Hi team,\n\nI would like to request the creation of a new data product for my project. The data product should include the following datasets:\n- Customer demographics\n- Purchase history\n- Web analytics\n\nThe main use case for this data product is to perform advanced customer segmentation and personalized marketing campaigns. Please let me know if you need any additional information or if there are any specific requirements for the data product.\n\nThank you!\nLaura",
+      "status": "Answered",
+      "response": "foo"
+    },
+    {
+      "id": "2",
+      "date": "26.04.2026",
+      "sender": "Leonard Labes",
+      "type": "General Inquiry",
+      "dp": "General",
+      "subject": "Do you have data on preprocessing for ML models",
+      "message": "Hello, I am looking for datasets or documentation related to preprocessing steps used in machine learning projects. Could you point me to the available resources?",
+      "status": "Answered",
+      "response": "Documentation on preprocessing workflows is available in the ML Knowledge Hub. We have also shared links to the feature engineering and data cleaning guidelines."
+    },
+    {
+      "id": "3",
+      "date": "25.04.2026",
+      "sender": "Marina Costa",
+      "type": "Access Request",
+      "dp": "Customer Analytics DP",
+      "subject": "Requesting access to historical churn datasets",
+      "message": "I need access to the historical churn datasets for an ongoing retention analysis project. Access for the next few weeks would be sufficient.",
+      "status": "Pending",
+      "response": ""
+    },
+    {
+      "id": "4",
+      "date": "24.04.2026",
+      "sender": "Daniel Fischer",
+      "type": "Problem Report",
+      "dp": "Fraud Detection DP",
+      "subject": "Dataset export is failing for large CSV files",
+      "message": "When exporting datasets larger than 500 MB, the download process fails with a timeout error. Smaller exports work as expected.",
+      "status": "Draft",
+      "response": ""
+    },
+    {
+      "id": "5",
+      "date": "23.04.2026",
+      "sender": "Alicia Romero",
+      "type": "Change Request",
+      "dp": "Sales Forecasting DP",
+      "subject": "Need access mode changed from read-only to read-write for my team",
+      "message": "Our team now needs to contribute corrections and annotations directly to the data product. Please update our permissions accordingly.",
+      "status": "Answered",
+      "response": "I have updated your permissions to read-write access for the Sales Forecasting DP."
+    },
+    {
+      "id": "6",
+      "date": "22.04.2026",
+      "sender": "Tom Becker",
+      "type": "New DP",
+      "dp": "General",
+      "subject": "Proposal for a new logistics optimization DP",
+      "message": "I would like to propose a new data product focused on shipment tracking, warehouse utilization, and delivery performance metrics.",
+      "status": "Pending",
+      "response": ""
+    },
+    {
+      "id": "7",
+      "date": "21.04.2026",
+      "sender": "Sophie Muller",
+      "type": "Problem Report",
+      "dp": "Customer Analytics DP",
+      "subject": "Several records are missing customer segments",
+      "message": "We noticed that a portion of customer records returned by the latest dataset refresh do not contain segment information.",
+      "status": "Draft",
+      "response": ""
+    },
+    {
+      "id": "8",
+      "date": "20.04.2026",
+      "sender": "Ricardo Mendes",
+      "type": "General Inquiry",
+      "dp": "General",
+      "subject": "How often are the public datasets updated?",
+      "message": "Could you clarify the update frequency for the publicly available datasets? I would like to understand how fresh the data is.",
+      "status": "Answered",
+      "response": "The public datasets are updated on a monthly basis to ensure you have access to the most recent information."
+    },
+    {
+      "id": "9",
+      "date": "19.04.2026",
+      "sender": "Nina Hartmann",
+      "type": "Access Request",
+      "dp": "Fraud Detection DP",
+      "subject": "Need temporary analyst access for audit purposes",
+      "message": "I require temporary access to support an internal audit review. The access would only be needed until the audit process is completed.",
+      "status": "Rejected",
+      "response": "Unfortunately, I cannot grant temporary access for audit purposes. Please contact the data governance team for further assistance."
+    },
+    {
+      "id": "10",
+      "date": "18.04.2026",
+      "sender": "Ethan Walker",
+      "type": "Problem Report",
+      "dp": "Sales Forecasting DP",
+      "subject": "Would like API support for automated reporting",
+      "message": "Our reporting workflow is currently manual. An API endpoint would allow us to automate data extraction and reporting tasks.",
+      "status": "Draft",
+      "response": ""
+    }
+  ],
+  "sentRequests": [
+    {
+      "id": "1",
+      "date": "27.04.2026",
+      "type": "General Inquiry",
+      "receiver": "Data Product Team",
+      "subject": "Requesting new data product for market analysis",
+      "message": "Hi team,\n\nI would like to request the creation of a new data product focused on market analysis. The data product should include datasets such as:\n- Market trends\n- Competitor analysis\n- Customer feedback\n\nThis data product will help us gain insights into market dynamics and improve our strategic decision-making. Please let me know if you need any additional information or if there are specific requirements for this request.\n\nThank you!",
+      "status": "Sent"
+    },
+    {
+      "id": "1782868915264",
+      "date": "01.07.2026",
+      "type": "General Inquiry",
+      "subject": "Teste final",
+      "receiver": "foo",
+      "message": "barrr",
+      "status": "Sent"
+    }
+  ],
+  "metrics": {
+    "Customer Analytics DP": {
+      "today": {
+        "availability": 80,
+        "upstreamAvailability": 72,
+        "accessRequests": [
+          {
+            "label": "00:00",
+            "value": 5
+          },
+          {
+            "label": "06:00",
+            "value": 10
+          },
+          {
+            "label": "12:00",
+            "value": 20
+          },
+          {
+            "label": "18:00",
+            "value": 10
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 60
+          },
+          {
+            "name": "Direct Access",
+            "value": 25
+          },
+          {
+            "name": "API Access",
+            "value": 15
+          }
+        ]
+      },
+      "week": {
+        "availability": 84,
+        "upstreamAvailability": 76,
+        "accessRequests": [
+          {
+            "label": "Mon",
+            "value": 40
+          },
+          {
+            "label": "Tue",
+            "value": 45
+          },
+          {
+            "label": "Wed",
+            "value": 50
+          },
+          {
+            "label": "Thu",
+            "value": 60
+          },
+          {
+            "label": "Fri",
+            "value": 55
+          },
+          {
+            "label": "Sat",
+            "value": 30
+          },
+          {
+            "label": "Sun",
+            "value": 30
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 54
+          },
+          {
+            "name": "Direct Access",
+            "value": 31
+          },
+          {
+            "name": "API Access",
+            "value": 15
+          }
+        ]
+      },
+      "month": {
+        "availability": 88,
+        "upstreamAvailability": 82,
+        "accessRequests": [
+          {
+            "label": "Week 1",
+            "value": 300
+          },
+          {
+            "label": "Week 2",
+            "value": 320
+          },
+          {
+            "label": "Week 3",
+            "value": 290
+          },
+          {
+            "label": "Week 4",
+            "value": 340
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 49
+          },
+          {
+            "name": "Direct Access",
+            "value": 33
+          },
+          {
+            "name": "API Access",
+            "value": 18
+          }
+        ]
+      },
+      "year": {
+        "availability": 92,
+        "upstreamAvailability": 87,
+        "accessRequests": [
+          {
+            "label": "Q1",
+            "value": 3500
+          },
+          {
+            "label": "Q2",
+            "value": 3800
+          },
+          {
+            "label": "Q3",
+            "value": 3600
+          },
+          {
+            "label": "Q4",
+            "value": 4100
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 42
+          },
+          {
+            "name": "Direct Access",
+            "value": 38
+          },
+          {
+            "name": "API Access",
+            "value": 20
+          }
+        ]
+      }
+    },
+    "Fraud Detection DP": {
+      "today": {
+        "availability": 35,
+        "upstreamAvailability": 41,
+        "accessRequests": [
+          {
+            "label": "00:00",
+            "value": 15
+          },
+          {
+            "label": "06:00",
+            "value": 20
+          },
+          {
+            "label": "12:00",
+            "value": 30
+          },
+          {
+            "label": "18:00",
+            "value": 15
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 25
+          },
+          {
+            "name": "Direct Access",
+            "value": 45
+          },
+          {
+            "name": "API Access",
+            "value": 30
+          }
+        ]
+      },
+      "week": {
+        "availability": 48,
+        "upstreamAvailability": 52,
+        "accessRequests": [
+          {
+            "label": "Mon",
+            "value": 60
+          },
+          {
+            "label": "Tue",
+            "value": 70
+          },
+          {
+            "label": "Wed",
+            "value": 80
+          },
+          {
+            "label": "Thu",
+            "value": 90
+          },
+          {
+            "label": "Fri",
+            "value": 85
+          },
+          {
+            "label": "Sat",
+            "value": 50
+          },
+          {
+            "label": "Sun",
+            "value": 45
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 22
+          },
+          {
+            "name": "Direct Access",
+            "value": 48
+          },
+          {
+            "name": "API Access",
+            "value": 30
+          }
+        ]
+      },
+      "month": {
+        "availability": 61,
+        "upstreamAvailability": 63,
+        "accessRequests": [
+          {
+            "label": "Week 1",
+            "value": 500
+          },
+          {
+            "label": "Week 2",
+            "value": 550
+          },
+          {
+            "label": "Week 3",
+            "value": 480
+          },
+          {
+            "label": "Week 4",
+            "value": 570
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 18
+          },
+          {
+            "name": "Direct Access",
+            "value": 50
+          },
+          {
+            "name": "API Access",
+            "value": 32
+          }
+        ]
+      },
+      "year": {
+        "availability": 76,
+        "upstreamAvailability": 74,
+        "accessRequests": [
+          {
+            "label": "Q1",
+            "value": 5800
+          },
+          {
+            "label": "Q2",
+            "value": 6200
+          },
+          {
+            "label": "Q3",
+            "value": 6000
+          },
+          {
+            "label": "Q4",
+            "value": 7000
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 15
+          },
+          {
+            "name": "Direct Access",
+            "value": 52
+          },
+          {
+            "name": "API Access",
+            "value": 33
+          }
+        ]
+      }
+    },
+    "Sales Forecasting DP": {
+      "today": {
+        "availability": 67,
+        "upstreamAvailability": 65,
+        "accessRequests": [
+          {
+            "label": "00:00",
+            "value": 20
+          },
+          {
+            "label": "06:00",
+            "value": 30
+          },
+          {
+            "label": "12:00",
+            "value": 40
+          },
+          {
+            "label": "18:00",
+            "value": 30
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 40
+          },
+          {
+            "name": "Direct Access",
+            "value": 35
+          },
+          {
+            "name": "API Access",
+            "value": 25
+          }
+        ]
+      },
+      "week": {
+        "availability": 73,
+        "upstreamAvailability": 71,
+        "accessRequests": [
+          {
+            "label": "Mon",
+            "value": 110
+          },
+          {
+            "label": "Tue",
+            "value": 120
+          },
+          {
+            "label": "Wed",
+            "value": 130
+          },
+          {
+            "label": "Thu",
+            "value": 150
+          },
+          {
+            "label": "Fri",
+            "value": 140
+          },
+          {
+            "label": "Sat",
+            "value": 100
+          },
+          {
+            "label": "Sun",
+            "value": 100
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 38
+          },
+          {
+            "name": "Direct Access",
+            "value": 37
+          },
+          {
+            "name": "API Access",
+            "value": 25
+          }
+        ]
+      },
+      "month": {
+        "availability": 81,
+        "upstreamAvailability": 79,
+        "accessRequests": [
+          {
+            "label": "Week 1",
+            "value": 900
+          },
+          {
+            "label": "Week 2",
+            "value": 950
+          },
+          {
+            "label": "Week 3",
+            "value": 850
+          },
+          {
+            "label": "Week 4",
+            "value": 1100
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 35
+          },
+          {
+            "name": "Direct Access",
+            "value": 39
+          },
+          {
+            "name": "API Access",
+            "value": 26
+          }
+        ]
+      },
+      "year": {
+        "availability": 90,
+        "upstreamAvailability": 86,
+        "accessRequests": [
+          {
+            "label": "Q1",
+            "value": 11000
+          },
+          {
+            "label": "Q2",
+            "value": 12000
+          },
+          {
+            "label": "Q3",
+            "value": 11500
+          },
+          {
+            "label": "Q4",
+            "value": 13500
+          }
+        ],
+        "consumptionMode": [
+          {
+            "name": "Download",
+            "value": 30
+          },
+          {
+            "name": "Direct Access",
+            "value": 42
+          },
+          {
+            "name": "API Access",
+            "value": 28
+          }
+        ]
+      }
+    }
+  },
+  "ratings": {
+    "Customer Analytics DP": 4.5,
+    "Fraud Detection DP": 3.3,
+    "Sales Forecasting DP": 4
+  }
+}

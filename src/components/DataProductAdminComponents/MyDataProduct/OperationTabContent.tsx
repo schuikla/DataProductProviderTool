@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { metricsMock, ratingMock } from "../../../mocks/monitoringMock";
+import { useState, useEffect } from "react";
 import { RatingLegendTooltip, StarRating } from "../../StarRating";
 import { MetricCard } from "../../MetricCard";
 import { InfoIcon } from "../../InfoIcon";
@@ -8,13 +7,10 @@ import { DropDownFilter } from "../../DropDownFilter";
 import { MetricPieChart } from "../../MetricPieChart";
 import { AccessRequestsLineChart } from "./AccessRequestsLineChart";
 
-const FILTER_OPTIONS = metricsMock ? Object.keys(metricsMock).filter((key) => key !== 'General').concat(['All']) : [];
-
 export function OperationTabContent() {
     return (
         <div className="flex flex-col xl:flex-row gap-8 w-full h-full">
-            <span className="text-slate-200 text-sm mb-4">Operation area explanation.
-            </span>
+            <span className="text-slate-200 text-sm mb-4">Operation area explanation.</span>
         </div>
     );
 }
@@ -23,16 +19,38 @@ export function MonitoringContent() {
     const [filter, setFilter] = useState("All");
     const [metricTimeFilter, setMetricTimeFilter] = useState<Period>("today");
 
-    const generalMetrics = getGeneralMetrics(
-        metricsMock,
-        metricTimeFilter,
-    );
+    const [metricsData, setMetricsData] = useState<MonitoringData | null>(null);
+    const [ratingsData, setRatingsData] = useState<ConsumerRating | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
-    const metrics = filter === 'All' ? generalMetrics : metricsMock[filter][metricTimeFilter];
-    const rating = getGeneralRating(ratingMock);
+    useEffect(() => {
+        Promise.all([
+            fetch("http://localhost:3000/metrics").then(res => res.json()),
+            fetch("http://localhost:3000/ratings").then(res => res.json())
+        ])
+            .then(([fetchedMetrics, fetchedRatings]) => {
+                setMetricsData(fetchedMetrics);
+                setRatingsData(fetchedRatings);
+                setIsLoading(false);
+            })
+            .catch(err => console.error("Erro ao carregar dados de monitoramento:", err));
+    }, []);
+
+    if (isLoading || !metricsData || !ratingsData) {
+        return <div className="text-slate-400 p-4">Loading monitoring data...</div>;
+    }
+
+    const FILTER_OPTIONS = Object.keys(metricsData)
+        .filter((key) => key !== 'General')
+        .concat(['All']);
+
+    const generalMetrics = getGeneralMetrics(metricsData, metricTimeFilter);
+    const metrics = filter === 'All' ? generalMetrics : metricsData[filter][metricTimeFilter];
+    const rating = getGeneralRating(ratingsData);
+
     const availability = metrics?.availability;
     const upstreamAvailability = metrics?.upstreamAvailability;
-    const consumptionModeData = metrics?.consumptionMode
+    const consumptionModeData = metrics?.consumptionMode;
     const accessRequests = metrics?.accessRequests;
 
     return (
@@ -63,7 +81,7 @@ export function MonitoringContent() {
                     </select>
                 </div>
             </div>
-        
+
             <div className="flex flex-col gap-4">
                 {accessRequests !== undefined && (
                     <AccessRequestsLineChart
@@ -88,109 +106,43 @@ export function MonitoringContent() {
     );
 }
 
-function getGeneralMetrics(
-    data: MonitoringData,
-    period: Period,
-): Metric {
-    const values = Object.values(data).map(
-        (dp) => dp[period],
-    );
-
+function getGeneralMetrics(data: MonitoringData, period: Period): Metric {
+    const values = Object.values(data).map((dp) => dp[period]);
     const total = values.length;
 
     return {
-        availability:
-            values.reduce(
-                (acc, item) => acc + item.availability,
-                0,
-            ) / total,
-
-        upstreamAvailability:
-            values.reduce(
-                (acc, item) => acc + item.upstreamAvailability,
-                0,
-            ) / total,
-
+        availability: values.reduce((acc, item) => acc + item.availability, 0) / total,
+        upstreamAvailability: values.reduce((acc, item) => acc + item.upstreamAvailability, 0) / total,
         accessRequests: values[0].accessRequests.map((_, index) => {
             const label = values[0].accessRequests[index].label;
             const sumOfSuccessful = values.reduce(
-                (acc, item) => acc + item.accessRequests[index].successful,
+                (acc, item) => acc + (item.accessRequests[index].value || 0),
                 0
             );
-
             return {
                 label,
-                successful: sumOfSuccessful
+                value: sumOfSuccessful
             };
         }),
-
         consumptionMode: [
             {
                 name: 'Download',
-
-                value:
-                    values.reduce(
-                        (acc, item) =>
-                            acc +
-                            (
-                                item.consumptionMode.find(
-                                    (mode) =>
-                                        mode.name ===
-                                        'Download',
-                                )?.value || 0
-                            ),
-                        0,
-                    ) / total,
+                value: values.reduce((acc, item) => acc + (item.consumptionMode.find((mode) => mode.name === 'Download')?.value || 0), 0) / total,
             },
-
             {
                 name: 'Direct Access',
-
-                value:
-                    values.reduce(
-                        (acc, item) =>
-                            acc +
-                            (
-                                item.consumptionMode.find(
-                                    (mode) =>
-                                        mode.name ===
-                                        'Direct Access',
-                                )?.value || 0
-                            ),
-                        0,
-                    ) / total,
+                value: values.reduce((acc, item) => acc + (item.consumptionMode.find((mode) => mode.name === 'Direct Access')?.value || 0), 0) / total,
             },
-
             {
                 name: 'API Access',
-
-                value:
-                    values.reduce(
-                        (acc, item) =>
-                            acc +
-                            (
-                                item.consumptionMode.find(
-                                    (mode) =>
-                                        mode.name ===
-                                        'API Access',
-                                )?.value || 0
-                            ),
-                        0,
-                    ) / total,
+                value: values.reduce((acc, item) => acc + (item.consumptionMode.find((mode) => mode.name === 'API Access')?.value || 0), 0) / total,
             },
         ],
     };
 }
 
-function getGeneralRating(
-    data: ConsumerRating,
-): number {
+function getGeneralRating(data: ConsumerRating): number {
     const values = Object.values(data);
-
     const total = values.length;
-
-    return values.reduce(
-        (acc, item) => acc + item,
-        0,
-    ) / total;
+    return values.reduce((acc, item) => acc + item, 0) / total;
 }

@@ -1,0 +1,19 @@
+services:
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+
+# run with: docker compose up -d --build
+# shutdown with: docker compose down

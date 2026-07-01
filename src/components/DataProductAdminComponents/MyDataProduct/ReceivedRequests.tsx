@@ -1,32 +1,65 @@
-import { useState } from "react";
-import { receivedRequestsMock } from "../../../mocks/requestsMock";
+import { useState, useEffect } from "react";
 import { DropDownFilter } from "../../DropDownFilter";
 import { ReceivedRequestModal } from "./ReceivedRequestModal";
 import type { DataProductReceivedRequest } from "../../../types/RequestsType";
 import { RequestsBaseTable } from "../../RequestsBaseTable";
 
-const FILTER_OPTIONS = ["All", ...Array.from(new Set(receivedRequestsMock.map(req => req.dp)))];
-
 export function ReceivedRequests() {
     const [filter, setFilter] = useState("All");
-    
-    const [requests, setRequests] = useState<DataProductReceivedRequest[]>(
-        receivedRequestsMock.map((req) => ({ ...req, response: "" }))
-    );
+    const [requests, setRequests] = useState<DataProductReceivedRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = useState<DataProductReceivedRequest | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
+    useEffect(() => {
+        fetch("http://localhost:3000/receivedRequests")
+            .then(res => res.json())
+            .then(data => {
+                const formattedData = data.map((req: DataProductReceivedRequest) => ({
+                    ...req,
+                    response: req.response || ""
+                }));
+                setRequests(formattedData);
+                setIsLoading(false);
+            })
+            .catch(err => console.error("Failed to fetch requests:", err));
+    }, []);
+
+    const handleSaveRequest = async (updatedReq: DataProductReceivedRequest) => {
+        try {
+            const response = await fetch(`http://localhost:3000/receivedRequests/${updatedReq.id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(updatedReq),
+            });
+
+            if (response.ok) {
+                const savedReq = await response.json();
+                setRequests((prev) => prev.map((req) => req.id === savedReq.id ? savedReq : req));
+                setSelectedRequest(null);
+            }
+        } catch (error) {
+            console.error("Failed to update request:", error);
+        }
+    };
+
+    const filterOptions = ["All", ...Array.from(new Set(requests.map(req => req.dp)))];
     const filteredRequests = requests.filter((req) => filter === 'All' || req.dp === filter);
+
+    if (isLoading) {
+        return <div className="text-slate-400 p-4">Loading requests...</div>;
+    }
 
     return (
         <div className="flex-1 flex flex-col gap-4 w-full h-full min-w-[600px]">
-            
             <div className="w-fit">
-                <DropDownFilter options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
+                <DropDownFilter options={filterOptions} value={filter} onChange={setFilter} />
             </div>
 
-            <RequestsBaseTable 
-                requests={filteredRequests} 
-                isSent={false} 
+            <RequestsBaseTable
+                requests={filteredRequests}
+                isSent={false}
                 onRowClick={(req) => setSelectedRequest(req as DataProductReceivedRequest)}
             />
 
@@ -34,10 +67,7 @@ export function ReceivedRequests() {
                 <ReceivedRequestModal
                     request={selectedRequest}
                     onClose={() => setSelectedRequest(null)}
-                    onSave={(updatedReq: DataProductReceivedRequest) => {
-                        setRequests((prev) => prev.map((req) => req.id === updatedReq.id ? updatedReq : req));
-                        setSelectedRequest(null);
-                    }}
+                    onSave={handleSaveRequest}
                 />
             )}
         </div>

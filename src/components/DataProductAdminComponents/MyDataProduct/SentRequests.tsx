@@ -1,25 +1,62 @@
-import { useState } from "react";
-import { sentRequestsMock } from "../../../mocks/requestsMock";
+import { useState, useEffect } from "react";
 import type { DataProductSentRequest } from "../../../types/RequestsType";
 import { RequestsBaseTable } from "../../RequestsBaseTable";
 import { SentRequestModal } from "./SentRequestModal";
 
 export function SentRequests() {
-    const [requests, setRequests] = useState<DataProductSentRequest[]>(
-        sentRequestsMock
-    );
+    const [requests, setRequests] = useState<DataProductSentRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = useState<DataProductSentRequest | null>(null);
     const [openNewRequestModal, setOpenNewRequestModal] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        fetch("http://localhost:3000/sentRequests")
+            .then((res) => res.json())
+            .then((data) => {
+                setRequests(data);
+                setIsLoading(false);
+            })
+            .catch((err) => console.error("Failed to load sent requests:", err));
+    }, []);
+
+    const handleUpdate = async (updatedRequest: DataProductSentRequest) => {
+        try {
+            const res = await fetch(`http://localhost:3000/sentRequests/${updatedRequest.id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedRequest),
+            });
+            const data = await res.json();
+            setRequests((prev) => prev.map((req) => req.id === data.id ? data : req));
+            setSelectedRequest(null);
+        } catch (error) {
+            console.error("Failed to update request:", error);
+        }
+    };
+
+    const handleCreate = async (newRequest: DataProductSentRequest) => {
+        try {
+            const res = await fetch("http://localhost:3000/sentRequests", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newRequest),
+            });
+            const data = await res.json();
+            setRequests((prev) => [...prev, data]);
+            setOpenNewRequestModal(false);
+        } catch (error) {
+            console.error("Failed to create request:", error);
+        }
+    };
+
+    if (isLoading) return <div className="text-slate-400 p-4">Loading sent requests...</div>;
 
     return (
         <div className="flex-1 flex flex-col gap-4 w-full h-full min-w-[600px]">
-
             <div className="w-fit">
                 <button
                     className="bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-500/10 px-6 py-2 rounded text-sm font-semibold transition-colors"
-                    onClick={() => {
-                        setOpenNewRequestModal(true);
-                    }}
+                    onClick={() => setOpenNewRequestModal(true)}
                 >
                     New Request
                 </button>
@@ -35,17 +72,14 @@ export function SentRequests() {
                 <SentRequestModal
                     initialRequest={selectedRequest}
                     onClose={() => setSelectedRequest(null)}
-                    onSave={(updatedRequest) => {
-                        setRequests(requests.map(req => req.id === updatedRequest.id ? updatedRequest : req));
-                        setSelectedRequest(null);
-                    }}
+                    onSave={handleUpdate}
                 />
             )}
 
             {openNewRequestModal && (
                 <SentRequestModal
                     initialRequest={{
-                        id: String(requests.length + 1),
+                        id: String(Date.now()),
                         date: formatDate({ date: new Date() }),
                         type: "General Inquiry",
                         subject: "",
@@ -54,11 +88,9 @@ export function SentRequests() {
                         status: "Draft",
                     }}
                     onClose={() => setOpenNewRequestModal(false)}
-                    onSave={(updatedRequest) => {
-                        setRequests([...requests, updatedRequest]);
-                        setOpenNewRequestModal(false);
-                    }}
-                />)}
+                    onSave={handleCreate}
+                />
+            )}
         </div>
     );
 }

@@ -4,7 +4,7 @@ export type Metric = {
     availability: number;
     upstreamAvailability: number;
     consumptionMode: { name: string, value: number }[];
-    accessRequests: { label: string; successful: number; }[];
+    accessRequests: { label: string; value: number; }[];
 };
 
 export type DataProductMetrics = {
