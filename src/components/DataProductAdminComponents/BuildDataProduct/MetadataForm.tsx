@@ -145,16 +145,15 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                     <FormField label="Source" value={data.source} onChange={(v) => handleChange('source', v)} info="Source of the data" />
                     <FormField label="Data Model & Semantics" value={data.dataModel} onChange={(v) => handleChange('dataModel', v)} info="Link or description of the schema" />
-                    <FormField type="date" label="Estimated EOL" value={data.estimatedEOL} onChange={(v) => handleChange('estimatedEOL', v)} info="When this version will be deprecated" />
                 </div>
 
-                <div className="mt-6 flex flex-col gap-1">
+                <div className="mt-6 flex flex-col gap-1 mb-8">
                     <div className="flex items-center gap-2">
-                        <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Description</label>
+                        <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Version Description</label>
                         <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                             <InfoIcon />
                             <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                A brief summary of what this Data Product does and its main use cases.
+                                A brief summary of this Data Product version.
                             </div>
                         </div>
                     </div>

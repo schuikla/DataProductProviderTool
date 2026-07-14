@@ -24,6 +24,47 @@ export function ReceivedRequests() {
             .catch(err => console.error("Failed to fetch requests:", err));
     }, []);
 
+   const syncDataProductStatus = async (request: DataProductReceivedRequest) => {
+        try {
+            const res = await fetch("http://localhost:3000/dataProducts");
+            const dps = await res.json();
+
+            const targetDP = dps.find((dp: any) => dp.name === request.dp);
+
+            if (targetDP) {
+                const versionMatch = request.subject.match(/v(\d+)|Version (\d+)/i);
+                const targetVersionNumber = versionMatch ? (versionMatch[1] || versionMatch[2]) : null;
+
+                const updatedVersions = targetDP.versions.map((v: any) => {
+                    const isTargetVersion = targetVersionNumber ? v.versionNumber === targetVersionNumber : true;
+                    
+                    console.log(`Request subject: ${request.status}`);
+                    console.log(`Checking version ${v.versionNumber} against target version ${targetVersionNumber}: ${isTargetVersion}`);
+                    if (isTargetVersion && v.deployment.requestStatus === "Pending") {
+                        return {
+                            ...v,
+                            deployment: {
+                                ...v.deployment,
+                                requestStatus: request.status 
+                            }
+                        };
+                    }
+                    return v;
+                });
+
+                const updatedDP = { ...targetDP, versions: updatedVersions };
+
+                await fetch(`http://localhost:3000/dataProducts/${targetDP.id}`, {
+                    method: "PUT",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedDP)
+                });
+            }
+        } catch (error) {
+            console.error("Failed to sync Data Product status:", error);
+        }
+    };
+
     const handleSaveRequest = async (updatedReq: DataProductReceivedRequest) => {
         try {
             const response = await fetch(`http://localhost:3000/receivedRequests/${updatedReq.id}`, {
@@ -36,8 +77,15 @@ export function ReceivedRequests() {
 
             if (response.ok) {
                 const savedReq = await response.json();
+                
                 setRequests((prev) => prev.map((req) => req.id === savedReq.id ? savedReq : req));
                 setSelectedRequest(null);
+
+                console.log(`Request ${savedReq.id} updated with status: ${savedReq.status}`);
+
+                if (savedReq.status === "Accepted" || savedReq.status === "Rejected") {
+                    await syncDataProductStatus(savedReq);
+                }
             }
         } catch (error) {
             console.error("Failed to update request:", error);

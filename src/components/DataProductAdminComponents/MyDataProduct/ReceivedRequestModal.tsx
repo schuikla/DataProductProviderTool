@@ -13,6 +13,7 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
     const isAccessRequest = request.type === "Access Request";
     const isPublicationRequest = request.type === "Publication Request";
     const isChangeRequest = request.type === "Change Request";
+    const isAcceptableRequest = isAccessRequest || isPublicationRequest || isChangeRequest; 
 
     const isAnswered = request.status === "Answered" || request.status === "Accepted" || request.status === "Rejected";
 
@@ -57,7 +58,7 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                         </div>
                     )}
 
-                    {(isPublicationRequest || isAccessRequest || isChangeRequest) && (
+                    {isAcceptableRequest && (
                         <div className="flex flex-col gap-2">
                             <span className="text-sm font-semibold text-slate-200">Answer:</span>
                             <div className="flex gap-4 text-sm text-slate-300">
@@ -105,9 +106,9 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                 <div className="flex justify-start gap-3 p-6 border-t border-slate-800 bg-slate-900/50 rounded-b-lg">
                     <button
                         className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        disabled={(isAccessRequest && !decision) || isAnswered}
+                        disabled={(isAcceptableRequest && !decision) || isAnswered}
                         onClick={() => {
-                            onSave({ ...request, response: replyMessage, status: !isAccessRequest ? "Answered" : decision === "accept" ? "Accepted" : "Rejected" });
+                            onSave({ ...request, response: replyMessage, status: !isAcceptableRequest ? "Answered" : decision === "accept" ? "Accepted" : "Rejected" });
                         }}
                     >
                         Send
