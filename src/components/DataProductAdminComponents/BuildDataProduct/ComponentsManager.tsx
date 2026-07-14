@@ -17,7 +17,11 @@ export function ComponentsManager() {
 
     useEffect(() => {
         const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
-        const lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
+        let lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
+        
+        if (lastVer === "global") {
+            lastVer = null; 
+        }
 
         const fetchInitialData = async () => {
             try {
@@ -53,13 +57,15 @@ export function ComponentsManager() {
 
         const activeDP = database.find(dp => dp.id === selectedDpId);
         if (activeDP) {
-            const activeVersion = activeDP.versions.find(v => v.versionNumber === selectedVersionNum) || activeDP.versions[0];
+            const safeVersionNum = selectedVersionNum === "global" ? activeDP.versions[0].versionNumber : selectedVersionNum;
+            const activeVersion = activeDP.versions.find(v => v.versionNumber === safeVersionNum) || activeDP.versions[0];
 
             setDraftImplementation(JSON.parse(JSON.stringify(activeVersion.implementation)));
+            
             sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
             sessionStorage.setItem(LAST_SELECTED_VER, activeVersion.versionNumber);
 
-            if (!activeDP.versions.find(v => v.versionNumber === selectedVersionNum)) {
+            if (selectedVersionNum !== activeVersion.versionNumber) {
                 setSelectedVersionNum(activeVersion.versionNumber);
             }
         }
