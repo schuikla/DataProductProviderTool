@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType"; 
-import { LAST_SELECTED_DP, LAST_SELECTED_VER, STORAGE_KEY} from "./ComponentsManager";
+import { LAST_SELECTED_DP, LAST_SELECTED_VER, API_URL } from "./ComponentsManager";
 import { MetadataForm } from "./MetadataForm";
 
 export function MetadataManager() {
@@ -8,23 +8,38 @@ export function MetadataManager() {
     const [selectedDpId, setSelectedDpId] = useState<string>("");
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
     const [draftMetadata, setDraftMetadata] = useState<DataProductVersion['metadata'] | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const savedJSON = localStorage.getItem(STORAGE_KEY);
         const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
         const lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
-        let initialData: DataProduct[];
 
-        if (savedJSON) {
-            initialData = JSON.parse(savedJSON);
-        } else {
-            initialData = [generateEmptyDP(1)];
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(initialData));
-        }
+        const fetchInitialData = async () => {
+            try {
+                const res = await fetch(API_URL);
+                let data: DataProduct[] = await res.json();
 
-        setSelectedDpId(lastDp && initialData.find(d => d.id === lastDp) ? lastDp : initialData[0].id);
-        setSelectedVersionNum(lastVer || initialData[0].versions[0].versionNumber);
-        setDatabase(initialData);
+                if (data.length === 0) {
+                    const initialDP = generateEmptyDP(1);
+                    const postRes = await fetch(API_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(initialDP)
+                    });
+                    data = [await postRes.json()];
+                }
+
+                setDatabase(data);
+                setSelectedDpId(lastDp && data.find(d => d.id === lastDp) ? lastDp : data[0].id);
+                setSelectedVersionNum(lastVer || data[0].versions[0].versionNumber);
+                setIsLoading(false);
+            } catch (error) {
+                console.error("Failed to fetch Metadata:", error);
+                setIsLoading(false);
+            }
+        };
+
+        fetchInitialData();
     }, []);
 
     useEffect(() => {
@@ -45,37 +60,50 @@ export function MetadataManager() {
         }
     }, [selectedDpId, selectedVersionNum, database]);
 
-    const handleCreateNewDP = () => {
+    const handleCreateNewDP = async () => {
         const newDP = generateEmptyDP(database.length + 1);
-        const newDatabase = [...database, newDP];
-        
-        setDatabase(newDatabase);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(newDatabase));
-        
-        setSelectedDpId(newDP.id); 
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newDP)
+            });
+            const savedDP = await res.json();
+            
+            setDatabase([...database, savedDP]);
+            setSelectedDpId(savedDP.id);
+        } catch (error) {
+            console.error("Failed to create DP:", error);
+        }
     };
 
-    const handleSave = () => {
+    const handleSave = async () => {
         if (!draftMetadata) return;
 
-        const updatedDatabase = database.map(dp => {
-            if (dp.id !== selectedDpId) return dp;
+        const dpToUpdate = database.find(dp => dp.id === selectedDpId);
+        if (!dpToUpdate) return;
 
-            const updatedVersions = dp.versions.map(v => {
-                if (v.versionNumber !== selectedVersionNum) return v;
-                return { ...v, metadata: draftMetadata };
+        const updatedVersions = dpToUpdate.versions.map(v => 
+            v.versionNumber === selectedVersionNum ? { ...v, metadata: draftMetadata } : v
+        );
+        const updatedDP = { ...dpToUpdate, name: draftMetadata.name || dpToUpdate.name, versions: updatedVersions };
+
+        try {
+            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedDP)
             });
+            const savedDP = await res.json();
 
-            return { ...dp, name: draftMetadata.name || dp.name, versions: updatedVersions };
-        });
-
-        setDatabase(updatedDatabase);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedDatabase));
-        
-        alert("Metadata saved successfully to local JSON storage!");
+            setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
+            alert("Metadata saved successfully to API!");
+        } catch (error) {
+            console.error("Failed to save metadata:", error);
+        }
     };
 
-    if (database.length === 0) return <div className="p-8 text-slate-400">Loading initial state...</div>;
+    if (isLoading) return <div className="p-8 text-slate-400">Loading initial state...</div>;
 
     const activeDP = database.find(dp => dp.id === selectedDpId);
 

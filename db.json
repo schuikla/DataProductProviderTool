@@ -611,5 +611,6 @@
     "Customer Analytics DP": 4.5,
     "Fraud Detection DP": 3.3,
     "Sales Forecasting DP": 4
-  }
+  },
+  "dataProducts": []
 }

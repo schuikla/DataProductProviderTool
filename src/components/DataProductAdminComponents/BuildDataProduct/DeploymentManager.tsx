@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType"; 
-import { LAST_SELECTED_DP, LAST_SELECTED_VER, STORAGE_KEY } from "./ComponentsManager";
+import { LAST_SELECTED_DP, LAST_SELECTED_VER, API_URL } from "./ComponentsManager";
 import { PublicationRequestModal } from "./PublicationRequestModal";
 import { StatusBadge } from "../../StatusBadge";
 
@@ -8,26 +8,39 @@ export function DeploymentManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [selectedDpId, setSelectedDpId] = useState<string>("");
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
-    
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const savedJSON = localStorage.getItem(STORAGE_KEY);
         const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
         const lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
         
-        let initialData: DataProduct[];
+        const fetchInitialData = async () => {
+            try {
+                const res = await fetch(API_URL);
+                let data: DataProduct[] = await res.json();
 
-        if (savedJSON) {
-            initialData = JSON.parse(savedJSON);
-        } else {
-            initialData = [generateEmptyDP(1)];
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(initialData));
-        }
+                if (data.length === 0) {
+                    const initialDP = generateEmptyDP(1);
+                    const postRes = await fetch(API_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(initialDP)
+                    });
+                    data = [await postRes.json()];
+                }
 
-        setDatabase(initialData);
-        setSelectedDpId(lastDp && initialData.find(d => d.id === lastDp) ? lastDp : initialData[0].id);
-        setSelectedVersionNum(lastVer || initialData[0].versions[0].versionNumber);
+                setDatabase(data);
+                setSelectedDpId(lastDp && data.find(d => d.id === lastDp) ? lastDp : data[0].id);
+                setSelectedVersionNum(lastVer || data[0].versions[0].versionNumber);
+                setIsLoading(false);
+            } catch (error) {
+                console.error("Failed to fetch Deployment Data:", error);
+                setIsLoading(false);
+            }
+        };
+
+        fetchInitialData();
     }, []);
 
     useEffect(() => {
@@ -36,31 +49,36 @@ export function DeploymentManager() {
         const activeDP = database.find(dp => dp.id === selectedDpId);
         if (activeDP) {
             const activeVersion = activeDP.versions.find(v => v.versionNumber === selectedVersionNum) || activeDP.versions[0];
-            
+
             sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
             sessionStorage.setItem(LAST_SELECTED_VER, activeVersion.versionNumber);
-
+            
             if (!activeDP.versions.find(v => v.versionNumber === selectedVersionNum)) {
                 setSelectedVersionNum(activeVersion.versionNumber);
             }
         }
     }, [selectedDpId, selectedVersionNum, database]);
 
-    const activeDP = database.find(dp => dp.id === selectedDpId);
-    const activeVersion = activeDP?.versions.find(v => v.versionNumber === selectedVersionNum);
+    const updateDeploymentState = async (updates: Partial<DataProductVersion['deployment']>) => {
+        const dpToUpdate = database.find(dp => dp.id === selectedDpId);
+        if (!dpToUpdate) return;
 
-    const updateDeploymentState = (updates: Partial<DataProductVersion['deployment']>) => {
-        const updatedDatabase = database.map(dp => {
-            if (dp.id !== selectedDpId) return dp;
-            const updatedVersions = dp.versions.map(v => {
-                if (v.versionNumber !== selectedVersionNum) return v;
-                return { ...v, deployment: { ...v.deployment, ...updates } };
+        const updatedVersions = dpToUpdate.versions.map(v => 
+            v.versionNumber === selectedVersionNum ? { ...v, deployment: { ...v.deployment, ...updates } } : v
+        );
+        const updatedDP = { ...dpToUpdate, versions: updatedVersions };
+
+        try {
+            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedDP)
             });
-            return { ...dp, versions: updatedVersions };
-        });
-
-        setDatabase(updatedDatabase);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedDatabase));
+            const savedDP = await res.json();
+            setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
+        } catch (error) {
+            console.error("Failed to update deployment state:", error);
+        }
     };
 
     const handleModalSave = (message: string, isDraft: boolean) => {
@@ -69,26 +87,23 @@ export function DeploymentManager() {
             requestStatus: isDraft ? "Draft" : "Pending"
         });
         setIsModalOpen(false);
-        // add request na tabela de requests enviados
     };
 
-    const handlePublish = () => {
-        updateDeploymentState({ isPublished: true, hasUnpublishedChanges: false });
-    };
+    const handlePublish = () => updateDeploymentState({ isPublished: true, hasUnpublishedChanges: false });
+    const handleUpdateEntry = () => updateDeploymentState({ hasUnpublishedChanges: false });
 
-    const handleUpdateEntry = () => {
-        updateDeploymentState({ hasUnpublishedChanges: false });
-    };
+    const activeDP = database.find(dp => dp.id === selectedDpId);
+    const activeVersion = activeDP?.versions.find(v => v.versionNumber === selectedVersionNum);
 
-    if (database.length === 0 || !activeVersion || !activeDP) return <div className="p-8 text-slate-400">Loading...</div>;
-
+    if (isLoading || database.length === 0 || !activeVersion || !activeDP ) return <div className="p-8 text-slate-400">Loading...</div>;
+    
     const m = activeVersion.metadata;
     const i = activeVersion.implementation;
     const isMetadataFilled = !!(m.id && m.name && m.domain && m.owner && m.source && m.dataModel && m.description && m.estimatedEOL);
     const isImplementationFilled = !!(i.transformationsFile?.length > 0 && i.accessModesFile?.length > 0 && i.complianceCheckedBy);
     const canCreateRequest = isMetadataFilled && isImplementationFilled;
 
-    const canPublish = !activeVersion.deployment.isPublished;
+    const canPublish = !activeVersion.deployment.isPublished && activeVersion.deployment.requestStatus === "Approved";
 
     const canUpdate = activeVersion.deployment.isPublished && activeVersion.deployment.hasUnpublishedChanges;
 

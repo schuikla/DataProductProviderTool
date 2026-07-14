@@ -3,34 +3,49 @@ import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../.
 import { ComponentsForm } from "./ComponentsForm";
 import { useAuth } from "../../../contexts/AuthContext";
 
-export const STORAGE_KEY = '@dp-management-platform:dps_database';
 export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
 export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
+export const API_URL = "http://localhost:3000/dataProducts";
 
 export function ComponentsManager() {
     const { user } = useAuth();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [selectedDpId, setSelectedDpId] = useState<string>("");
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
-
     const [draftImplementation, setDraftImplementation] = useState<DataProductVersion['implementation'] | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const savedJSON = localStorage.getItem(STORAGE_KEY);
         const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
         const lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
-        let initialData: DataProduct[];
 
-        if (savedJSON) {
-            initialData = JSON.parse(savedJSON);
-        } else {
-            initialData = [generateEmptyDP(1)];
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(initialData));
-        }
+        const fetchInitialData = async () => {
+            try {
+                const res = await fetch(API_URL);
+                let data: DataProduct[] = await res.json();
 
-        setDatabase(initialData);
-        setSelectedDpId(lastDp && initialData.find(d => d.id === lastDp) ? lastDp : initialData[0].id);
-        setSelectedVersionNum(lastVer || initialData[0].versions[0].versionNumber);
+                if (data.length === 0) {
+                    const initialDP = generateEmptyDP(1);
+                    const postRes = await fetch(API_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(initialDP)
+                    });
+                    const savedDP = await postRes.json();
+                    data = [savedDP];
+                }
+
+                setDatabase(data);
+                setSelectedDpId(lastDp && data.find(d => d.id === lastDp) ? lastDp : data[0].id);
+                setSelectedVersionNum(lastVer || data[0].versions[0].versionNumber);
+                setIsLoading(false);
+            } catch (error) {
+                console.error("Failed to fetch Data Products:", error);
+                setIsLoading(false);
+            }
+        };
+
+        fetchInitialData();
     }, []);
 
     useEffect(() => {
@@ -41,7 +56,6 @@ export function ComponentsManager() {
             const activeVersion = activeDP.versions.find(v => v.versionNumber === selectedVersionNum) || activeDP.versions[0];
 
             setDraftImplementation(JSON.parse(JSON.stringify(activeVersion.implementation)));
-
             sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
             sessionStorage.setItem(LAST_SELECTED_VER, activeVersion.versionNumber);
 
@@ -51,36 +65,50 @@ export function ComponentsManager() {
         }
     }, [selectedDpId, selectedVersionNum, database]);
 
-    const handleCreateNewDP = () => {
+    const handleCreateNewDP = async () => {
         const newDP = generateEmptyDP(database.length + 1);
-        const newDatabase = [...database, newDP];
-
-        setDatabase(newDatabase);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(newDatabase));
-        setSelectedDpId(newDP.id);
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newDP)
+            });
+            const savedDP = await res.json();
+            
+            setDatabase([...database, savedDP]);
+            setSelectedDpId(savedDP.id);
+        } catch (error) {
+            console.error("Failed to create DP:", error);
+        }
     };
 
-    const handleSave = () => {
+    const handleSave = async () => {
         if (!draftImplementation) return;
 
-        const updatedDatabase = database.map(dp => {
-            if (dp.id !== selectedDpId) return dp;
+        const dpToUpdate = database.find(dp => dp.id === selectedDpId);
+        if (!dpToUpdate) return;
 
-            const updatedVersions = dp.versions.map(v => {
-                if (v.versionNumber !== selectedVersionNum) return v;
-                return { ...v, implementation: draftImplementation };
+        const updatedVersions = dpToUpdate.versions.map(v => 
+            v.versionNumber === selectedVersionNum ? { ...v, implementation: draftImplementation } : v
+        );
+        const updatedDP = { ...dpToUpdate, versions: updatedVersions };
+
+        try {
+            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedDP)
             });
+            const savedDP = await res.json();
 
-            return { ...dp, versions: updatedVersions };
-        });
-
-        setDatabase(updatedDatabase);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedDatabase));
-
-        alert("Components saved successfully!");
+            setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
+            alert("Components saved successfully!");
+        } catch (error) {
+            console.error("Failed to save components:", error);
+        }
     };
 
-    if (database.length === 0) return <div className="p-8 text-slate-400">Loading initial state...</div>;
+    if (isLoading) return <div className="p-8 text-slate-400">Loading initial state...</div>;
 
     const activeDP = database.find(dp => dp.id === selectedDpId);
 
