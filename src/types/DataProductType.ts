@@ -2,7 +2,7 @@ export type Contact = { id: string; name: string; role: string };
 export type SLA = { id: string; name: string; description: string };
 export type Regulation = { id: string; name: string; description: string };
 export type Endpoint = { id: string; name: string; deliveryFormat: string; authMethod: string; description: string };
-export type DeploymentStatus = "Not created" | "Draft" | "Pending" | "Approved" | "Denied";
+export type DeploymentStatus = "Not created" | "Draft" | "Pending" | "Accepted" | "Rejected";
 
 export type VersionMetadata = {
     versionDescription: string;

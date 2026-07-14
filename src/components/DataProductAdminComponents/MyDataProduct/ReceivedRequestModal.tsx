@@ -11,6 +11,9 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
     });
 
     const isAccessRequest = request.type === "Access Request";
+    const isPublicationRequest = request.type === "Publication Request";
+    const isChangeRequest = request.type === "Change Request";
+
     const isAnswered = request.status === "Answered" || request.status === "Accepted" || request.status === "Rejected";
 
     const handleModalClick = (e: React.MouseEvent) => e.stopPropagation();
@@ -54,7 +57,7 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                         </div>
                     )}
 
-                    {isAccessRequest && (
+                    {(isPublicationRequest || isAccessRequest || isChangeRequest) && (
                         <div className="flex flex-col gap-2">
                             <span className="text-sm font-semibold text-slate-200">Answer:</span>
                             <div className="flex gap-4 text-sm text-slate-300">

@@ -4,11 +4,12 @@ interface PublicationRequestModalProps {
     dpName: string;
     dpOwner: string;
     initialMessage: string;
+    requestType: "Publication Request" | "Change Request";
     onClose: () => void;
     onSave: (message: string, isDraft: boolean) => void;
 }
 
-export function PublicationRequestModal({ dpName, dpOwner, initialMessage, onClose, onSave }: PublicationRequestModalProps) {
+export function PublicationRequestModal({ dpName, dpOwner, initialMessage, requestType, onClose, onSave }: PublicationRequestModalProps) {
     const [message, setMessage] = useState(initialMessage);
     
     const date = new Date();
@@ -22,8 +23,8 @@ export function PublicationRequestModal({ dpName, dpOwner, initialMessage, onClo
                 
                 <div className="flex justify-between items-start p-6 border-b border-slate-800">
                     <div className="text-slate-300 text-sm space-y-1">
-                        <p><span className="font-semibold text-slate-100">Subject:</span> Publication Request for {dpName || "Unnamed DP"}</p>
-                        <p><span className="font-semibold text-slate-100">Type:</span> Publication Request</p>
+                        <p><span className="font-semibold text-slate-100">Subject:</span> {requestType} for {dpName || "Unnamed DP"}</p>
+                        <p><span className="font-semibold text-slate-100">Type:</span> {requestType}</p>
                         <p><span className="font-semibold text-slate-100">Receiver:</span> {dpOwner || "Not assigned"}</p>
                         <p><span className="font-semibold text-slate-100">Date:</span> {formattedDate}</p>
                     </div>
