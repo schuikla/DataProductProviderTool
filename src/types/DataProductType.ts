@@ -39,7 +39,7 @@ export type DataProduct = {
 };
 
 export const generateEmptyDP = (idSuffix: number): DataProduct => ({
-    id: `dp-new-${idSuffix}`,
+    id: crypto.randomUUID(),
     name: `New Data Product ${idSuffix}`,
     domain: "",
     owner: "",

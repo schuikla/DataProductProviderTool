@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import type { DataProduct } from "../../../types/DataProductType"; 
-import { LAST_SELECTED_DP, LAST_SELECTED_VER } from "../BuildDataProduct/ComponentsManager";
 import { DiscontinuationModal } from "./DiscontinuationModal";
 
 type ModalTarget = "consumers" | "providers" | null;
@@ -25,46 +24,42 @@ export function RetirementManager() {
             .then((data: DataProduct[]) => {
                 setDatabase(data);
                 
-                if (data.length > 0) {
-                    const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
-                    const lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
-                    
-                    const dpExists = lastDp && data.some(d => d.id === lastDp);
-                    const initialDpId = dpExists ? lastDp : data[0].id;
-                    
-                    setSelectedDpId(initialDpId);
-                    
-                    if (lastVer === "all") {
-                        setSelectedVersionNum("all");
-                    } else if (lastVer) {
-                        const initialDp = data.find(d => d.id === initialDpId)!;
-                        const verExists = initialDp.versions.some(v => v.versionNumber === lastVer);
-                        setSelectedVersionNum(verExists ? lastVer : initialDp.versions[0].versionNumber);
-                    }
+                const initialPubDPs = data.filter(dp => 
+                    dp.versions.some(v => v.deployment.isPublished)
+                );
+                
+                if (initialPubDPs.length > 0) {
+                    setSelectedDpId(initialPubDPs[0].id);
+                    setSelectedVersionNum("all");
                 }
             })
             .catch(err => console.error(err))
             .finally(() => setIsLoading(false));
     }, []);
 
+    const publishedDPs = database.filter(dp => 
+        dp.versions.some(v => v.deployment.isPublished)
+    );
+    
+    const activeDP = publishedDPs.find(dp => dp.id === selectedDpId) || publishedDPs[0];
+    
+    const publishedVersions = activeDP 
+        ? activeDP.versions.filter(v => v.deployment.isPublished) 
+        : [];
+
     useEffect(() => {
-        if (database.length === 0 || !selectedDpId) return;
-
-        const activeDP = database.find(dp => dp.id === selectedDpId);
-        if (activeDP) {
-            sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
-            if (selectedVersionNum !== "all") {
-                sessionStorage.setItem(LAST_SELECTED_VER, selectedVersionNum);
-            }
+        if (publishedDPs.length > 0 && selectedDpId && !publishedDPs.some(dp => dp.id === selectedDpId)) {
+            setSelectedDpId(publishedDPs[0].id);
+            setSelectedVersionNum("all");
         }
-    }, [selectedDpId, selectedVersionNum, database]);
-
-    const activeDP = database.find(dp => dp.id === selectedDpId) || database[0];
+    }, [database, selectedDpId, publishedDPs]);
 
     const getReceivers = () => {
         if (modalTarget === "consumers") return "Leonard Labes, Jan Schneider"; 
         if (modalTarget === "providers") {
-            const versionToCheck = selectedVersionNum === "all" ? activeDP?.versions[0] : activeDP?.versions.find(v => v.versionNumber === selectedVersionNum);
+            const versionToCheck = selectedVersionNum === "all" 
+                ? publishedVersions[0] 
+                : publishedVersions.find(v => v.versionNumber === selectedVersionNum);
             return `Providers of: ${versionToCheck?.metadata?.source || "Upstream Sources"}`;
         }
         return "";
@@ -116,7 +111,7 @@ export function RetirementManager() {
                             deployment: {
                                 ...v.deployment,
                                 requestStatus: "Discontinuated" as const,
-                                isPublished: false
+                                isPublished: false 
                             }
                         };
                     }
@@ -135,7 +130,7 @@ export function RetirementManager() {
                 
                 const updatedDBResponse = await fetch(`${API_URL}/dataProducts`);
                 const updatedDB = await updatedDBResponse.json();
-                setDatabase(updatedDB);
+                setDatabase(updatedDB); 
 
             } catch (error) {
                 console.error("Error updating DP on JSON server:", error);
@@ -145,7 +140,12 @@ export function RetirementManager() {
     };
 
     if (isLoading) return <div className="p-8 text-slate-400">Fetching data from server...</div>;
-    if (database.length === 0 || !activeDP) return <div className="p-8 text-slate-400">No Data Products found.</div>;
+    
+    if (publishedDPs.length === 0 || !activeDP) return (
+        <div className="p-8 text-slate-400">
+            No published Data Products available to retire.
+        </div>
+    );
 
     return (
         <div className="flex-1 p-8 overflow-y-auto">
@@ -154,10 +154,13 @@ export function RetirementManager() {
                     <div className="flex items-center gap-4">
                         <select 
                             value={selectedDpId} 
-                            onChange={(e) => setSelectedDpId(e.target.value)}
+                            onChange={(e) => {
+                                setSelectedDpId(e.target.value);
+                                setSelectedVersionNum("all"); // Sempre que mudar o DP, volta o segundo campo para "all"
+                            }}
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
-                            {database.map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
+                            {publishedDPs.map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
                         </select>
                     </div>
                     <div className="flex items-center gap-4">
@@ -167,7 +170,7 @@ export function RetirementManager() {
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
                             <option value="all">All versions</option>
-                            {activeDP.versions.map(v => (
+                            {publishedVersions.map(v => (
                                 <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
                             ))}
                         </select>

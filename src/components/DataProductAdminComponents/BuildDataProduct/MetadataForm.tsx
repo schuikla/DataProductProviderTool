@@ -3,7 +3,7 @@ import type { DataProduct, DataProductVersion } from "../../../types/DataProduct
 
 const ROLES = ["Developer", "Data Owner", "Data Administrator", "Data Analyst", "Other"];
 
-const FormField = ({ label, value, onChange, info, type = "text" }: { label: string, value: string, onChange: (val: string) => void, info: string, type?: string }) => (
+const FormField = ({ label, value, onChange, info, type = "text", disabled }: { label: string, value: string, onChange: (val: string) => void, info: string, type?: string, disabled?: boolean }) => (
     <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
             <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">{label}</label>
@@ -18,6 +18,7 @@ const FormField = ({ label, value, onChange, info, type = "text" }: { label: str
             type={type}
             value={value}
             onChange={(e) => onChange(e.target.value)}
+            disabled={disabled}
             className="bg-slate-950 border border-slate-700 rounded-md px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
         />
     </div>
@@ -40,7 +41,7 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
 
                 <h3 className="text-sm font-bold text-blue-500 uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">General Info</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField label="ID" value={data.id} onChange={(v) => handleChange('id', v)} info="Unique identifier for this DP" />
+                    <FormField label="ID" value={data.id} onChange={(v) => handleChange('id', v)} info="Unique identifier for this DP" disabled />
                     <FormField label="Name" value={data.name} onChange={(v) => handleChange('name', v)} info="Display name in the Data Shop" />
                     <FormField label="Domain" value={data.domain} onChange={(v) => handleChange('domain', v)} info="Business domain (e.g., Sales, HR)" />
                     <FormField label="DP Owner" value={data.owner} onChange={(v) => handleChange('owner', v)} info="Person responsible for this DP" />

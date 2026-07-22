@@ -79,6 +79,7 @@ export function SentRequests() {
             {openNewRequestModal && (
                 <SentRequestModal
                     initialRequest={{
+                        dp: "General",
                         id: String(Date.now()),
                         date: formatDate({ date: new Date() }),
                         type: "General Inquiry",
