@@ -4,7 +4,7 @@ interface PublicationRequestModalProps {
     dpName: string;
     dpOwner: string;
     initialMessage: string;
-    requestType: "Publication Request" | "Change Request";
+    requestType: "Publication Approval Request" | "Update Approval Request";
     onClose: () => void;
     onSave: (message: string, isDraft: boolean) => void;
 }

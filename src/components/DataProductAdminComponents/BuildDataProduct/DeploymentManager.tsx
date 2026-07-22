@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType";
 import { LAST_SELECTED_DP, LAST_SELECTED_VER, API_URL } from "./ComponentsManager";
 import { PublicationRequestModal } from "./PublicationRequestModal";
-import { StatusBadge } from "../../StatusBadge";
+import { StatusBadge } from "../../StatusBadge"; 
 
 export function DeploymentManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
@@ -83,7 +83,7 @@ export function DeploymentManager() {
 
     const activeDP = database.find(dp => dp.id === selectedDpId);
     const activeVersion = activeDP?.versions.find(v => v.versionNumber === selectedVersionNum);
-    const currentRequestType = activeVersion?.deployment?.isPublished ? "Change Request" : "Publication Request";
+    const currentRequestType = activeVersion?.deployment?.isPublished ? "Update Approval Request" : "Publication Approval Request";
 
     const handleModalSave = async (message: string, isDraft: boolean) => {
         if (!activeDP || !activeVersion) return;
@@ -130,29 +130,41 @@ export function DeploymentManager() {
         }
     };
 
-    const handlePublish = () => updateDeploymentState({ isPublished: true, hasUnpublishedChanges: false });
-    const handleUpdateEntry = () => updateDeploymentState({ hasUnpublishedChanges: false });
+    const handlePublish = () => {
+        updateDeploymentState({ 
+            isPublished: true, 
+            hasUnpublishedChanges: false,
+            requestStatus: "Not created",
+            requestMessage: ""
+        });
+    };
+
+    const handleUpdateEntry = () => {
+        updateDeploymentState({ 
+            hasUnpublishedChanges: false,
+            requestStatus: "Not created",
+            requestMessage: ""
+        });
+    };
 
     if (isLoading || database.length === 0 || !activeVersion || !activeDP) return <div className="p-8 text-slate-400">Loading...</div>;
 
     const m = activeVersion.metadata;
     const i = activeVersion.implementation;
+    const status = activeVersion.deployment.requestStatus;
+    const isPublished = activeVersion.deployment.isPublished;
+    const hasUnpublishedChanges = activeVersion.deployment.hasUnpublishedChanges;
 
     const isGlobalMetadataFilled = !!(activeDP.name && activeDP.owner && activeDP.domain);
     const isVersionMetadataFilled = !!(m.source && m.dataModel && m.estimatedEOL);
-
     const isMetadataFilled = isGlobalMetadataFilled && isVersionMetadataFilled;
     const isImplementationFilled = !!(i.transformationsFile?.length > 0 && i.accessModesFile?.length > 0 && i.complianceCheckedBy);
 
-    const canCreateRequest = isMetadataFilled &&
-        isImplementationFilled &&
-        (activeVersion.deployment.requestStatus === "Draft" || activeVersion.deployment.requestStatus === "Not created");
+    const canCreateRequest = isMetadataFilled && isImplementationFilled && 
+        (status === "Draft" || status === "Not created" || status === "Rejected");
 
-    const canPublish = !activeVersion.deployment.isPublished && activeVersion.deployment.requestStatus === "Accepted";
-
-    const canUpdate = activeVersion.deployment.isPublished &&
-        activeVersion.deployment.hasUnpublishedChanges &&
-        activeVersion.deployment.requestStatus === "Accepted";
+    const canPublish = !isPublished && status === "Accepted";
+    const canUpdate = isPublished && hasUnpublishedChanges && status === "Accepted";
 
     return (
         <div className="flex-1 p-8 overflow-y-auto">
@@ -181,51 +193,76 @@ export function DeploymentManager() {
 
             <div className="flex flex-col max-w-4xl pt-4">
 
-                <div className="mb-12">
-                    <h3 className="text-2xl font-bold text-slate-100 mb-2">Request data product publication</h3>
-                    <p className="text-sm text-slate-400 mb-6">Create a request to officially publish this Data Product version.</p>
+                {!isPublished ? (
+                    <div className="mb-12">
+                        <h3 className="text-2xl font-bold text-slate-100 mb-2">Publish Data Product</h3>
+                        <p className="text-sm text-slate-400 mb-6">Create a request to officially publish this Data Product version to the Data Shop.</p>
 
-                    <button
-                        onClick={() => setIsModalOpen(true)}
-                        disabled={!canCreateRequest || (activeVersion.deployment.requestStatus === "Pending" || activeVersion.deployment.requestStatus === "Accepted" || activeVersion.deployment.requestStatus === "Rejected")}
-                        className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed mb-4"
-                    >
-                        Create Request
-                    </button>
+                        <div className="flex gap-4 items-center mb-4">
+                            <button
+                                onClick={() => setIsModalOpen(true)}
+                                disabled={!canCreateRequest}
+                                className="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-slate-700"
+                            >
+                                Create Request
+                            </button>
 
-                    {!canCreateRequest && (
-                        <p className="text-xs text-rose-400 font-medium mb-4">
-                            * Please fill out all required fields in Components and Metadata to unlock.
+                            <button
+                                onClick={handlePublish}
+                                disabled={!canPublish}
+                                className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                Publish Data Product
+                            </button>
+                        </div>
+
+                        {!isMetadataFilled || !isImplementationFilled ? (
+                            <p className="text-xs text-rose-400 font-medium mb-4">
+                                * Please fill out all required fields in Components and Metadata to unlock.
+                            </p>
+                        ) : null}
+
+                        <p className="text-sm text-slate-300 font-medium mt-2 flex items-center gap-2">
+                            Request Status: <StatusBadge status={status} />
                         </p>
-                    )}
-
-                    <p className="text-sm text-slate-300 font-medium mt-2">
-                        Request Status: <StatusBadge status={activeVersion.deployment.requestStatus} />
-                    </p>
-                </div>
-
-                <div className="pt-8 border-t border-slate-800">
-                    <h3 className="text-2xl font-bold text-slate-100 mb-2">Initiate data product publication</h3>
-                    <p className="text-sm text-slate-400 mb-6">Manage the publication state of your Data Product in the Data Shop.</p>
-
-                    <div className="flex gap-4">
-                        <button
-                            onClick={handlePublish}
-                            disabled={!canPublish}
-                            className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                            Publish Data Product to Data Shop
-                        </button>
-
-                        <button
-                            onClick={handleUpdateEntry}
-                            disabled={!canUpdate}
-                            className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                            Update Data Shop Entry
-                        </button>
                     </div>
-                </div>
+                ) : (
+                    <div className="mb-12">
+                        <h3 className="text-2xl font-bold text-slate-100 mb-2">Update Data Shop Entry</h3>
+                        <p className="text-sm text-slate-400 mb-6">Create a change request to apply your unpublished modifications to the Data Shop.</p>
+
+                        {!hasUnpublishedChanges ? (
+                            <div className="bg-emerald-900/20 border border-emerald-800/50 p-4 rounded-md text-emerald-400 text-sm">
+                                This version is currently published and up-to-date in the Data Shop. No unpublished changes detected.
+                            </div>
+                        ) : (
+                            <>
+                                <div className="flex gap-4 items-center mb-4">
+                                    <button
+                                        onClick={() => setIsModalOpen(true)}
+                                        disabled={!canCreateRequest}
+                                        className="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-slate-700"
+                                    >
+                                        Create Change Request
+                                    </button>
+
+                                    <button
+                                        onClick={handleUpdateEntry}
+                                        disabled={!canUpdate}
+                                        className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                    >
+                                        Update Entry
+                                    </button>
+                                </div>
+
+                                <p className="text-sm text-slate-300 font-medium mt-2 flex items-center gap-2">
+                                    Request Status: <StatusBadge status={status} />
+                                </p>
+                            </>
+                        )}
+                    </div>
+                )}
+
             </div>
 
             {isModalOpen && (

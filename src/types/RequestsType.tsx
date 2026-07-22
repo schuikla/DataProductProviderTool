@@ -26,7 +26,7 @@ export type RequestUnion = DataProductReceivedRequest | DataProductSentRequest;
 export type ReceivedRequestStatus = 'Pending' | 'Answered' | 'Accepted' | 'Rejected' | 'Draft';
 export type SentRequestStatus = 'Answer Received' | 'Sent' | 'Draft';
 
-export type RequestType = 'New DP' | 'General Inquiry' | 'Access Request' | 'Problem Report' | 'Change Request' | 'Publication Request';
+export type RequestType = 'New DP' | 'General Inquiry' | 'Access Request' | 'Problem Report' | 'Change Request' | 'Update Approval Request' | 'Publication Approval Request';
 
 export type ReceivedRequestModalProps = {
     request: DataProductReceivedRequest;

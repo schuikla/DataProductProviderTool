@@ -11,9 +11,9 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
     });
 
     const isAccessRequest = request.type === "Access Request";
-    const isPublicationRequest = request.type === "Publication Request";
-    const isChangeRequest = request.type === "Change Request";
-    const isAcceptableRequest = isAccessRequest || isPublicationRequest || isChangeRequest; 
+    const isPublicationRequest = request.type === "Publication Approval Request";
+    const isUpdateRequest = request.type === "Update Approval Request";
+    const isAcceptableRequest = isAccessRequest || isPublicationRequest || isUpdateRequest;
 
     const isAnswered = request.status === "Answered" || request.status === "Accepted" || request.status === "Rejected";
 
