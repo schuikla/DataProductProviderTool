@@ -1,0 +1,101 @@
+import { useState, useEffect } from "react";
+import type { DataProduct } from "../../../types/DataProductType";
+import { ArchiveDetailsModal } from "./ArchiveDetailsModal";
+
+const API_URL = "http://localhost:3000";
+
+export function ArchiveManager() {
+    const [database, setDatabase] = useState<DataProduct[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    
+    const [selectedDp, setSelectedDp] = useState<DataProduct | null>(null);
+
+    useEffect(() => {
+        setIsLoading(true);
+        fetch(`${API_URL}/dataProducts`)
+            .then(res => {
+                if (!res.ok) throw new Error("Failed to fetch Data Products");
+                return res.json();
+            })
+            .then((data: DataProduct[]) => {
+                setDatabase(data);
+            })
+            .catch(err => console.error(err))
+            .finally(() => setIsLoading(false));
+    }, []);
+
+    const retiredDataProducts = database.filter(dp => 
+        dp.versions.some(v => v.deployment.requestStatus === "Discontinuated")
+    );
+
+    const getRetiredVersionsText = (dp: DataProduct) => {
+        const retiredVersions = dp.versions.filter(v => v.deployment.requestStatus === "Discontinuated");
+        
+        if (retiredVersions.length === dp.versions.length) {
+            return "All";
+        }
+        
+        return retiredVersions.map(v => v.versionNumber).join(", ");
+    };
+
+    if (isLoading) return <div className="p-8 text-slate-400">Loading archive data...</div>;
+
+    return (
+        <div className="flex-1 p-8 overflow-y-auto">
+            
+            <div className="mb-8">
+                <h2 className="text-2xl font-bold text-slate-100 mb-2">Retired Data Products</h2>
+                <p className="text-sm text-slate-400">
+                    A historical record of all data products and versions that have been deregistered or discontinued.
+                </p>
+            </div>
+
+            {retiredDataProducts.length === 0 ? (
+                <div className="bg-slate-900 border border-slate-800 rounded-lg p-8 text-center text-slate-500">
+                    No retired data products found in the archive.
+                </div>
+            ) : (
+                <div className="border border-slate-700 rounded-md overflow-hidden bg-slate-950 shadow-sm max-w-4xl">
+                    <table className="w-full text-sm text-left border-collapse">
+                        <thead className="bg-slate-900 text-slate-300">
+                            <tr>
+                                <th className="px-6 py-4 font-semibold border-b border-r border-slate-800 w-32">ID</th>
+                                <th className="px-6 py-4 font-semibold border-b border-r border-slate-800">Name</th>
+                                <th className="px-6 py-4 font-semibold border-b border-r border-slate-800 w-32 text-center">Version</th>
+                                <th className="px-6 py-4 font-semibold border-b border-slate-800 w-24 text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody className="text-slate-300">
+                            {retiredDataProducts.map(dp => (
+                                <tr key={dp.id} className="hover:bg-slate-800/50 transition-colors border-b border-slate-800 last:border-0">
+                                    <td className="px-6 py-4 border-r border-slate-800 font-mono text-xs">{dp.id}</td>
+                                    <td className="px-6 py-4 border-r border-slate-800 font-medium text-slate-200">{dp.name}</td>
+                                    <td className="px-6 py-4 border-r border-slate-800 text-center">
+                                        <span className="bg-slate-800 px-2 py-1 rounded text-xs font-semibold text-slate-400">
+                                            {getRetiredVersionsText(dp)}
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 text-center">
+                                        <button 
+                                            onClick={() => setSelectedDp(dp)}
+                                            className="bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white px-3 py-1.5 rounded transition-colors text-xs font-bold uppercase tracking-wider"
+                                        >
+                                            Info
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+
+            {selectedDp && (
+                <ArchiveDetailsModal 
+                    dp={selectedDp} 
+                    onClose={() => setSelectedDp(null)} 
+                />
+            )}
+        </div>
+    );
+}

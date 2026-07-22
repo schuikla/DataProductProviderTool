@@ -88,6 +88,41 @@ export function ComponentsManager() {
         }
     };
 
+    const handleCreateNewVersion = async () => {
+        const dpToUpdate = database.find(dp => dp.id === selectedDpId);
+        if (!dpToUpdate) return;
+
+        const currentVersions = dpToUpdate.versions.map(v => parseInt(v.versionNumber) || 0);
+        const maxVersion = Math.max(...currentVersions, 0);
+        const newVersionNumber = String(maxVersion + 1);
+
+        const newVersion: DataProductVersion = {
+            versionNumber: newVersionNumber,
+            metadata: {
+                versionDescription: "",
+                source: "", dataModel: "", estimatedEOL: "", slas: [], regulations: [], endpoints: []
+            },
+            implementation: { transformationsFile: [], accessModesFile: [], complianceCheckedBy: null },
+            deployment: { requestStatus: "Not created", requestMessage: "", isPublished: false, hasUnpublishedChanges: false }
+        };
+
+        const updatedDP = { ...dpToUpdate, versions: [...dpToUpdate.versions, newVersion] };
+
+        try {
+            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedDP)
+            });
+            const savedDP = await res.json();
+
+            setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
+            setSelectedVersionNum(newVersionNumber); 
+        } catch (error) {
+            console.error("Failed to create new version:", error);
+        }
+    };
+
     const handleSave = async () => {
         if (!draftImplementation) return;
 
@@ -147,7 +182,7 @@ export function ComponentsManager() {
                                 <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
                             ))}
                         </select>
-                        <button className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
+                        <button onClick={handleCreateNewVersion} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
                             New Version
                         </button>
                     </div>
