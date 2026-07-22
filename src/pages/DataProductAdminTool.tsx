@@ -8,7 +8,7 @@ import { MetadataManager } from '../components/DataProductAdminComponents/BuildD
 import { ComponentsManager } from '../components/DataProductAdminComponents/BuildDataProduct/ComponentsManager';
 import { DeploymentManager } from '../components/DataProductAdminComponents/BuildDataProduct/DeploymentManager';
 import { RetirementManager } from '../components/DataProductAdminComponents/MyDataProduct/RetirementManager';
-import { ArchiveManager } from '../components/DataProductAdminComponents/MyDataProduct/ArquiveManager';
+import { ArchiveManager } from '../components/DataProductAdminComponents/MyDataProduct/ArchiveManager';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -28,7 +28,7 @@ const SIDE_TABS_MY_DP: SideTabType[] = [
     {
         id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div>, subTabs: [
             { id: 'retire data product', label: 'Retire Data Product', component: () => <RetirementManager /> },
-            { id: 'arquive', label: 'Arquive', component: () => <ArchiveManager /> },
+            { id: 'archive', label: 'Archive', component: () => <ArchiveManager /> },
         ]
     },
 ];
