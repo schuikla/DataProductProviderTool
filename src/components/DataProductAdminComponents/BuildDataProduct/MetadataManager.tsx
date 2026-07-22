@@ -1,19 +1,26 @@
 import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType";
-import { LAST_SELECTED_DP, LAST_SELECTED_VER, API_URL } from "./ComponentsManager";
 import { GlobalMetadataForm, VersionMetadataForm } from "./MetadataForm";
+
+export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
+export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
+export const API_URL = "http://localhost:3000/dataProducts";
 
 export function MetadataManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [selectedDpId, setSelectedDpId] = useState<string>("");
-    const [selectedVersionNum, setSelectedVersionNum] = useState<string>("global");
-
-    const [draftGlobalData, setDraftGlobalData] = useState<Omit<DataProduct, 'versions'> | null>(null);
-    const [draftVersionMetadata, setDraftVersionMetadata] = useState<DataProductVersion['metadata'] | null>(null);
-
+    const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
+    
+    const [draftGlobal, setDraftGlobal] = useState<Omit<DataProduct, 'versions'> | null>(null);
+    const [draftVersion, setDraftVersion] = useState<DataProductVersion['metadata'] | null>(null);
+    
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
+        const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
+        let lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
+        
+        if (lastVer === "global" || lastVer === "all") lastVer = null; 
 
         const fetchInitialData = async () => {
             try {
@@ -27,22 +34,20 @@ export function MetadataManager() {
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(initialDP)
                     });
-                    data = [await postRes.json()];
+                    const savedDP = await postRes.json();
+                    data = [savedDP];
                 }
 
                 setDatabase(data);
-
-                const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
-                const lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
-
                 setSelectedDpId(lastDp && data.find(d => d.id === lastDp) ? lastDp : data[0].id);
-                setSelectedVersionNum(lastVer || "global");
+                setSelectedVersionNum(lastVer || data[0].versions[0].versionNumber);
                 setIsLoading(false);
             } catch (error) {
-                console.error(error);
+                console.error("Failed to fetch Data Products:", error);
                 setIsLoading(false);
             }
         };
+
         fetchInitialData();
     }, []);
 
@@ -51,67 +56,55 @@ export function MetadataManager() {
 
         const activeDP = database.find(dp => dp.id === selectedDpId);
         if (activeDP) {
-            sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
-            sessionStorage.setItem(LAST_SELECTED_VER, selectedVersionNum);
+            const activeVersion = activeDP.versions.find(v => v.versionNumber === selectedVersionNum) || activeDP.versions[0];
 
-            if (selectedVersionNum === "global") {
-                const { versions, ...globalData } = activeDP;
-                setDraftGlobalData(JSON.parse(JSON.stringify(globalData)));
-            } else {
-                const activeVersion = activeDP.versions.find(v => v.versionNumber === selectedVersionNum);
-                if (activeVersion) {
-                    setDraftVersionMetadata(JSON.parse(JSON.stringify(activeVersion.metadata)));
-                }
+            const { versions, ...globalData } = activeDP;
+            setDraftGlobal(JSON.parse(JSON.stringify(globalData)));
+            setDraftVersion(JSON.parse(JSON.stringify(activeVersion.metadata)));
+            
+            sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
+            sessionStorage.setItem(LAST_SELECTED_VER, activeVersion.versionNumber);
+
+            if (selectedVersionNum !== activeVersion.versionNumber) {
+                setSelectedVersionNum(activeVersion.versionNumber);
             }
         }
     }, [selectedDpId, selectedVersionNum, database]);
 
-    const handleSaveGlobal = async () => {
-    if (!draftGlobalData) return;
-    const dpToUpdate = database.find(dp => dp.id === selectedDpId);
-    if (!dpToUpdate) return;
+    const handleCreateNewDP = async () => {
+        const newDP = generateEmptyDP(database.length + 1);
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newDP)
+            });
+            const savedDP = await res.json();
+            
+            setDatabase([...database, savedDP]);
+            setSelectedDpId(savedDP.id);
+        } catch (error) {
+            console.error("Failed to create DP:", error);
+        }
+    };
 
-    let updatedDP = { ...dpToUpdate, ...draftGlobalData };
-
-    const activeVersion = updatedDP.versions[0];
-    if (activeVersion.deployment.isPublished) {
-        updatedDP.versions[0] = {
-            ...activeVersion,
-            deployment: {
-                ...activeVersion.deployment,
-                hasUnpublishedChanges: true 
-            }
-        };
-    }
-
-    try {
-        const res = await fetch(`${API_URL}/${selectedDpId}`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(updatedDP)
-        });
-        const savedDP = await res.json();
-        setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
-        
-        alert("Draft saved successfully! You can request to publish these changes in the Deployment tab.");
-    } catch (error) {
-        console.error("Failed to save draft:", error);
-    }
-};
-
-    const handleSaveVersion = async () => {
-        if (!draftVersionMetadata) return;
+    const handleCreateNewVersion = async () => {
         const dpToUpdate = database.find(dp => dp.id === selectedDpId);
         if (!dpToUpdate) return;
 
-        const updatedVersions = dpToUpdate.versions.map(v =>
-            v.versionNumber === selectedVersionNum ? { ...v, metadata: draftVersionMetadata } : v
-        );
-        const updatedDP = { ...dpToUpdate, versions: updatedVersions };
-        await saveToApi(updatedDP);
-    };
+        const currentVersions = dpToUpdate.versions.map(v => parseInt(v.versionNumber) || 0);
+        const maxVersion = Math.max(...currentVersions, 0);
+        const newVersionNumber = String(maxVersion + 1);
 
-    const saveToApi = async (updatedDP: DataProduct) => {
+        const newVersion: DataProductVersion = {
+            versionNumber: newVersionNumber,
+            metadata: { versionDescription: "", source: "", dataModel: "", estimatedEOL: "", slas: [], regulations: [], endpoints: [] },
+            implementation: { transformationsFile: [], accessModesFile: [], complianceCheckedBy: null },
+            deployment: { requestStatus: "Not created", requestMessage: "", isPublished: false, hasUnpublishedChanges: false }
+        };
+
+        const updatedDP = { ...dpToUpdate, versions: [...dpToUpdate.versions, newVersion] };
+
         try {
             const res = await fetch(`${API_URL}/${selectedDpId}`, {
                 method: "PUT",
@@ -119,63 +112,125 @@ export function MetadataManager() {
                 body: JSON.stringify(updatedDP)
             });
             const savedDP = await res.json();
-
             setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
-            alert("Saved successfully!");
+            setSelectedVersionNum(newVersionNumber); 
         } catch (error) {
-            console.error("Failed to save:", error);
+            console.error("Failed to create new version:", error);
         }
-    }
+    };
 
-    if (isLoading) return <div className="p-8 text-slate-400">Loading initial state...</div>;
+    const handleSaveGlobal = async () => {
+        if (!draftGlobal) return;
+        const dpToUpdate = database.find(dp => dp.id === selectedDpId);
+        if (!dpToUpdate) return;
+
+        const updatedVersions = dpToUpdate.versions.map(v => 
+            v.versionNumber === selectedVersionNum 
+                ? { ...v, deployment: { ...v.deployment, hasUnpublishedChanges: true } } 
+                : v
+        );
+
+        const updatedDP = { ...draftGlobal, versions: updatedVersions };
+
+        try {
+            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedDP)
+            });
+            const savedDP = await res.json();
+            setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
+            alert("Global Metadata saved! Don't forget to update the Data Shop Entry in Deployment.");
+        } catch (error) {
+            console.error("Failed to save global metadata:", error);
+        }
+    };
+
+    const handleSaveVersion = async () => {
+        if (!draftVersion) return;
+        const dpToUpdate = database.find(dp => dp.id === selectedDpId);
+        if (!dpToUpdate) return;
+
+        const updatedVersions = dpToUpdate.versions.map(v => 
+            v.versionNumber === selectedVersionNum 
+                ? { ...v, metadata: draftVersion, deployment: { ...v.deployment, hasUnpublishedChanges: true } } 
+                : v
+        );
+        const updatedDP = { ...dpToUpdate, versions: updatedVersions };
+
+        try {
+            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedDP)
+            });
+            const savedDP = await res.json();
+            setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
+            alert("Version Metadata saved! Don't forget to update the Data Shop Entry in Deployment.");
+        } catch (error) {
+            console.error("Failed to save version metadata:", error);
+        }
+    };
+
+    if (isLoading) return <div className="p-8 text-slate-400">Loading metadata...</div>;
 
     const activeDP = database.find(dp => dp.id === selectedDpId);
 
     return (
         <div className="flex-1 overflow-y-auto">
-            <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
-
-                <div className="flex flex-col gap-4">
-                    <select
-                        value={selectedDpId}
-                        onChange={(e) => {
-                            setSelectedDpId(e.target.value);
-                            setSelectedVersionNum("global");
-                        }}
-                        className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2"
-                    >
-                        {database.map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
-                    </select>
-
-                    <select
-                        value={selectedVersionNum}
-                        onChange={(e) => setSelectedVersionNum(e.target.value)}
-                        className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2"
-                    >
-                        <option value="global">Global Settings (All Versions)</option>
-                        {activeDP?.versions.map(v => (
-                            <option key={v.versionNumber} value={v.versionNumber}>
-                                Version {v.versionNumber}
-                            </option>
-                        ))}
-                    </select>
-                </div>
+            
+            <div className="flex items-center gap-4 mb-8">
+                <select
+                    value={selectedDpId}
+                    onChange={(e) => setSelectedDpId(e.target.value)}
+                    className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                >
+                    {database.map(dp => (
+                        <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>
+                    ))}
+                </select>
+                <button onClick={handleCreateNewDP} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
+                    New Data Product
+                </button>
             </div>
 
-            {selectedVersionNum === "global" && draftGlobalData ? (
-                <GlobalMetadataForm
-                    data={draftGlobalData}
-                    onChange={setDraftGlobalData}
-                    onSave={handleSaveGlobal}
-                />
-            ) : selectedVersionNum !== "global" && draftVersionMetadata ? (
-                <VersionMetadataForm
-                    data={draftVersionMetadata}
-                    onChange={setDraftVersionMetadata}
-                    onSave={handleSaveVersion}
-                />
+            {draftGlobal && (
+                <div className="mb-12">
+                    <GlobalMetadataForm 
+                        data={draftGlobal} 
+                        onChange={setDraftGlobal} 
+                        onSave={handleSaveGlobal} 
+                    />
+                </div>
+            )}
+
+            <hr className="border-slate-800 mb-8" />
+
+            <div className="flex items-center gap-4 mb-8">
+                <select
+                    value={selectedVersionNum}
+                    onChange={(e) => setSelectedVersionNum(e.target.value)}
+                    className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                >
+                    {activeDP?.versions.map(v => (
+                        <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
+                    ))}
+                </select>
+                <button onClick={handleCreateNewVersion} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
+                    New Version
+                </button>
+            </div>
+
+            {draftVersion ? (
+                <div className="pb-8">
+                    <VersionMetadataForm 
+                        data={draftVersion} 
+                        onChange={setDraftVersion} 
+                        onSave={handleSaveVersion} 
+                    />
+                </div>
             ) : (
-                <div className="text-slate-400">Loading data...</div>
+                <div className="text-slate-400">Loading version metadata...</div>
             )}
         </div>
     );
