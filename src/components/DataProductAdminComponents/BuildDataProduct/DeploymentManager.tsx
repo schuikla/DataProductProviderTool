@@ -3,6 +3,8 @@ import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../.
 import { LAST_SELECTED_DP, LAST_SELECTED_VER, API_URL } from "./ComponentsManager";
 import { PublicationRequestModal } from "./PublicationRequestModal";
 import { StatusBadge } from "../../StatusBadge"; 
+import type { DataProductReceivedRequest, DataProductSentRequest } from "../../../types/RequestsType";
+import { useAuth } from "../../../contexts/AuthContext";
 
 export function DeploymentManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
@@ -10,6 +12,7 @@ export function DeploymentManager() {
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const { user } = useAuth();
 
     useEffect(() => {
         const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
@@ -97,24 +100,43 @@ export function DeploymentManager() {
             return;
         }
 
-        const publicationRequest = {
+        const publicationReceivedRequest: DataProductReceivedRequest = {
             id: String(Date.now()),
             date: new Date().toLocaleDateString('pt-BR').replace(/\//g, '.'),
-            sender: activeDP.owner, 
+            sender: user?.username || "Unknown User", 
             type: currentRequestType,
             dp: activeDP.name,
             subject: activeVersion.deployment.isPublished 
-                ? `Change Request for ${activeDP.name} v${activeVersion.versionNumber}`
-                : `Publication Request for ${activeDP.name} v${activeVersion.versionNumber}`,
+                ? `Update Approval Request for ${activeDP.name} v${activeVersion.versionNumber}`
+                : `Publication Approval Request for ${activeDP.name} v${activeVersion.versionNumber}`,
             message: message,
             status: "Pending"
+        };
+
+        const publicationSentRequest: DataProductSentRequest = {
+            id: String(Date.now()),
+            date: new Date().toLocaleDateString('pt-BR').replace(/\//g, '.'),
+            receiver: activeDP.owner, 
+            type: currentRequestType,
+            dp: activeDP.name,
+            subject: activeVersion.deployment.isPublished 
+                ? `Update Approval Request for ${activeDP.name} v${activeVersion.versionNumber}`
+                : `Publication Approval Request for ${activeDP.name} v${activeVersion.versionNumber}`,
+            message: message,
+            status: "Sent"
         };
 
         try {
             await fetch("http://localhost:3000/receivedRequests", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(publicationRequest)
+                body: JSON.stringify(publicationReceivedRequest)
+            });
+
+            await fetch("http://localhost:3000/sentRequests", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(publicationSentRequest)
             });
 
             updateDeploymentState({
@@ -229,7 +251,7 @@ export function DeploymentManager() {
                 ) : (
                     <div className="mb-12">
                         <h3 className="text-2xl font-bold text-slate-100 mb-2">Update Data Shop Entry</h3>
-                        <p className="text-sm text-slate-400 mb-6">Create a change request to apply your unpublished modifications to the Data Shop.</p>
+                        <p className="text-sm text-slate-400 mb-6">Create a update request to apply your unpublished modifications to the Data Shop.</p>
 
                         {!hasUnpublishedChanges ? (
                             <div className="bg-emerald-900/20 border border-emerald-800/50 p-4 rounded-md text-emerald-400 text-sm">
@@ -243,7 +265,7 @@ export function DeploymentManager() {
                                         disabled={!canCreateRequest}
                                         className="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-slate-700"
                                     >
-                                        Create Change Request
+                                        Create Update Request
                                     </button>
 
                                     <button

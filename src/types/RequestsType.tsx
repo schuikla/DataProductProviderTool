@@ -19,6 +19,7 @@ export type DataProductSentRequest = {
     subject: string;
     status: SentRequestStatus;
     response?: string;
+    dp: string;
 };
 
 export type RequestUnion = DataProductReceivedRequest | DataProductSentRequest;
