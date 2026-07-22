@@ -7,6 +7,7 @@ import { SentRequests } from '../components/DataProductAdminComponents/MyDataPro
 import { MetadataManager } from '../components/DataProductAdminComponents/BuildDataProduct/MetadataManager';
 import { ComponentsManager } from '../components/DataProductAdminComponents/BuildDataProduct/ComponentsManager';
 import { DeploymentManager } from '../components/DataProductAdminComponents/BuildDataProduct/DeploymentManager';
+import { RetirementManager } from '../components/DataProductAdminComponents/MyDataProduct/DiscontinuationManager';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -25,7 +26,7 @@ const SIDE_TABS_MY_DP: SideTabType[] = [
     },
     {
         id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div>, subTabs: [
-            { id: 'retire data product', label: 'Retire Data Product', component: () => <div>Retire Data Product Content</div> },]
+            { id: 'retire data product', label: 'Retire Data Product', component: () => <RetirementManager /> },]
     },
 ];
 
