@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import type { DataProduct } from "../../../types/DataProductType";
-import { ArchiveDetailsModal } from "./ArchiveDetailsModal";
+import { DetailsModal } from "./DetailsModal";
 
 const API_URL = "http://localhost:3000";
 
@@ -91,8 +91,9 @@ export function ArchiveManager() {
             )}
 
             {selectedDp && (
-                <ArchiveDetailsModal 
+                <DetailsModal 
                     dp={selectedDp} 
+                    isArchived={true}
                     onClose={() => setSelectedDp(null)} 
                 />
             )}

@@ -6,6 +6,7 @@ import type { ConsumerRating, Metric, MonitoringData, Period } from "../../../ty
 import { DropDownFilter } from "../../DropDownFilter";
 import { MetricPieChart } from "../../MetricPieChart";
 import { AccessRequestsLineChart } from "./AccessRequestsLineChart";
+import { DetailsModal } from "./DetailsModal";
 
 export function OperationTabContent() {
     return (
@@ -21,22 +22,26 @@ export function MonitoringContent() {
 
     const [metricsData, setMetricsData] = useState<MonitoringData | null>(null);
     const [ratingsData, setRatingsData] = useState<ConsumerRating | null>(null);
+    const [dataProductInformation, setDataProductInformation] = useState<any[] | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [openModal, setOpenModal] = useState(false);
 
     useEffect(() => {
         Promise.all([
             fetch("http://localhost:3000/metrics").then(res => res.json()),
-            fetch("http://localhost:3000/ratings").then(res => res.json())
+            fetch("http://localhost:3000/ratings").then(res => res.json()),
+            fetch("http://localhost:3000/dataProducts").then(res => res.json())
         ])
-            .then(([fetchedMetrics, fetchedRatings]) => {
+            .then(([fetchedMetrics, fetchedRatings, fetchedDataProduct]) => {
                 setMetricsData(fetchedMetrics);
                 setRatingsData(fetchedRatings);
+                setDataProductInformation(fetchedDataProduct);
                 setIsLoading(false);
             })
             .catch(err => console.error("Erro ao carregar dados de monitoramento:", err));
     }, []);
 
-    if (isLoading || !metricsData || !ratingsData) {
+    if (isLoading || !metricsData || !ratingsData || !dataProductInformation) {
         return <div className="text-slate-400 p-4">Loading monitoring data...</div>;
     }
 
@@ -53,9 +58,30 @@ export function MonitoringContent() {
     const consumptionModeData = metrics?.consumptionMode;
     const accessRequests = metrics?.accessRequests;
 
+    const selectedDPDetails = dataProductInformation.find((dp) => dp.name === filter);
+
     return (
         <div className="w-full h-full flex flex-col">
-            <DropDownFilter options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
+            <div className="flex items-center gap-4">
+                <DropDownFilter
+                    options={FILTER_OPTIONS}
+                    value={filter}
+                    onChange={setFilter}
+                />
+            </div>
+
+            {filter !== "All" && selectedDPDetails && (
+                <div className="mb-4">
+                    <button
+                        onClick={() => setOpenModal(true)}
+                        className="bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white px-3 py-1.5 rounded transition-colors text-xs font-bold uppercase tracking-wider"
+                    >
+                        Info
+                    </button>
+                </div>
+            )}
+
+
 
             <div className="flex items-center gap-3 mb-8">
                 <span className="text-slate-200 text-md">Consumer Rating:</span>
@@ -65,6 +91,7 @@ export function MonitoringContent() {
                     <RatingLegendTooltip />
                 </div>
             </div>
+
 
             <div className="flex items-center justify-between mb-4">
                 <span className="text-slate-200 text-md">Metrics:</span>
@@ -102,6 +129,14 @@ export function MonitoringContent() {
                     )}
                 </div>
             </div>
+
+            {openModal && selectedDPDetails && (
+                <DetailsModal
+                    dp={selectedDPDetails}
+                    isArchived={false}
+                    onClose={() => setOpenModal(false)}
+                />
+            )}
         </div>
     );
 }

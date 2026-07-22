@@ -612,5 +612,201 @@
     "Fraud Detection DP": 3.3,
     "Sales Forecasting DP": 4
   },
-  "dataProducts": []
+  "dataProducts": [
+    {
+      "id": "dp-001",
+      "name": "Customer Analytics DP",
+      "domain": "Customer",
+      "owner": "Data Product Team",
+      "description": "Provides insights into customer behavior, preferences, and segmentation.",
+      "contacts": [
+        {
+          "id": "contact-001",
+          "name": "John Smith",
+          "role": "Product Owner"
+        },
+        {
+          "id": "contact-002",
+          "name": "Sarah Johnson",
+          "role": "Data Steward"
+        }
+      ],
+      "versions": [
+        {
+          "versionNumber": "1",
+          "metadata": {
+            "versionDescription": "Initial production release with customer segmentation and behavioral metrics.",
+            "source": "CRM, Web Analytics",
+            "dataModel": "Customer 360",
+            "estimatedEOL": "2028-12-31",
+            "slas": [
+              {
+                "id": "sla-001",
+                "name": "Daily Refresh",
+                "description": "Data is refreshed every 24 hours."
+              }
+            ],
+            "regulations": [
+              {
+                "id": "reg-001",
+                "name": "GDPR",
+                "description": "Personal data processing compliant with GDPR."
+              }
+            ],
+            "endpoints": [
+              {
+                "id": "ep-001",
+                "name": "Customer API",
+                "deliveryFormat": "REST",
+                "authMethod": "OAuth2",
+                "description": "Customer insights API."
+              }
+            ]
+          },
+          "implementation": {
+            "transformationsFile": [
+              "customer_transformations.sql"
+            ],
+            "accessModesFile": [
+              "customer_access.yaml"
+            ],
+            "complianceCheckedBy": "Compliance Team"
+          },
+          "deployment": {
+            "requestStatus": "Accepted",
+            "requestMessage": "Deployment approved.",
+            "isPublished": true,
+            "hasUnpublishedChanges": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dp-002",
+      "name": "Fraud Detection DP",
+      "domain": "Risk",
+      "owner": "Data Product Team",
+      "description": "Helps identify and prevent fraudulent activities in transactions.",
+      "contacts": [
+        {
+          "id": "contact-003",
+          "name": "Emily Davis",
+          "role": "Product Owner"
+        }
+      ],
+      "versions": [
+        {
+          "versionNumber": "2",
+          "metadata": {
+            "versionDescription": "Introduces ML-based fraud scoring.",
+            "source": "Transactions Database",
+            "dataModel": "Fraud Events",
+            "estimatedEOL": "2027-06-30",
+            "slas": [
+              {
+                "id": "sla-002",
+                "name": "Near Real-Time",
+                "description": "Updates every 5 minutes."
+              }
+            ],
+            "regulations": [
+              {
+                "id": "reg-002",
+                "name": "PCI DSS",
+                "description": "Payment card industry compliance."
+              }
+            ],
+            "endpoints": [
+              {
+                "id": "ep-002",
+                "name": "Fraud Score API",
+                "deliveryFormat": "REST",
+                "authMethod": "JWT",
+                "description": "Returns fraud risk scores."
+              }
+            ]
+          },
+          "implementation": {
+            "transformationsFile": [
+              "fraud_scoring.py",
+              "feature_engineering.sql"
+            ],
+            "accessModesFile": [
+              "fraud_access.yaml"
+            ],
+            "complianceCheckedBy": "Security Team"
+          },
+          "deployment": {
+            "requestStatus": "Pending",
+            "requestMessage": "Awaiting approval from platform team.",
+            "isPublished": false,
+            "hasUnpublishedChanges": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dp-003",
+      "name": "Sales Forecasting DP",
+      "domain": "Sales",
+      "owner": "Data Product Team",
+      "description": "Predicts future sales trends based on historical data and market analysis.",
+      "contacts": [
+        {
+          "id": "contact-004",
+          "name": "Michael Brown",
+          "role": "Product Owner"
+        },
+        {
+          "id": "contact-005",
+          "name": "Laura Wilson",
+          "role": "Business Analyst"
+        }
+      ],
+      "versions": [
+        {
+          "versionNumber": "1",
+          "metadata": {
+            "versionDescription": "Forecasting model using historical sales and seasonality.",
+            "source": "Sales Warehouse",
+            "dataModel": "Sales Star Schema",
+            "estimatedEOL": "2029-01-01",
+            "slas": [
+              {
+                "id": "sla-003",
+                "name": "Hourly Refresh",
+                "description": "Forecast updated every hour."
+              }
+            ],
+            "regulations": [],
+            "endpoints": [
+              {
+                "id": "ep-003",
+                "name": "Forecast API",
+                "deliveryFormat": "GraphQL",
+                "authMethod": "OAuth2",
+                "description": "Provides sales forecast by region and product."
+              }
+            ]
+          },
+          "implementation": {
+            "transformationsFile": [
+              "forecast_model.py",
+              "seasonality.sql"
+            ],
+            "accessModesFile": [
+              "sales_access.yaml"
+            ],
+            "complianceCheckedBy": null
+          },
+          "deployment": {
+            "requestStatus": "Draft",
+            "requestMessage": "Development in progress.",
+            "isPublished": false,
+            "hasUnpublishedChanges": true
+          }
+        }
+      ]
+    }
+  ]
 }

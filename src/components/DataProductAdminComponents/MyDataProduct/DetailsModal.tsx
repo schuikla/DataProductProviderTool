@@ -1,18 +1,19 @@
 import { useState } from "react";
 import type { DataProduct } from "../../../types/DataProductType";
 
-interface ArchiveDetailsModalProps {
+interface DetailsModalProps {
     dp: DataProduct;
     onClose: () => void;
+    isArchived: boolean;
 }
 
-export function ArchiveDetailsModal({ dp, onClose }: ArchiveDetailsModalProps) {
-    const retiredVersions = dp.versions.filter(v => v.deployment.requestStatus === "Discontinuated");
-    const [activeTab, setActiveTab] = useState(retiredVersions[0]?.versionNumber);
+export function DetailsModal({ dp, onClose, isArchived }: DetailsModalProps) {
+    const shownedVersions = isArchived ? dp.versions.filter(v => v.deployment.requestStatus === "Discontinuated") : dp.versions.filter(v => v.deployment.isPublished);
+    const [activeTab, setActiveTab] = useState(shownedVersions[0]?.versionNumber);
 
     const handleModalClick = (e: React.MouseEvent) => e.stopPropagation();
 
-    const activeVersionData = retiredVersions.find(v => v.versionNumber === activeTab);
+    const activeVersionData = shownedVersions.find(v => v.versionNumber === activeTab);
 
     return (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4" onClick={onClose}>
@@ -55,7 +56,7 @@ export function ArchiveDetailsModal({ dp, onClose }: ArchiveDetailsModalProps) {
 
                 <div className="flex flex-col flex-1 overflow-hidden">
                     <div className="flex bg-slate-900 border-b border-slate-800 px-6 pt-4 gap-2 shrink-0 overflow-x-auto">
-                        {retiredVersions.map(v => (
+                        {shownedVersions.map(v => (
                             <button
                                 key={v.versionNumber}
                                 onClick={() => setActiveTab(v.versionNumber)}
