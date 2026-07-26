@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType";
-import { LAST_SELECTED_DP, LAST_SELECTED_VER, API_URL } from "./ComponentsManager";
+import { LAST_SELECTED_DP, LAST_SELECTED_VER } from "./ComponentsManager";
 import { PublicationRequestModal } from "./PublicationRequestModal";
 import { StatusBadge } from "../../StatusBadge"; 
 import type { DataProductReceivedRequest, DataProductSentRequest } from "../../../types/RequestsType";
@@ -14,18 +14,20 @@ export function DeploymentManager() {
     const [isLoading, setIsLoading] = useState(true);
     const { user } = useAuth();
 
+    const API_URL = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
         const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
         const lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
 
         const fetchInitialData = async () => {
             try {
-                const res = await fetch(API_URL);
+                const res = await fetch(`${API_URL}/dataProducts`);
                 let data: DataProduct[] = await res.json();
 
                 if (data.length === 0) {
                     const initialDP = generateEmptyDP(1);
-                    const postRes = await fetch(API_URL, {
+                    const postRes = await fetch(`${API_URL}/dataProducts`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(initialDP)
@@ -72,7 +74,7 @@ export function DeploymentManager() {
         const updatedDP = { ...dpToUpdate, versions: updatedVersions };
 
         try {
-            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+            const res = await fetch(`${API_URL}/dataProducts/${selectedDpId}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(updatedDP)
@@ -127,13 +129,13 @@ export function DeploymentManager() {
         };
 
         try {
-            await fetch("http://localhost:3000/receivedRequests", {
+            await fetch(`${API_URL}/receivedRequests`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(publicationReceivedRequest)
             });
 
-            await fetch("http://localhost:3000/sentRequests", {
+            await fetch(`${API_URL}/sentRequests`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(publicationSentRequest)

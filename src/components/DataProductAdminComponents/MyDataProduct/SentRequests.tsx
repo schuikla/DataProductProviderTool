@@ -8,9 +8,10 @@ export function SentRequests() {
     const [selectedRequest, setSelectedRequest] = useState<DataProductSentRequest | null>(null);
     const [openNewRequestModal, setOpenNewRequestModal] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const API_URL = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
-        fetch("http://localhost:3000/sentRequests")
+        fetch(`${API_URL}/sentRequests`)
             .then((res) => res.json())
             .then((data) => {
                 setRequests(data);
@@ -21,7 +22,7 @@ export function SentRequests() {
 
     const handleUpdate = async (updatedRequest: DataProductSentRequest) => {
         try {
-            const res = await fetch(`http://localhost:3000/sentRequests/${updatedRequest.id}`, {
+            const res = await fetch(`${API_URL}/sentRequests/${updatedRequest.id}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(updatedRequest),
@@ -36,7 +37,7 @@ export function SentRequests() {
 
     const handleCreate = async (newRequest: DataProductSentRequest) => {
         try {
-            const res = await fetch("http://localhost:3000/sentRequests", {
+            const res = await fetch(`${API_URL}/sentRequests`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(newRequest),

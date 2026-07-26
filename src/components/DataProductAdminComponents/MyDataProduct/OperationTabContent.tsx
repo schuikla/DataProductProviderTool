@@ -17,7 +17,7 @@ export function OperationTabContent() {
 }
 
 export function MonitoringContent() {
-    const [filter, setFilter] = useState("All");
+    const [filter, setFilter] = useState("All published Data Products");
     const [metricTimeFilter, setMetricTimeFilter] = useState<Period>("today");
 
     const [metricsData, setMetricsData] = useState<MonitoringData | null>(null);
@@ -26,11 +26,13 @@ export function MonitoringContent() {
     const [isLoading, setIsLoading] = useState(true);
     const [openModal, setOpenModal] = useState(false);
 
+    const API_URL = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
         Promise.all([
-            fetch("http://localhost:3000/metrics").then(res => res.json()),
-            fetch("http://localhost:3000/ratings").then(res => res.json()),
-            fetch("http://localhost:3000/dataProducts").then(res => res.json())
+            fetch(`${API_URL}/metrics`).then(res => res.json()),
+            fetch(`${API_URL}/ratings`).then(res => res.json()),
+            fetch(`${API_URL}/dataProducts`).then(res => res.json())
         ])
             .then(([fetchedMetrics, fetchedRatings, fetchedDataProduct]) => {
                 setMetricsData(fetchedMetrics);
@@ -47,10 +49,10 @@ export function MonitoringContent() {
 
     const FILTER_OPTIONS = Object.keys(metricsData)
         .filter((key) => key !== 'General')
-        .concat(['All']);
+        .concat(['All published Data Products']);
 
     const generalMetrics = getGeneralMetrics(metricsData, metricTimeFilter);
-    const metrics = filter === 'All' ? generalMetrics : metricsData[filter][metricTimeFilter];
+    const metrics = filter === 'All published Data Products' ? generalMetrics : metricsData[filter][metricTimeFilter];
     const rating = getGeneralRating(ratingsData);
 
     const availability = metrics?.availability;
@@ -70,7 +72,7 @@ export function MonitoringContent() {
                 />
             </div>
 
-            {filter !== "All" && selectedDPDetails && (
+            {filter !== "All published Data Products" && selectedDPDetails && (
                 <div className="mb-4">
                     <button
                         onClick={() => setOpenModal(true)}
@@ -113,8 +115,8 @@ export function MonitoringContent() {
                 {accessRequests !== undefined && (
                     <AccessRequestsLineChart
                         generalData={generalMetrics.accessRequests}
-                        specificData={filter !== 'All' ? metrics.accessRequests : undefined}
-                        specificName={filter !== 'All' ? filter : undefined}
+                        specificData={filter !== 'All published Data Products' ? metrics.accessRequests : undefined}
+                        specificName={filter !== 'All published Data Products' ? filter : undefined}
                     />
                 )}
                 <div className="grid grid-cols-3 gap-4">

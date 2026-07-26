@@ -4,7 +4,7 @@ import { DiscontinuationModal } from "./DiscontinuationModal";
 
 type ModalTarget = "consumers" | "providers" | null;
 
-const API_URL = "http://localhost:3000"; 
+const API_URL = import.meta.env.VITE_API_URL;
 
 export function RetirementManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);

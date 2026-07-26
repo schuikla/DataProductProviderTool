@@ -8,10 +8,12 @@ export function ReceivedRequests() {
     const [filter, setFilter] = useState("All");
     const [requests, setRequests] = useState<DataProductReceivedRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = useState<DataProductReceivedRequest | null>(null);
+    const API_URL = import.meta.env.VITE_API_URL;
+
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        fetch("http://localhost:3000/receivedRequests")
+        fetch(`${API_URL}/receivedRequests`)
             .then(res => res.json())
             .then(data => {
                 const formattedData = data.map((req: DataProductReceivedRequest) => ({
@@ -26,7 +28,7 @@ export function ReceivedRequests() {
 
    const syncDataProductStatus = async (request: DataProductReceivedRequest) => {
         try {
-            const res = await fetch("http://localhost:3000/dataProducts");
+            const res = await fetch(`${API_URL}/dataProducts`);
             const dps = await res.json();
 
             const targetDP = dps.find((dp: any) => dp.name === request.dp);
@@ -54,7 +56,7 @@ export function ReceivedRequests() {
 
                 const updatedDP = { ...targetDP, versions: updatedVersions };
 
-                await fetch(`http://localhost:3000/dataProducts/${targetDP.id}`, {
+                await fetch(`${API_URL}/dataProducts/${targetDP.id}`, {
                     method: "PUT",
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(updatedDP)
@@ -67,7 +69,7 @@ export function ReceivedRequests() {
 
     const handleSaveRequest = async (updatedReq: DataProductReceivedRequest) => {
         try {
-            const response = await fetch(`http://localhost:3000/receivedRequests/${updatedReq.id}`, {
+            const response = await fetch(`${API_URL}/receivedRequests/${updatedReq.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

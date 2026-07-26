@@ -4,7 +4,8 @@ import { GlobalMetadataForm, VersionMetadataForm } from "./MetadataForm";
 
 export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
 export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
-export const API_URL = "http://localhost:3000/dataProducts";
+const API_URL = import.meta.env.VITE_API_URL;
+
 
 export function MetadataManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
@@ -24,12 +25,12 @@ export function MetadataManager() {
 
         const fetchInitialData = async () => {
             try {
-                const res = await fetch(API_URL);
+                const res = await fetch(`${API_URL}/dataProducts`);
                 let data: DataProduct[] = await res.json();
 
                 if (data.length === 0) {
                     const initialDP = generateEmptyDP(1);
-                    const postRes = await fetch(API_URL, {
+                    const postRes = await fetch(`${API_URL}/dataProducts`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(initialDP)
@@ -74,7 +75,7 @@ export function MetadataManager() {
     const handleCreateNewDP = async () => {
         const newDP = generateEmptyDP(database.length + 1);
         try {
-            const res = await fetch(API_URL, {
+            const res = await fetch(`${API_URL}/dataProducts`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(newDP)
@@ -106,7 +107,7 @@ export function MetadataManager() {
         const updatedDP = { ...dpToUpdate, versions: [...dpToUpdate.versions, newVersion] };
 
         try {
-            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+            const res = await fetch(`${API_URL}/dataProducts/${selectedDpId}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(updatedDP)
@@ -133,7 +134,7 @@ export function MetadataManager() {
         const updatedDP = { ...draftGlobal, versions: updatedVersions };
 
         try {
-            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+            const res = await fetch(`${API_URL}/dataProducts/${selectedDpId}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(updatedDP)
@@ -159,7 +160,7 @@ export function MetadataManager() {
         const updatedDP = { ...dpToUpdate, versions: updatedVersions };
 
         try {
-            const res = await fetch(`${API_URL}/${selectedDpId}`, {
+            const res = await fetch(`${API_URL}/dataProducts/${selectedDpId}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(updatedDP)
