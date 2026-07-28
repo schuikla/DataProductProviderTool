@@ -220,7 +220,9 @@ export function DeploymentManager() {
                             onChange={(e) => setSelectedDpId(e.target.value)}
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
-                            {database.map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
+                            {database
+                            .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
+                            .map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
                         </select>
                     </div>
                     <div className="flex items-center gap-4">
@@ -229,7 +231,9 @@ export function DeploymentManager() {
                             onChange={(e) => setSelectedVersionNum(e.target.value)}
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
-                            {activeDP?.versions.map(v => <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>)}
+                            {activeDP?.versions
+                            .filter(v => v.deployment.requestStatus !== 'Discontinuated')
+                            .map(v => <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>)}
                         </select>
                     </div>
                 </div>
