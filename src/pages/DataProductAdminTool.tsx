@@ -10,6 +10,8 @@ import { DeploymentManager } from '../components/DataProductAdminComponents/Buil
 import { RetirementManager } from '../components/DataProductAdminComponents/MyDataProduct/RetirementManager';
 import { ArchiveManager } from '../components/DataProductAdminComponents/MyDataProduct/ArchiveManager';
 import { InventionTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/InventionTabContent';
+import { DesignTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/DesignTabContent';
+import { ImplementationTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/ImplementationTabContent';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -38,9 +40,9 @@ const SIDE_TABS_BUILD_DP: SideTabType[] = [
     {
         id: 'invention', label: 'Invention', component: () => <InventionTabContent />
     },
-    { id: 'design', label: 'Design', component: () => <div>Design Content</div> },
+    { id: 'design', label: 'Design', component: () => <DesignTabContent /> },
     {
-        id: 'implementation', label: 'Implementation', component: () => <div>Implementation Content</div>, subTabs: [
+        id: 'implementation', label: 'Implementation', component: () => <ImplementationTabContent />, subTabs: [
             { id: 'components', label: 'Components', component: () => <ComponentsManager /> },
             { id: 'metadata', label: 'Metadata', component: () => <MetadataManager /> },
             { id: 'deployment', label: 'Deployment', component: () => <DeploymentManager /> },
