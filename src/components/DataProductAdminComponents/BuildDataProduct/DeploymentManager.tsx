@@ -5,6 +5,7 @@ import { PublicationRequestModal } from "./PublicationRequestModal";
 import { StatusBadge } from "../../StatusBadge"; 
 import type { DataProductReceivedRequest, DataProductSentRequest } from "../../../types/RequestsType";
 import { useAuth } from "../../../contexts/AuthContext";
+import { generateEmptyMetrics } from "../../../types/MetricsType";
 
 export function DeploymentManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
@@ -140,6 +141,25 @@ export function DeploymentManager() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(publicationSentRequest)
             });
+
+            if (!activeVersion.deployment.isPublished) {
+                
+                await fetch(`${API_URL}/metrics`, {
+                    method: "PATCH", 
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        [activeDP.name]: generateEmptyMetrics()
+                    })
+                });
+
+                await fetch(`${API_URL}/ratings`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        [activeDP.name]: 0
+                    })
+                });
+            }
 
             updateDeploymentState({
                 requestMessage: message,

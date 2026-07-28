@@ -21,3 +21,54 @@ export type MonitoringData = {
 export type ConsumerRating = {
     [dataProduct: string]: number;
 };
+
+export function generateEmptyMetrics(): DataProductMetrics {
+    return {
+        today: {
+            availability: 0,
+            upstreamAvailability: 0,
+            accessRequests: [
+                { label: "00:00", value: 0 }, { label: "06:00", value: 0 }, 
+                { label: "12:00", value: 0 }, { label: "18:00", value: 0 }
+            ],
+            consumptionMode: [
+                { name: "Download", value: 0 }, 
+                { name: "Direct Access", value: 0 }, 
+                { name: "API Access", value: 0 }
+            ]
+        },
+        week: {
+            availability: 0,
+            upstreamAvailability: 0,
+            accessRequests: [
+                { label: "Mon", value: 0 }, { label: "Tue", value: 0 }, { label: "Wed", value: 0 }, 
+                { label: "Thu", value: 0 }, { label: "Fri", value: 0 }, { label: "Sat", value: 0 }, { label: "Sun", value: 0 }
+            ],
+            consumptionMode: [
+                { name: "Download", value: 0 }, { name: "Direct Access", value: 0 }, { name: "API Access", value: 0 }
+            ]
+        },
+        month: {
+            availability: 0,
+            upstreamAvailability: 0,
+            accessRequests: [
+                { label: "Week 1", value: 0 }, { label: "Week 2", value: 0 }, 
+                { label: "Week 3", value: 0 }, { label: "Week 4", value: 0 }
+            ],
+            consumptionMode: [
+                { name: "Download", value: 0 }, { name: "Direct Access", value: 0 }, { name: "API Access", value: 0 }
+            ]
+        },
+        year: {
+            availability: 0,
+            upstreamAvailability: 0,
+            accessRequests: [
+                { label: "Q1", value: 0 }, { label: "Q2", value: 0 }, 
+                { label: "Q3", value: 0 }, { label: "Q4", value: 0 }
+            ],
+            consumptionMode: [
+                { name: "Download", value: 0 }, { name: "Direct Access", value: 0 }, { name: "API Access", value: 0 }
+            ]
+        }
+    };
+}
