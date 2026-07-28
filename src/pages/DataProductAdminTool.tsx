@@ -9,6 +9,7 @@ import { ComponentsManager } from '../components/DataProductAdminComponents/Buil
 import { DeploymentManager } from '../components/DataProductAdminComponents/BuildDataProduct/DeploymentManager';
 import { RetirementManager } from '../components/DataProductAdminComponents/MyDataProduct/RetirementManager';
 import { ArchiveManager } from '../components/DataProductAdminComponents/MyDataProduct/ArchiveManager';
+import { InventionTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/InventionTabContent';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -35,7 +36,7 @@ const SIDE_TABS_MY_DP: SideTabType[] = [
 
 const SIDE_TABS_BUILD_DP: SideTabType[] = [
     {
-        id: 'invention', label: 'Invention', component: () => <div>Invention Content</div>
+        id: 'invention', label: 'Invention', component: () => <InventionTabContent />
     },
     { id: 'design', label: 'Design', component: () => <div>Design Content</div> },
     {
