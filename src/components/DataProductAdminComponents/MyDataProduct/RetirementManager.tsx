@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import type { DataProduct } from "../../../types/DataProductType"; 
 import { DiscontinuationModal } from "./DiscontinuationModal";
+import { useAlert } from "../../../contexts/AlertProvider";
 
 type ModalTarget = "consumers" | "providers" | null;
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export function RetirementManager() {
+    const { showAlert } = useAlert();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     
@@ -89,11 +91,11 @@ export function RetirementManager() {
 
             if (!response.ok) throw new Error("Failed to save request");
 
-            alert(`Message ${isDraft ? 'saved as draft' : 'sent'} successfully!`);
+            showAlert(`Message ${isDraft ? 'saved as draft' : 'sent'} successfully!`, "success");
             setModalTarget(null);
         } catch (error) {
             console.error("Error posting to JSON server:", error);
-            alert("An error occurred while trying to save the message.");
+            showAlert("An error occurred while trying to save the message.", "error");
         }
     };
 
@@ -126,7 +128,7 @@ export function RetirementManager() {
 
                 if (!response.ok) throw new Error("Failed to deregister DP");
 
-                alert(`${activeDP.name} (${scopeText}) has been retired successfully.`);
+                showAlert(`${activeDP.name} (${scopeText}) has been retired successfully.`, "success");
                 
                 const updatedDBResponse = await fetch(`${API_URL}/dataProducts`);
                 const updatedDB = await updatedDBResponse.json();
@@ -134,7 +136,7 @@ export function RetirementManager() {
 
             } catch (error) {
                 console.error("Error updating DP on JSON server:", error);
-                alert("An error occurred while trying to deregister the Data Product.");
+                showAlert("An error occurred while trying to deregister the Data Product.", "error");
             }
         }
     };

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType";
 import { GlobalMetadataForm, VersionMetadataForm } from "./MetadataForm";
+import { useAlert } from "../../../contexts/AlertProvider";
 
 export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
 export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
@@ -8,6 +9,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 
 export function MetadataManager() {
+    const { showAlert } = useAlert();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [selectedDpId, setSelectedDpId] = useState<string>("");
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
@@ -141,9 +143,10 @@ export function MetadataManager() {
             });
             const savedDP = await res.json();
             setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
-            alert("Global Metadata saved! Don't forget to update the Data Shop Entry in Deployment.");
+            showAlert("Global Metadata saved! Don't forget to update the Data Shop Entry in Deployment.", "success");
         } catch (error) {
             console.error("Failed to save global metadata:", error);
+            showAlert("Failed to save global metadata.", "error");
         }
     };
 
@@ -167,9 +170,10 @@ export function MetadataManager() {
             });
             const savedDP = await res.json();
             setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
-            alert("Version Metadata saved! Don't forget to update the Data Shop Entry in Deployment.");
+            showAlert("Version Metadata saved! Don't forget to update the Data Shop Entry in Deployment.", "success");
         } catch (error) {
             console.error("Failed to save version metadata:", error);
+            showAlert("Failed to save version metadata.", "error");
         }
     };
 

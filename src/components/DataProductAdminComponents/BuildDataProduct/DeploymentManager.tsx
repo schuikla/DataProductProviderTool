@@ -6,6 +6,7 @@ import { StatusBadge } from "../../StatusBadge";
 import type { DataProductReceivedRequest, DataProductSentRequest } from "../../../types/RequestsType";
 import { useAuth } from "../../../contexts/AuthContext";
 import { generateEmptyMetrics } from "../../../types/MetricsType";
+import { useAlert } from "../../../contexts/AlertProvider";
 
 export function DeploymentManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
@@ -14,7 +15,8 @@ export function DeploymentManager() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const { user } = useAuth();
-
+    const { showAlert } = useAlert();
+    
     const API_URL = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
@@ -167,10 +169,11 @@ export function DeploymentManager() {
             });
             
             setIsModalOpen(false);
-            alert("Request sent successfully! It is now pending approval.");
+            showAlert("Request sent successfully! It is now pending approval.", "success");
             
         } catch (error) {
             console.error("Failed to send request:", error);
+            showAlert("Failed to send request.", "error");  
         }
     };
 
