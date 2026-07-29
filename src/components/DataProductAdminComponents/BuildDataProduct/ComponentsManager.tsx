@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType";
 import { ComponentsForm } from "./ComponentsForm";
 import { useAuth } from "../../../contexts/AuthContext";
+import { useAlert } from "../../../contexts/AlertProvider";
 
 export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
 export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
@@ -9,6 +10,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 export function ComponentsManager() {
     const { user } = useAuth();
+    const { showAlert } = useAlert();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [selectedDpId, setSelectedDpId] = useState<string>("");
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
@@ -143,9 +145,10 @@ export function ComponentsManager() {
             const savedDP = await res.json();
 
             setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
-            alert("Components saved successfully!");
+            showAlert("Components saved successfully!", "success");
         } catch (error) {
             console.error("Failed to save components:", error);
+            showAlert("Failed to save components.", "error");
         }
     };
 

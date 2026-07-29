@@ -5,30 +5,33 @@ import { Login } from './pages/Login';
 import { DataMarketMenu } from "./pages/DataMarketMenu";
 import { DataProductAdminTool } from './pages/DataProductAdminTool';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { AlertProvider } from './contexts/AlertProvider';
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <div className="min-h-screen flex flex-col bg-slate-950 font-sans">
-          <Header />
+    <AlertProvider>
+      <BrowserRouter>
+        <AuthProvider>
+          <div className="min-h-screen flex flex-col bg-slate-950 font-sans">
+            <Header />
 
-          <main className="flex-1 flex flex-col">
-            <Routes>
-              <Route path="/login" element={<Login />} />
+            <main className="flex-1 flex flex-col">
+              <Routes>
+                <Route path="/login" element={<Login />} />
 
-              <Route element={<ProtectedRoute />}>
-                <Route path="/services" element={<ServicesMenu />} />
-                <Route path="/services/data-marketplace" element={<DataMarketMenu />} />
-                <Route path="/services/data-marketplace/DP-admin" element={<DataProductAdminTool />} />
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/services" element={<ServicesMenu />} />
+                  <Route path="/services/data-marketplace" element={<DataMarketMenu />} />
+                  <Route path="/services/data-marketplace/DP-admin" element={<DataProductAdminTool />} />
 
-                <Route path="*" element={<Navigate to="/services" replace />} />
-              </Route>
-            </Routes>
-          </main>
-        </div>
-      </AuthProvider>
-    </BrowserRouter>
+                  <Route path="*" element={<Navigate to="/services" replace />} />
+                </Route>
+              </Routes>
+            </main>
+          </div>
+        </AuthProvider>
+      </BrowserRouter>
+    </AlertProvider>
   );
 }
 
