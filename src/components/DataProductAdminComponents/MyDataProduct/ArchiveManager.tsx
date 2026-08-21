@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import type { DataProduct } from "../../../types/DataProductType";
 import { DetailsModal } from "./DetailsModal";
+import { useAuth } from "../../../contexts/AuthContext";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export function ArchiveManager() {
+    const { user } = useAuth();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     
@@ -12,7 +14,7 @@ export function ArchiveManager() {
 
     useEffect(() => {
         setIsLoading(true);
-        fetch(`${API_URL}/dataProducts`)
+        fetch(`${API_URL}/dataProducts?owner=${user?.username}`)
             .then(res => {
                 if (!res.ok) throw new Error("Failed to fetch Data Products");
                 return res.json();

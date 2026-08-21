@@ -2,6 +2,7 @@ export type DataProductReceivedRequest = {
     id: string;
     date: string;
     sender: string;
+    receiver: string;
     message?: string;
     type: RequestType;
     dp: string;
@@ -14,6 +15,7 @@ export type DataProductSentRequest = {
     id: string;
     date: string;
     type: RequestType;
+    sender: string;
     message?: string;
     receiver: string;
     subject: string;

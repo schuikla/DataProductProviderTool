@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import type { DataProductSentRequest } from "../../../types/RequestsType";
 import { RequestsBaseTable } from "../../RequestsBaseTable";
 import { SentRequestModal } from "./SentRequestModal";
+import { useAuth } from "../../../contexts/AuthContext";
 
 export function SentRequests() {
+    const { user } = useAuth();
     const [requests, setRequests] = useState<DataProductSentRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = useState<DataProductSentRequest | null>(null);
     const [openNewRequestModal, setOpenNewRequestModal] = useState(false);
@@ -11,7 +13,7 @@ export function SentRequests() {
     const API_URL = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
-        fetch(`${API_URL}/sentRequests`)
+        fetch(`${API_URL}/sentRequests?sender=${user?.username}`)
             .then((res) => res.json())
             .then((data) => {
                 setRequests(data);
@@ -86,6 +88,7 @@ export function SentRequests() {
                         type: "General Inquiry",
                         subject: "",
                         receiver: "",
+                        sender: user?.username || "Unknown User",
                         message: "",
                         status: "Draft",
                     }}

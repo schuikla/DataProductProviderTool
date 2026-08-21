@@ -27,7 +27,7 @@ export function ComponentsManager() {
 
         const fetchInitialData = async () => {
             try {
-                const res = await fetch(`${API_URL}/dataProducts`);
+                const res = await fetch(`${API_URL}/dataProducts?owner=${user?.username}`);
                 let data: DataProduct[] = await res.json();
 
                 if (data.length === 0) {

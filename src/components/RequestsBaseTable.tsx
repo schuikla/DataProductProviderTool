@@ -25,7 +25,7 @@ export function RequestsBaseTable({ requests, isSent, onRowClick }: RequestsBase
                         >
                             <td className="px-4 py-3 border-b border-r border-slate-700">{req.date}</td>
                             <td className="px-4 py-3 border-b border-r border-slate-700">
-                                {'receiver' in req ? req.receiver : req.sender}
+                                {isSent ? req.receiver : req.sender}
                             </td>
                             <td className="px-4 py-3 border-b border-r border-slate-700">{req.type}</td>
                             <td className="px-4 py-3 border-b border-r border-slate-700 truncate max-w-[300px]">

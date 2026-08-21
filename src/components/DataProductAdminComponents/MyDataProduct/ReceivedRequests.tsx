@@ -3,8 +3,10 @@ import { DropDownFilter } from "../../DropDownFilter";
 import { ReceivedRequestModal } from "./ReceivedRequestModal";
 import type { DataProductReceivedRequest } from "../../../types/RequestsType";
 import { RequestsBaseTable } from "../../RequestsBaseTable";
+import { useAuth } from "../../../contexts/AuthContext";
 
 export function ReceivedRequests() {
+    const { user } = useAuth();
     const [filter, setFilter] = useState("All");
     const [requests, setRequests] = useState<DataProductReceivedRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = useState<DataProductReceivedRequest | null>(null);
@@ -13,7 +15,7 @@ export function ReceivedRequests() {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        fetch(`${API_URL}/receivedRequests`)
+        fetch(`${API_URL}/receivedRequests?receiver=${user?.username}`)
             .then(res => res.json())
             .then(data => {
                 const formattedData = data.map((req: DataProductReceivedRequest) => ({

@@ -8,8 +8,9 @@ import { MetricPieChart } from "../../MetricPieChart";
 import { AccessRequestsLineChart } from "./AccessRequestsLineChart";
 import { DetailsModal } from "./DetailsModal";
 import { Banner } from "../../Banner";
+import { useAuth } from "../../../contexts/AuthContext";
 
-export function OperationTabContent() {
+export function OperationTabContent() {    
     return (
         <div className="flex flex-col gap-6 max-w-6xl">
             <p className="text-slate-300 leading-relaxed text-lg mb-2">
@@ -92,6 +93,7 @@ export function OperationTabContent() {
 }
 
 export function MonitoringContent() {
+    const { user } = useAuth();
     const [filter, setFilter] = useState("All published Data Products");
     const [metricTimeFilter, setMetricTimeFilter] = useState<Period>("today");
 
@@ -107,7 +109,7 @@ export function MonitoringContent() {
         Promise.all([
             fetch(`${API_URL}/metrics`).then(res => res.json()),
             fetch(`${API_URL}/ratings`).then(res => res.json()),
-            fetch(`${API_URL}/dataProducts`).then(res => res.json())
+            fetch(`${API_URL}/dataProducts?owner=${user?.username}`).then(res => res.json())
         ])
             .then(([fetchedMetrics, fetchedRatings, fetchedDataProduct]) => {
                 setMetricsData(fetchedMetrics);
@@ -122,15 +124,38 @@ export function MonitoringContent() {
         return <div className="text-slate-400 p-4">Loading monitoring data...</div>;
     }
 
-    const FILTER_OPTIONS = Object.keys(metricsData)
-        .filter((key) => key !== 'General')
-        .concat(['All published Data Products']);
+    const myProductNames = dataProductInformation.map(dp => dp.name);
 
-    const generalMetrics = getGeneralMetrics(metricsData, metricTimeFilter);
-    const metrics = filter === 'All published Data Products' ? generalMetrics : metricsData[filter][metricTimeFilter];
-    const rating = getGeneralRating(ratingsData);
+    const FILTER_OPTIONS = myProductNames.concat(['All published Data Products']);
+
+    const myMetricsData = Object.keys(metricsData)
+        .filter(key => myProductNames.includes(key))
+        .reduce((obj, key) => {
+            obj[key] = metricsData[key];
+            return obj;
+        }, {} as MonitoringData);
+
+    const myRatingsData = Object.keys(ratingsData)
+        .filter(key => myProductNames.includes(key))
+        .reduce((obj, key) => {
+            obj[key] = ratingsData[key];
+            return obj;
+        }, {} as ConsumerRating);
+        
+        if (Object.keys(myMetricsData).length === 0) {
+            return (
+                <div className="w-full h-full flex flex-col">
+                    <Banner type="info">You don't have any published Data Products with monitoring data yet.</Banner>
+                </div>
+            );
+        }
+
+    const generalMetrics = getGeneralMetrics(myMetricsData, metricTimeFilter);
+    const metrics = filter === 'All published Data Products' ? generalMetrics : myMetricsData[filter][metricTimeFilter];
+    const rating = getGeneralRating(myRatingsData);
 
     const availability = metrics?.availability;
+
     const upstreamAvailability = metrics?.upstreamAvailability;
     const consumptionModeData = metrics?.consumptionMode;
     const accessRequests = metrics?.accessRequests;

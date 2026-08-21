@@ -3,6 +3,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from '
 interface User {
   username: string;
   roles: string[];
+  domain: string;
 }
 
 interface AuthContextType {
@@ -38,9 +39,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       
       const mockUser: User = { 
         username: 'admin',
-        roles: ['Data Owner', 'Developer'] 
+        roles: ['Data Owner', 'Developer'],
+        domain: 'Test Domain'
       };
 
+      localStorage.setItem(STORAGE_USER, JSON.stringify(mockUser));
+      localStorage.setItem(STORAGE_TOKEN, mockToken);
+      
+      setUser(mockUser);
+      return true;
+    }
+    if (user === 'Laura Schuiki' && pass === '123456') {
+      const mockToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjMiLCJpYXQiOjE1MTYyMzkwMjJ9.mocksignature";
+      const mockUser: User = { 
+        username: 'Laura Schuiki',
+        roles: ['Data Owner'],
+        domain: 'Research and Development Domain'
+      };
       localStorage.setItem(STORAGE_USER, JSON.stringify(mockUser));
       localStorage.setItem(STORAGE_TOKEN, mockToken);
       

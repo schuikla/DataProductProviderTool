@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType";
 import { GlobalMetadataForm, VersionMetadataForm } from "./MetadataForm";
 import { useAlert } from "../../../contexts/AlertProvider";
+import { useAuth } from "../../../contexts/AuthContext";
 
 export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
 export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
@@ -9,6 +10,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 
 export function MetadataManager() {
+    const { user } = useAuth();
     const { showAlert } = useAlert();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [selectedDpId, setSelectedDpId] = useState<string>("");
@@ -27,7 +29,7 @@ export function MetadataManager() {
 
         const fetchInitialData = async () => {
             try {
-                const res = await fetch(`${API_URL}/dataProducts`);
+                const res = await fetch(`${API_URL}/dataProducts?owner=${user?.username}`);
                 let data: DataProduct[] = await res.json();
 
                 if (data.length === 0) {

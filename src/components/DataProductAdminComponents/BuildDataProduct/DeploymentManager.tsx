@@ -25,7 +25,7 @@ export function DeploymentManager() {
 
         const fetchInitialData = async () => {
             try {
-                const res = await fetch(`${API_URL}/dataProducts`);
+                const res = await fetch(`${API_URL}/dataProducts?owner=${user?.username}`);
                 let data: DataProduct[] = await res.json();
 
                 if (data.length === 0) {
@@ -109,6 +109,7 @@ export function DeploymentManager() {
             id: String(Date.now()),
             date: new Date().toLocaleDateString('pt-BR').replace(/\//g, '.'),
             sender: user?.username || "Unknown User", 
+            receiver: activeDP.owner,
             type: currentRequestType,
             dp: activeDP.name,
             subject: activeVersion.deployment.isPublished 
@@ -121,6 +122,7 @@ export function DeploymentManager() {
         const publicationSentRequest: DataProductSentRequest = {
             id: String(Date.now()),
             date: new Date().toLocaleDateString('pt-BR').replace(/\//g, '.'),
+            sender: user?.username || "Unknown User",
             receiver: activeDP.owner, 
             type: currentRequestType,
             dp: activeDP.name,

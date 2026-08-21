@@ -2,12 +2,15 @@ import { useState, useEffect } from "react";
 import type { DataProduct } from "../../../types/DataProductType";
 import { DiscontinuationModal } from "./DiscontinuationModal";
 import { useAlert } from "../../../contexts/AlertProvider";
+import { useAuth } from "../../../contexts/AuthContext";
+import type { DataProductSentRequest } from "../../../types/RequestsType";
 
 type ModalTarget = "consumers" | "providers" | null;
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export function RetirementManager() {
+    const { user } = useAuth();
     const { showAlert } = useAlert();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -18,7 +21,7 @@ export function RetirementManager() {
 
     useEffect(() => {
         setIsLoading(true);
-        fetch(`${API_URL}/dataProducts`)
+        fetch(`${API_URL}/dataProducts?owner=${user?.username}`)
             .then(res => {
                 if (!res.ok) throw new Error("Failed to fetch Data Products");
                 return res.json();
@@ -71,13 +74,14 @@ export function RetirementManager() {
         const date = new Date();
         const formattedDate = `${String(date.getDate()).padStart(2, "0")}.${String(date.getMonth() + 1).padStart(2, "0")}.${date.getFullYear()}`;
 
-        const newRequest = {
+        const newRequest: DataProductSentRequest = {
             id: crypto.randomUUID(),
             dp: activeDP?.name,
             date: formattedDate,
-            type: "Discontinuation Notice",
+            type: "General Inquiry",
             subject: `Notice of Discontinuation of ${activeDP?.name}`,
             receiver: getReceivers(),
+            sender: user?.username || "Unknown User",
             message: message,
             status: isDraft ? "Draft" : "Sent"
         };
