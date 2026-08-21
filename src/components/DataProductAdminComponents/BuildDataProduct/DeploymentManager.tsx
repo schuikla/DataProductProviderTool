@@ -212,8 +212,8 @@ export function DeploymentManager() {
     const isPublished = activeVersion.deployment.isPublished;
     const hasUnpublishedChanges = activeVersion.deployment.hasUnpublishedChanges;
 
-    const isGlobalMetadataFilled = !!(activeDP.name && activeDP.owner && activeDP.domain);
-    const isVersionMetadataFilled = !!(m.source && m.dataModel && m.estimatedEOL);
+    const isGlobalMetadataFilled = !!(activeDP.name && activeDP.owner && activeDP.domain && activeDP.description && activeDP.id);
+    const isVersionMetadataFilled = !!(m.source && m.endpoints && m.regulations && m.versionDescription);
     const isMetadataFilled = isGlobalMetadataFilled && isVersionMetadataFilled;
     const isImplementationFilled = !!(i.transformationsFile?.length > 0 && i.accessModesFile?.length > 0 && i.complianceCheckedBy);
 
@@ -279,7 +279,7 @@ export function DeploymentManager() {
 
                         {!isMetadataFilled || !isImplementationFilled ? (
                             <p className="text-xs text-rose-400 font-medium mb-4">
-                                * Please fill out all required fields in Components and Metadata to unlock.
+                                Please fill out all required fields in Components and Metadata to unlock.
                             </p>
                         ) : null}
 
