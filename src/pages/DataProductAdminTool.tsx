@@ -12,6 +12,8 @@ import { ArchiveManager } from '../components/DataProductAdminComponents/MyDataP
 import { InventionTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/InventionTabContent';
 import { DesignTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/DesignTabContent';
 import { ImplementationTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/ImplementationTabContent';
+import { MaintenanceTabContent } from '../components/DataProductAdminComponents/MyDataProduct/MaintenanceTabContent';
+import { RetirementTabContent } from '../components/DataProductAdminComponents/MyDataProduct/RetirementTabContent';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -26,10 +28,10 @@ const SIDE_TABS_MY_DP: SideTabType[] = [
             { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent /> },],
     },
     {
-        id: 'maintenance', label: 'Maintenance', component: () => <div>Maintenance Content</div>
+        id: 'maintenance', label: 'Maintenance', component: () => <MaintenanceTabContent />
     },
     {
-        id: 'retirement', label: 'Retirement', component: () => <div>Retirement Content</div>, subTabs: [
+        id: 'retirement', label: 'Retirement', component: () => <RetirementTabContent />, subTabs: [
             { id: 'retire data product', label: 'Retire Data Product', component: () => <RetirementManager /> },
             { id: 'archive', label: 'Archive', component: () => <ArchiveManager /> },
         ]

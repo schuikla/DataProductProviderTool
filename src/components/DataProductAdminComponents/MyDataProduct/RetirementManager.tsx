@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import type { DataProduct } from "../../../types/DataProductType"; 
+import type { DataProduct } from "../../../types/DataProductType";
 import { DiscontinuationModal } from "./DiscontinuationModal";
 import { useAlert } from "../../../contexts/AlertProvider";
 
@@ -11,7 +11,7 @@ export function RetirementManager() {
     const { showAlert } = useAlert();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    
+
     const [selectedDpId, setSelectedDpId] = useState<string>("");
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("all");
     const [modalTarget, setModalTarget] = useState<ModalTarget>(null);
@@ -25,11 +25,11 @@ export function RetirementManager() {
             })
             .then((data: DataProduct[]) => {
                 setDatabase(data);
-                
-                const initialPubDPs = data.filter(dp => 
+
+                const initialPubDPs = data.filter(dp =>
                     dp.versions.some(v => v.deployment.isPublished)
                 );
-                
+
                 if (initialPubDPs.length > 0) {
                     setSelectedDpId(initialPubDPs[0].id);
                     setSelectedVersionNum("all");
@@ -39,14 +39,14 @@ export function RetirementManager() {
             .finally(() => setIsLoading(false));
     }, []);
 
-    const publishedDPs = database.filter(dp => 
+    const publishedDPs = database.filter(dp =>
         dp.versions.some(v => v.deployment.isPublished)
     );
-    
+
     const activeDP = publishedDPs.find(dp => dp.id === selectedDpId) || publishedDPs[0];
-    
-    const publishedVersions = activeDP 
-        ? activeDP.versions.filter(v => v.deployment.isPublished) 
+
+    const publishedVersions = activeDP
+        ? activeDP.versions.filter(v => v.deployment.isPublished)
         : [];
 
     useEffect(() => {
@@ -57,10 +57,10 @@ export function RetirementManager() {
     }, [database, selectedDpId, publishedDPs]);
 
     const getReceivers = () => {
-        if (modalTarget === "consumers") return "Leonard Labes, Jan Schneider"; 
+        if (modalTarget === "consumers") return "Leonard Labes, Jan Schneider";
         if (modalTarget === "providers") {
-            const versionToCheck = selectedVersionNum === "all" 
-                ? publishedVersions[0] 
+            const versionToCheck = selectedVersionNum === "all"
+                ? publishedVersions[0]
                 : publishedVersions.find(v => v.versionNumber === selectedVersionNum);
             return `Providers of: ${versionToCheck?.metadata?.source || "Upstream Sources"}`;
         }
@@ -101,9 +101,9 @@ export function RetirementManager() {
 
     const handleDeregister = async () => {
         if (!activeDP) return;
-        
+
         const scopeText = selectedVersionNum === "all" ? "ALL versions of" : `Version ${selectedVersionNum} of`;
-        
+
         if (confirm(`Are you sure you want to retire ${scopeText} ${activeDP.name}? This action cannot be undone.`)) {
             try {
                 const updatedVersions = activeDP.versions.map(v => {
@@ -113,26 +113,26 @@ export function RetirementManager() {
                             deployment: {
                                 ...v.deployment,
                                 requestStatus: "Discontinuated" as const,
-                                isPublished: false 
+                                isPublished: false
                             }
                         };
                     }
-                    return v; 
+                    return v;
                 });
 
                 const response = await fetch(`${API_URL}/dataProducts/${activeDP.id}`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ versions: updatedVersions }) 
+                    body: JSON.stringify({ versions: updatedVersions })
                 });
 
                 if (!response.ok) throw new Error("Failed to deregister DP");
 
                 showAlert(`${activeDP.name} (${scopeText}) has been retired successfully.`, "success");
-                
+
                 const updatedDBResponse = await fetch(`${API_URL}/dataProducts`);
                 const updatedDB = await updatedDBResponse.json();
-                setDatabase(updatedDB); 
+                setDatabase(updatedDB);
 
             } catch (error) {
                 console.error("Error updating DP on JSON server:", error);
@@ -142,7 +142,7 @@ export function RetirementManager() {
     };
 
     if (isLoading) return <div className="p-8 text-slate-400">Fetching data from server...</div>;
-    
+
     if (publishedDPs.length === 0 || !activeDP) return (
         <div className="p-8 text-slate-400">
             No published Data Products available to retire.
@@ -154,8 +154,8 @@ export function RetirementManager() {
             <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
                 <div className="flex flex-col gap-4">
                     <div className="flex items-center gap-4">
-                        <select 
-                            value={selectedDpId} 
+                        <select
+                            value={selectedDpId}
                             onChange={(e) => {
                                 setSelectedDpId(e.target.value);
                                 setSelectedVersionNum("all"); // Sempre que mudar o DP, volta o segundo campo para "all"
@@ -166,7 +166,7 @@ export function RetirementManager() {
                         </select>
                     </div>
                     <div className="flex items-center gap-4">
-                        <select 
+                        <select
                             value={selectedVersionNum}
                             onChange={(e) => setSelectedVersionNum(e.target.value)}
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
@@ -181,13 +181,13 @@ export function RetirementManager() {
             </div>
 
             <div className="flex flex-col max-w-4xl pt-4">
-                
+
                 <div className="mb-10">
                     <h3 className="text-xl font-bold text-slate-100 mb-2">Notify consumers</h3>
                     <p className="text-sm text-slate-400 mb-4">
-                        Send a message to all users and systems currently consuming {selectedVersionNum === 'all' ? 'any version of this Data Product' : `Version ${selectedVersionNum}`}.
+                        Click on the button below to create a new message automatically addressed to all consumers of {selectedVersionNum === 'all' ? 'any version of this Data Product' : `Version ${selectedVersionNum}`}. Enter a custom message text, e.g., to refer them to other data products or providers.
                     </p>
-                    <button 
+                    <button
                         onClick={() => setModalTarget("consumers")}
                         className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors"
                     >
@@ -198,9 +198,9 @@ export function RetirementManager() {
                 <div className="mb-10">
                     <h3 className="text-xl font-bold text-slate-100 mb-2">Notify providers</h3>
                     <p className="text-sm text-slate-400 mb-4">
-                        Inform the owners of the upstream data sources that their data will no longer be used by this product.
+                        Click on the button below to create a new message automatically addressed to all upstream providers of your data product’s data sources. Enter a custom message text if you want.
                     </p>
-                    <button 
+                    <button
                         onClick={() => setModalTarget("providers")}
                         className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors"
                     >
@@ -211,9 +211,9 @@ export function RetirementManager() {
                 <div className="pt-8 border-t border-slate-800">
                     <h3 className="text-xl font-bold text-slate-100 mb-2">Deregister & retire data product</h3>
                     <p className="text-sm text-slate-400 mb-4">
-                        Permanently remove this data product from the Data Shop. It will no longer be discoverable or accessible by consumers.
+                        To deregister your data product from the data shop, click the button below. This will remove your data product’s entry in the data shop so that it cannot be found by consumers anymore. Afterwards, ensure that all deployed components of your data product are removed in order to save resources.
                     </p>
-                    <button 
+                    <button
                         onClick={handleDeregister}
                         className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors"
                     >
@@ -223,7 +223,7 @@ export function RetirementManager() {
             </div>
 
             {modalTarget && (
-                <DiscontinuationModal 
+                <DiscontinuationModal
                     dpName={activeDP.name}
                     receivers={getReceivers()}
                     onClose={() => setModalTarget(null)}
