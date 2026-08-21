@@ -7,6 +7,7 @@ import type { DataProductReceivedRequest, DataProductSentRequest } from "../../.
 import { useAuth } from "../../../contexts/AuthContext";
 import { generateEmptyMetrics } from "../../../types/MetricsType";
 import { useAlert } from "../../../contexts/AlertProvider";
+import { Banner } from "../../Banner";
 
 export function DeploymentManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
@@ -227,28 +228,27 @@ export function DeploymentManager() {
         <div className="flex-1 p-8 overflow-y-auto">
             <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
                 <div className="flex flex-col gap-4">
-                    <div className="flex items-center gap-4">
-                        <select
-                            value={selectedDpId}
-                            onChange={(e) => setSelectedDpId(e.target.value)}
-                            className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
-                        >
-                            {database
-                                .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
-                                .map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
-                        </select>
-                    </div>
-                    <div className="flex items-center gap-4">
-                        <select
-                            value={selectedVersionNum}
-                            onChange={(e) => setSelectedVersionNum(e.target.value)}
-                            className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
-                        >
-                            {activeDP?.versions
-                                .filter(v => v.deployment.requestStatus !== 'Discontinuated')
-                                .map(v => <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>)}
-                        </select>
-                    </div>
+                    <Banner>
+                        In this section, you will finalise your data product by requesting permission to publish it from the Data Product Owner. Once you have received permission, you can initiate publication or update. Select an existing DP and the version you want to publish or update.
+                    </Banner>
+                    <select
+                        value={selectedDpId}
+                        onChange={(e) => setSelectedDpId(e.target.value)}
+                        className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                    >
+                        {database
+                            .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
+                            .map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
+                    </select>
+                    <select
+                        value={selectedVersionNum}
+                        onChange={(e) => setSelectedVersionNum(e.target.value)}
+                        className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                    >
+                        {activeDP?.versions
+                            .filter(v => v.deployment.requestStatus !== 'Discontinuated')
+                            .map(v => <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>)}
+                    </select>
                 </div>
             </div>
 
@@ -257,7 +257,8 @@ export function DeploymentManager() {
                 {!isPublished ? (
                     <div className="mb-12">
                         <h3 className="text-2xl font-bold text-slate-100 mb-2">Publish Data Product</h3>
-                        <p className="text-sm text-slate-400 mb-6">Create a request to officially publish this Data Product version to the Data Shop.</p>
+                        <p className="text-sm text-slate-400 mb-6">Use the button below to create a publication request that will be addressed to the owner of the data product. Once they approve your request, the request status will switch to “Approved”. Once this happens, you can initiate the publication process. You can only create the request if all mandatory fields in the implementation phase are filled in.</p>
+                        <p className="text-sm text-slate-400 mb-6">Before you publish your data product to the data shop, ensure that all information is correct. Once you have received publication approval, use the button below to publish your data product.</p>
 
                         <div className="flex gap-4 items-center mb-4">
                             <button
@@ -290,7 +291,8 @@ export function DeploymentManager() {
                 ) : (
                     <div className="mb-12">
                         <h3 className="text-2xl font-bold text-slate-100 mb-2">Update Data Shop Entry</h3>
-                        <p className="text-sm text-slate-400 mb-6">Create a update request to apply your unpublished modifications to the Data Shop.</p>
+                        <p className="text-sm text-slate-400 mb-6">Use the button below to create an update request that will be addressed to the owner of the data product. Once they approve your request, the request status will switch to “Approved”. Once this happens, you can initiate the update process. You can only create the request if all mandatory fields in the implementation phase are filled in.</p>
+                        <p className="text-sm text-slate-400 mb-6">Before you update your data product in the data shop, ensure that all information is correct. Once you have received update approval, use the button below to update your data product.</p>
 
                         {!hasUnpublishedChanges ? (
                             <div className="bg-emerald-900/20 border border-emerald-800/50 p-4 rounded-md text-emerald-400 text-sm">
