@@ -39,12 +39,23 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
                 <h2 className="text-xl font-bold text-slate-100 mb-1">Global Data Product Details</h2>
                 <p className="text-sm text-slate-400 mb-6">These settings apply to all versions of this Data Product.</p>
 
-                <h3 className="text-sm font-bold text-blue-500 uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">General Info</h3>
+                <div className="flex flex-col gap-2 mb-4">
+                    <div className="flex items-center gap-2 relative group w-fit">
+                        <h3 className="text-sm font-bold text-blue-500 uppercase tracking-wider border-b border-slate-800 pb-2">
+                            General Information
+                        </h3>
+                        <InfoIcon />
+                        <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none">
+                            General information on your data product.
+                        </div>
+                    </div>
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField label="ID" value={data.id} onChange={(v) => handleChange('id', v)} info="Unique identifier for this DP" disabled />
-                    <FormField label="Name" value={data.name} onChange={(v) => handleChange('name', v)} info="Display name in the Data Shop" />
-                    <FormField label="Domain" value={data.domain} onChange={(v) => handleChange('domain', v)} info="Business domain (e.g., Sales, HR)" />
-                    <FormField label="DP Owner" value={data.owner} onChange={(v) => handleChange('owner', v)} info="Person responsible for this DP" />
+                    <FormField label="ID" value={data.id} onChange={(v) => handleChange('id', v)} info="Unique identifier of your data product, based on the working name given by you." disabled />
+                    <FormField label="Name" value={data.name} onChange={(v) => handleChange('name', v)} info="Name of your data product. It is used by consumers, so it should be descriptive." />
+                    <FormField label="DP Owner" value={data.owner} onChange={(v) => handleChange('owner', v)} info="The person responsible for your data product." />
+                    <FormField label="Domain" value={data.domain} onChange={(v) => handleChange('domain', v)} info="Domain your data product belongs to." disabled />
                 </div>
 
                 <div className="mt-6 flex flex-col gap-1">
@@ -53,7 +64,7 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
                         <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                             <InfoIcon />
                             <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                A brief summary of what this Data Product does and its main use cases.
+                                Textual description of your data product explaining details.
                             </div>
                         </div>
                     </div>
@@ -69,7 +80,7 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
                         <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                             <InfoIcon />
                             <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                Add other people who can be contacted regarding this Data Product.
+                                Other members of your team.
                             </div>
                         </div>
                     </div>
@@ -144,8 +155,8 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
                 <p className="text-sm text-slate-400 mb-6">These settings apply ONLY to this specific version.</p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <FormField label="Source" value={data.source} onChange={(v) => handleChange('source', v)} info="Source of the data" />
-                    <FormField label="Data Model & Semantics" value={data.dataModel} onChange={(v) => handleChange('dataModel', v)} info="Link or description of the schema" />
+                    <FormField label="Source" value={data.source} onChange={(v) => handleChange('source', v)} info="Data sources used for this data product." />
+                    <FormField label="Data Model & Semantics" value={data.dataModel} onChange={(v) => handleChange('dataModel', v)} info="Data Model and semantic information of your output data." />
                 </div>
 
                 <div className="mt-6 flex flex-col gap-1 mb-8">
@@ -154,7 +165,7 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
                         <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                             <InfoIcon />
                             <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                A brief summary of this Data Product version.
+                                Textual description of specific aspects of this version.
                             </div>
                         </div>
                     </div>
@@ -166,10 +177,20 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
                 </div>
 
                 <div>
-                    <h3 className="text-sm font-bold text-blue-500 uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">Contract Information</h3>
+                    <div className="flex flex-col gap-2 mb-4">
+                        <div className="flex items-center gap-2 relative group w-fit">
+                            <h3 className="text-sm font-bold text-blue-500 uppercase tracking-wider border-b border-slate-800 pb-2">
+                                Contract Information
+                            </h3>
+                            <InfoIcon />
+                            <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none">
+                                Information relevant to your data products' data contract.
+                            </div>
+                        </div>
+                    </div>
 
                     <div className="mb-8 w-1/3">
-                        <FormField type="date" label="Estimated EOL" value={data.estimatedEOL} onChange={(v) => handleChange('estimatedEOL', v)} info="When this DP will be deprecated" />
+                        <FormField type="date" label="Estimated EOL" value={data.estimatedEOL} onChange={(v) => handleChange('estimatedEOL', v)} info="Estimation of when your data product will be retired." />
                     </div>
 
                     <div className="flex flex-col gap-2 mb-8">
@@ -178,7 +199,7 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
                             <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                                 <InfoIcon />
                                 <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                    Add the SLAs that apply to this Data Product.
+                                    Guarantees you can make regarding the service you provide to your consumers.
                                 </div>
                             </div>
                         </div>
@@ -220,7 +241,7 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
                             <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                                 <InfoIcon />
                                 <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                    Add the regulations that apply to this Data Product.
+                                    Regulations that apply to the data product and that have to be adhered to by consumers.
                                 </div>
                             </div>
                         </div>
@@ -258,11 +279,11 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
 
                     <div className="flex flex-col gap-2">
                         <div className="flex items-center gap-2">
-                            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Provided Endpoints:</label>
+                            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Provided Output Ports:</label>
                             <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                                 <InfoIcon />
                                 <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                    Add the endpoints that this Data Product provides, along with their delivery format and authentication method.
+                                    Output ports providing access modes to consumers, including usage instructions.
                                 </div>
                             </div>
                         </div>

@@ -3,6 +3,7 @@ import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../.
 import { GlobalMetadataForm, VersionMetadataForm } from "./MetadataForm";
 import { useAlert } from "../../../contexts/AlertProvider";
 import { useAuth } from "../../../contexts/AuthContext";
+import { Banner } from "../../Banner";
 
 export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
 export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
@@ -194,6 +195,7 @@ export function MetadataManager() {
     return (
         <div className="flex-1 overflow-y-auto">
             
+            <Banner>In this section, you assemble all the metadata needed for the data shop entry and data contract of your data product. Save your progress using the button at the bottom.</Banner>
             <div className="flex items-center gap-4 mb-8">
                 <select
                     value={selectedDpId}
