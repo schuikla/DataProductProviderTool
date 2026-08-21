@@ -1,5 +1,6 @@
 import { InfoIcon } from "../../InfoIcon";
 import type { DataProduct, DataProductVersion } from "../../../types/DataProductType";
+import { useEffect, useState } from "react";
 
 const ROLES = ["Developer", "Data Owner", "Data Administrator", "Data Analyst", "Other"];
 
@@ -29,8 +30,28 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
     onChange: (d: Omit<DataProduct, 'versions'>) => void,
     onSave: () => void
 }) {
+    const [ownersList, setOwnersList] = useState<any[]>([]);
+    const API_URL = import.meta.env.VITE_API_URL;
+
+    useEffect(() => {
+        fetch(`${API_URL}/owners`)
+            .then(res => res.json())
+            .then(data => setOwnersList(data))
+            .catch(err => console.error("Failed to fetch owners:", err));
+    }, []);
+
     const handleChange = (field: keyof typeof data, value: any) => {
         onChange({ ...data, [field]: value });
+    };
+
+    const handleOwnerChange = (newOwnerName: string) => {
+        const matchedOwner = ownersList.find(o => o.username === newOwnerName);
+
+        onChange({
+            ...data,
+            owner: newOwnerName,
+            domain: matchedOwner ? matchedOwner.domain : ""
+        });
     };
 
     return (
@@ -54,7 +75,7 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <FormField label="ID" value={data.id} onChange={(v) => handleChange('id', v)} info="Unique identifier of your data product, based on the working name given by you." disabled />
                     <FormField label="Name" value={data.name} onChange={(v) => handleChange('name', v)} info="Name of your data product. It is used by consumers, so it should be descriptive." />
-                    <FormField label="DP Owner" value={data.owner} onChange={(v) => handleChange('owner', v)} info="The person responsible for your data product." />
+                    <FormField label="DP Owner" value={data.owner} onChange={(v) => handleOwnerChange(v)} info="The person responsible for your data product." />
                     <FormField label="Domain" value={data.domain} onChange={(v) => handleChange('domain', v)} info="Domain your data product belongs to." disabled />
                 </div>
 
