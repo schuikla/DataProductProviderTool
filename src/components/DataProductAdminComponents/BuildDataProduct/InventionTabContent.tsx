@@ -76,7 +76,7 @@ export function InventionTabContent() {
                 </div>
                 
                 <p className="text-xs text-slate-500 mt-4 italic">
-                    * Not all roles are required. If an optional role is not utilized, its responsibilities are taken up by another role.
+                    Not all roles are required. If an optional role is not utilized, its responsibilities are taken up by another role.
                 </p>
             </div>
         </div>

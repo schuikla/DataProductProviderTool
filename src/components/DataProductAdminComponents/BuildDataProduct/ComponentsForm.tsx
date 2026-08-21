@@ -76,27 +76,27 @@ export function ComponentsForm({ data, onChange, onSave, currentUsername }: Comp
         <div className="flex flex-col max-w-4xl pt-4">
             
             <div className="mb-8 border-b border-slate-800 pb-8">
-                <h3 className="text-lg font-bold text-slate-100 mb-2">Request data usage</h3>
-                <p className="text-sm text-slate-400">Some explanatory text regarding data usage requests.</p>
+                <h3 className="text-lg font-bold text-slate-100 mb-2">Request Data Usage</h3>
+                <p className="text-sm text-slate-400">In order to start implementing your data product, you first need to ensure you have access to the data sources you need. These can be operational systems as well as other data products. You can send access requests to registered data products in the data shop.</p>
             </div>
 
             <FileUploadBlock 
-                title="Implement data transformations"
-                description="Some explanatory text regarding data usage requests."
+                title="Implement data transformation"
+                description="Once you have access to the necessary data sources, you can implement data transformations to create the desired data output using tools and infrastructure of your choice. You can choose to upload relevant artifacts below. Uploaded artifacts can be taken into consideration during the approval process and are used to document your data product to inform consumers about its inner workings."
                 fileNames={data.transformationsFile || []}
                 onChange={(names) => handleChange('transformationsFile', names)}
             />
 
             <FileUploadBlock 
-                title="Implement access modes"
-                description="Some explanatory text regarding data usage requests."
+                title="Implement output ports"
+                description="Once you have your desired data output, you can implement the output ports that each provide a specific access mode to your consumers. You can use the tools and infrastructure of your choice. You can choose to upload relevant artifacts below. Uploaded artifacts can be taken into consideration during the approval process and are used to document your data product to inform consumers about its inner workings."
                 fileNames={data.accessModesFile || []}
                 onChange={(names) => handleChange('accessModesFile', names)}
             />
 
             <div className="flex flex-col gap-2 mb-8 border-t border-slate-800 pt-8">
-                <h3 className="text-lg font-bold text-slate-100">Verify regulatory compliance</h3>
-                <p className="text-sm text-slate-400 mb-4">Some explanatory text. Referral to the relevant policy tool / component.</p>
+                <h3 className="text-lg font-bold text-slate-100">Policies</h3>
+                <p className="text-sm text-slate-400 mb-4">In order to ensure regulatory compliance, it is mandatory that all policies applicable to the data used in your data product are verified by a member of your team. Once you have verified compliance, tick the checkbox below. Other members of your team can see that you have verified policy compliance, and only you can revoke this verification if you have not yet requested publication approval.</p>
                 
                 <label className="flex items-center gap-3 cursor-pointer group w-fit">
                     <div className="relative flex items-center justify-center">

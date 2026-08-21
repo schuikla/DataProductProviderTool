@@ -3,6 +3,7 @@ import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../.
 import { ComponentsForm } from "./ComponentsForm";
 import { useAuth } from "../../../contexts/AuthContext";
 import { useAlert } from "../../../contexts/AlertProvider";
+import { Banner } from "../../Banner";
 
 export const LAST_SELECTED_DP = '@dp-management-platform:last_selected_dp';
 export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
@@ -168,6 +169,9 @@ export function ComponentsManager() {
         <div className="flex-1 overflow-y-auto">
             <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
                 <div className="flex flex-col gap-4">
+                    <Banner>
+                        This section describes the steps you go through when implementing the components for your data product. Start by creating a new data product, giving it a name, and selecting your team members. Otherwise, select an already existing data product and continue with its current version or create a new version. A new version is going to require a new approval before deployment is allowed. Save your progress using the button at the bottom.
+                    </Banner>
                     <div className="flex items-center gap-4">
                         <select
                             value={selectedDpId}
