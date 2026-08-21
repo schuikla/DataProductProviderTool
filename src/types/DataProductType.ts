@@ -38,13 +38,15 @@ export type DataProduct = {
     versions: DataProductVersion[];
 };
 
-export const generateEmptyDP = (idSuffix: number): DataProduct => ({
+export const generateEmptyDP = (idSuffix: number, currentUsername: string): DataProduct => ({
     id: crypto.randomUUID(),
     name: `New Data Product ${idSuffix}`,
     domain: "",
     owner: "",
     description: "",
-    contacts: [],
+    contacts: [
+        { id: String(Date.now()), name: currentUsername, role: "Creator" }
+    ],
     versions: [
         {
             versionNumber: "1",

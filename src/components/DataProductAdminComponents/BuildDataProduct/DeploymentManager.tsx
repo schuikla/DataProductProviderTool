@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { generateEmptyDP, type DataProduct, type DataProductVersion } from "../../../types/DataProductType";
 import { LAST_SELECTED_DP, LAST_SELECTED_VER } from "./ComponentsManager";
 import { PublicationRequestModal } from "./PublicationRequestModal";
-import { StatusBadge } from "../../StatusBadge"; 
+import { StatusBadge } from "../../StatusBadge";
 import type { DataProductReceivedRequest, DataProductSentRequest } from "../../../types/RequestsType";
 import { useAuth } from "../../../contexts/AuthContext";
 import { generateEmptyMetrics } from "../../../types/MetricsType";
@@ -16,7 +16,7 @@ export function DeploymentManager() {
     const [isLoading, setIsLoading] = useState(true);
     const { user } = useAuth();
     const { showAlert } = useAlert();
-    
+
     const API_URL = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
@@ -25,11 +25,19 @@ export function DeploymentManager() {
 
         const fetchInitialData = async () => {
             try {
-                const res = await fetch(`${API_URL}/dataProducts?owner=${user?.username}`);
-                let data: DataProduct[] = await res.json();
+                const res = await fetch(`${API_URL}/dataProducts`);
+                let allData: DataProduct[] = await res.json();
+
+                let data = allData.filter(dp => {
+                    const isOwner = dp.owner === user?.username;
+                    const isContact = dp.contacts?.some(contact => contact.name === user?.username);
+                    // const isCreator = dp.versions.some(v => v.metadata.creator === user?.username);
+
+                    return isOwner || isContact; // || isCreator
+                });
 
                 if (data.length === 0) {
-                    const initialDP = generateEmptyDP(1);
+                    const initialDP = generateEmptyDP(1, user?.username || "Unknown User");
                     const postRes = await fetch(`${API_URL}/dataProducts`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
@@ -108,11 +116,11 @@ export function DeploymentManager() {
         const publicationReceivedRequest: DataProductReceivedRequest = {
             id: String(Date.now()),
             date: new Date().toLocaleDateString('pt-BR').replace(/\//g, '.'),
-            sender: user?.username || "Unknown User", 
+            sender: user?.username || "Unknown User",
             receiver: activeDP.owner,
             type: currentRequestType,
             dp: activeDP.name,
-            subject: activeVersion.deployment.isPublished 
+            subject: activeVersion.deployment.isPublished
                 ? `Update Approval Request for ${activeDP.name} v${activeVersion.versionNumber}`
                 : `Publication Approval Request for ${activeDP.name} v${activeVersion.versionNumber}`,
             message: message,
@@ -123,10 +131,10 @@ export function DeploymentManager() {
             id: String(Date.now()),
             date: new Date().toLocaleDateString('pt-BR').replace(/\//g, '.'),
             sender: user?.username || "Unknown User",
-            receiver: activeDP.owner, 
+            receiver: activeDP.owner,
             type: currentRequestType,
             dp: activeDP.name,
-            subject: activeVersion.deployment.isPublished 
+            subject: activeVersion.deployment.isPublished
                 ? `Update Approval Request for ${activeDP.name} v${activeVersion.versionNumber}`
                 : `Publication Approval Request for ${activeDP.name} v${activeVersion.versionNumber}`,
             message: message,
@@ -147,9 +155,9 @@ export function DeploymentManager() {
             });
 
             if (!activeVersion.deployment.isPublished) {
-                
+
                 await fetch(`${API_URL}/metrics`, {
-                    method: "PATCH", 
+                    method: "PATCH",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         [activeDP.name]: generateEmptyMetrics()
@@ -169,19 +177,19 @@ export function DeploymentManager() {
                 requestMessage: message,
                 requestStatus: "Pending"
             });
-            
+
             setIsModalOpen(false);
             showAlert("Request sent successfully! It is now pending approval.", "success");
-            
+
         } catch (error) {
             console.error("Failed to send request:", error);
-            showAlert("Failed to send request.", "error");  
+            showAlert("Failed to send request.", "error");
         }
     };
 
     const handlePublish = () => {
-        updateDeploymentState({ 
-            isPublished: true, 
+        updateDeploymentState({
+            isPublished: true,
             hasUnpublishedChanges: false,
             requestStatus: "Not created",
             requestMessage: ""
@@ -189,7 +197,7 @@ export function DeploymentManager() {
     };
 
     const handleUpdateEntry = () => {
-        updateDeploymentState({ 
+        updateDeploymentState({
             hasUnpublishedChanges: false,
             requestStatus: "Not created",
             requestMessage: ""
@@ -209,7 +217,7 @@ export function DeploymentManager() {
     const isMetadataFilled = isGlobalMetadataFilled && isVersionMetadataFilled;
     const isImplementationFilled = !!(i.transformationsFile?.length > 0 && i.accessModesFile?.length > 0 && i.complianceCheckedBy);
 
-    const canCreateRequest = isMetadataFilled && isImplementationFilled && 
+    const canCreateRequest = isMetadataFilled && isImplementationFilled &&
         (status === "Draft" || status === "Not created" || status === "Rejected");
 
     const canPublish = !isPublished && status === "Accepted";
@@ -226,8 +234,8 @@ export function DeploymentManager() {
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
                             {database
-                            .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
-                            .map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
+                                .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
+                                .map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
                         </select>
                     </div>
                     <div className="flex items-center gap-4">
@@ -237,8 +245,8 @@ export function DeploymentManager() {
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
                             {activeDP?.versions
-                            .filter(v => v.deployment.requestStatus !== 'Discontinuated')
-                            .map(v => <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>)}
+                                .filter(v => v.deployment.requestStatus !== 'Discontinuated')
+                                .map(v => <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>)}
                         </select>
                     </div>
                 </div>

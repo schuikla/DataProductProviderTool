@@ -20,18 +20,26 @@ export function ComponentsManager() {
     useEffect(() => {
         const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
         let lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
-        
+
         if (lastVer === "global") {
-            lastVer = null; 
+            lastVer = null;
         }
 
         const fetchInitialData = async () => {
             try {
-                const res = await fetch(`${API_URL}/dataProducts?owner=${user?.username}`);
-                let data: DataProduct[] = await res.json();
+                const res = await fetch(`${API_URL}/dataProducts`);
+                let allData: DataProduct[] = await res.json();
+
+                let data = allData.filter(dp => {
+                    const isOwner = dp.owner === user?.username;
+                    const isContact = dp.contacts?.some(contact => contact.name === user?.username);
+                    // const isCreator = dp.versions.some(v => v.metadata.creator === user?.username);
+
+                    return isOwner || isContact; // || isCreator
+                });
 
                 if (data.length === 0) {
-                    const initialDP = generateEmptyDP(1);
+                    const initialDP = generateEmptyDP(1, user?.username || "Unknown User");
                     const postRes = await fetch(`${API_URL}/dataProducts`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
@@ -63,7 +71,7 @@ export function ComponentsManager() {
             const activeVersion = activeDP.versions.find(v => v.versionNumber === safeVersionNum) || activeDP.versions[0];
 
             setDraftImplementation(JSON.parse(JSON.stringify(activeVersion.implementation)));
-            
+
             sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
             sessionStorage.setItem(LAST_SELECTED_VER, activeVersion.versionNumber);
 
@@ -74,7 +82,7 @@ export function ComponentsManager() {
     }, [selectedDpId, selectedVersionNum, database]);
 
     const handleCreateNewDP = async () => {
-        const newDP = generateEmptyDP(database.length + 1);
+        const newDP = generateEmptyDP(database.length + 1, user?.username || "Unknown User");
         try {
             const res = await fetch(`${API_URL}/dataProducts`, {
                 method: "POST",
@@ -82,7 +90,7 @@ export function ComponentsManager() {
                 body: JSON.stringify(newDP)
             });
             const savedDP = await res.json();
-            
+
             setDatabase([...database, savedDP]);
             setSelectedDpId(savedDP.id);
         } catch (error) {
@@ -119,7 +127,7 @@ export function ComponentsManager() {
             const savedDP = await res.json();
 
             setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
-            setSelectedVersionNum(newVersionNumber); 
+            setSelectedVersionNum(newVersionNumber);
         } catch (error) {
             console.error("Failed to create new version:", error);
         }
@@ -131,7 +139,7 @@ export function ComponentsManager() {
         const dpToUpdate = database.find(dp => dp.id === selectedDpId);
         if (!dpToUpdate) return;
 
-        const updatedVersions = dpToUpdate.versions.map(v => 
+        const updatedVersions = dpToUpdate.versions.map(v =>
             v.versionNumber === selectedVersionNum ? { ...v, implementation: draftImplementation } : v
         );
         const updatedDP = { ...dpToUpdate, versions: updatedVersions };
@@ -167,10 +175,10 @@ export function ComponentsManager() {
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
                             {database
-                            .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
-                            .map(dp => (
-                                <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>
-                            ))}
+                                .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
+                                .map(dp => (
+                                    <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>
+                                ))}
                         </select>
                         <button onClick={handleCreateNewDP} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
                             New Data Product
@@ -184,10 +192,10 @@ export function ComponentsManager() {
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
                             {activeDP?.versions
-                            .filter(v => v.deployment.requestStatus !== 'Discontinuated')
-                            .map(v => (
-                                <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
-                            ))}
+                                .filter(v => v.deployment.requestStatus !== 'Discontinuated')
+                                .map(v => (
+                                    <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
+                                ))}
                         </select>
                         <button onClick={handleCreateNewVersion} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
                             New Version

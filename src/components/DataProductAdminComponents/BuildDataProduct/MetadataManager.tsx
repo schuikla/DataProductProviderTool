@@ -29,11 +29,19 @@ export function MetadataManager() {
 
         const fetchInitialData = async () => {
             try {
-                const res = await fetch(`${API_URL}/dataProducts?owner=${user?.username}`);
-                let data: DataProduct[] = await res.json();
+                const res = await fetch(`${API_URL}/dataProducts`);
+                let allData: DataProduct[] = await res.json();
+
+                let data = allData.filter(dp => {
+                    const isOwner = dp.owner === user?.username;
+                    const isContact = dp.contacts?.some(contact => contact.name === user?.username);
+                    // const isCreator = dp.versions.some(v => v.metadata.creator === user?.username);
+
+                    return isOwner || isContact; // || isCreator
+                });
 
                 if (data.length === 0) {
-                    const initialDP = generateEmptyDP(1);
+                    const initialDP = generateEmptyDP(1, user?.username || "Unknown User");
                     const postRes = await fetch(`${API_URL}/dataProducts`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
@@ -77,7 +85,7 @@ export function MetadataManager() {
     }, [selectedDpId, selectedVersionNum, database]);
 
     const handleCreateNewDP = async () => {
-        const newDP = generateEmptyDP(database.length + 1);
+        const newDP = generateEmptyDP(database.length + 1, user?.username || "Unknown User");
         try {
             const res = await fetch(`${API_URL}/dataProducts`, {
                 method: "POST",
