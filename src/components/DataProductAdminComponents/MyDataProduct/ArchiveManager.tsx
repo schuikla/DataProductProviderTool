@@ -44,7 +44,7 @@ export function ArchiveManager() {
     if (isLoading) return <div className="p-8 text-slate-400">Loading archive data...</div>;
 
     return (
-        <div className="flex-1 p-2 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto">
 
             <Banner>
                 This section serves as a historical record for your discontinued data products and versions. Here, you can browse through previously deregistered items to review their past metadata, implementation details, and recorded artifacts. Please note that data products in the Archive are read-only and can no longer be modified.

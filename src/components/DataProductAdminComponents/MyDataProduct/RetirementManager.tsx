@@ -155,19 +155,19 @@ export function RetirementManager() {
     );
 
     return (
-        <div className="flex-1 p-8 overflow-y-auto">
-            <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
-                <Banner type="warning">
-                    In this section, you can retire your data products or specific versions of them. Start by selecting the data product and version you want to retire. If you want to retire the complete data product select “all versions”. Before you can retire your data product you need to notify consumers and upstream providers.
-                </Banner>
+        <div className="flex-1 overflow-y-auto">
+            <Banner type="warning">
+                In this section, you can retire your data products or specific versions of them. Start by selecting the data product and version you want to retire. If you want to retire the complete data product select “all versions”. Before you can retire your data product you need to notify consumers and upstream providers.
+            </Banner>
 
+            <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
                 <div className="flex flex-col gap-4">
                     <div className="flex items-center gap-4">
                         <select
                             value={selectedDpId}
                             onChange={(e) => {
                                 setSelectedDpId(e.target.value);
-                                setSelectedVersionNum("all"); 
+                                setSelectedVersionNum("all");
                             }}
                             className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                         >
