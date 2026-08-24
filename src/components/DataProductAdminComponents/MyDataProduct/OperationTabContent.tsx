@@ -10,7 +10,7 @@ import { DetailsModal } from "./DetailsModal";
 import { Banner } from "../../Banner";
 import { useAuth } from "../../../contexts/AuthContext";
 
-export function OperationTabContent() {    
+export function OperationTabContent() {
     return (
         <div className="flex flex-col gap-6 max-w-6xl">
             <p className="text-slate-300 leading-relaxed text-lg mb-2">
@@ -133,14 +133,14 @@ export function MonitoringContent() {
             obj[key] = ratingsData[key];
             return obj;
         }, {} as ConsumerRating);
-        
-        if (Object.keys(myMetricsData).length === 0) {
-            return (
-                <div className="w-full h-full flex flex-col">
-                    <Banner type="info">You don't have any published Data Products with monitoring data yet.</Banner>
-                </div>
-            );
-        }
+
+    if (Object.keys(myMetricsData).length === 0) {
+        return (
+            <div className="w-full h-full flex flex-col">
+                <Banner type="info">You don't have any published Data Products with monitoring data yet.</Banner>
+            </div>
+        );
+    }
 
     const generalMetrics = getGeneralMetrics(myMetricsData, metricTimeFilter);
     const metrics = filter === 'All published Data Products' ? generalMetrics : myMetricsData[filter][metricTimeFilter];
@@ -148,7 +148,7 @@ export function MonitoringContent() {
 
     const availability = metrics?.availability;
 
-    const upstreamAvailability = metrics?.upstreamAvailability;
+    const completeness = metrics?.completeness;
     const consumptionModeData = metrics?.consumptionMode;
     const accessRequests = metrics?.accessRequests;
 
@@ -215,8 +215,8 @@ export function MonitoringContent() {
                     {availability !== undefined && (
                         <MetricCard title="Availability of my data product" percentage={availability} infoText="This is the availability of your data product." />
                     )}
-                    {upstreamAvailability !== undefined && (
-                        <MetricCard title="Data Completeness" percentage={upstreamAvailability} infoText="This is the completeness of your data product." />
+                    {completeness !== undefined && (
+                        <MetricCard title="Data Completeness" percentage={completeness} infoText="This is the completeness of your data product." />
                     )}
                     {consumptionModeData && (
                         <MetricPieChart title="Consumption Mode" data={consumptionModeData} />
@@ -239,9 +239,22 @@ function getGeneralMetrics(data: MonitoringData, period: Period): Metric {
     const values = Object.values(data).map((dp) => dp[period]);
     const total = values.length;
 
+    if (total === 0) {
+        return {
+            availability: 0,
+            completeness: 0,
+            accessRequests: [],
+            consumptionMode: []
+        };
+    }
+
+    const allConsumptionModes = Array.from(
+        new Set(values.flatMap((item) => item.consumptionMode.map((mode) => mode.name)))
+    );
+
     return {
         availability: values.reduce((acc, item) => acc + item.availability, 0) / total,
-        upstreamAvailability: values.reduce((acc, item) => acc + item.upstreamAvailability, 0) / total,
+        completeness: values.reduce((acc, item) => acc + item.completeness, 0) / total,
         accessRequests: values[0].accessRequests.map((_, index) => {
             const label = values[0].accessRequests[index].label;
             const sumOfSuccessful = values.reduce(
@@ -253,20 +266,18 @@ function getGeneralMetrics(data: MonitoringData, period: Period): Metric {
                 value: sumOfSuccessful
             };
         }),
-        consumptionMode: [
-            {
-                name: 'Download',
-                value: values.reduce((acc, item) => acc + (item.consumptionMode.find((mode) => mode.name === 'Download')?.value || 0), 0) / total,
-            },
-            {
-                name: 'Direct Access',
-                value: values.reduce((acc, item) => acc + (item.consumptionMode.find((mode) => mode.name === 'Direct Access')?.value || 0), 0) / total,
-            },
-            {
-                name: 'API Access',
-                value: values.reduce((acc, item) => acc + (item.consumptionMode.find((mode) => mode.name === 'API Access')?.value || 0), 0) / total,
-            },
-        ],
+
+        consumptionMode: allConsumptionModes.map((modeName) => {
+            const sum = values.reduce((acc, item) => {
+                const mode = item.consumptionMode.find((m) => m.name === modeName);
+                return acc + (mode?.value || 0);
+            }, 0);
+
+            return {
+                name: modeName,
+                value: sum / total
+            };
+        })
     };
 }
 

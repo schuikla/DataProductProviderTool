@@ -205,7 +205,7 @@
     "Research and Development Domain Sustainability Data": {
       "today": {
         "availability": 98,
-        "upstreamAvailability": 40,
+        "completeness": 40,
         "accessRequests": [
           { "label": "00:00", "value": 0 },
           { "label": "06:00", "value": 0 },
@@ -219,7 +219,7 @@
       },
       "week": {
         "availability": 98,
-        "upstreamAvailability": 40,
+        "completeness": 40,
         "accessRequests": [
           { "label": "Mon", "value": 0 },
           { "label": "Tue", "value": 0 },
@@ -236,7 +236,7 @@
       },
       "month": {
         "availability": 98,
-        "upstreamAvailability": 40,
+        "completeness": 40,
         "accessRequests": [
           { "label": "Week 1", "value": 15 },
           { "label": "Week 2", "value": 5 },
@@ -250,7 +250,7 @@
       },
       "year": {
         "availability": 98,
-        "upstreamAvailability": 40,
+        "completeness": 40,
         "accessRequests": [
           { "label": "Q1", "value": 0 },
           { "label": "Q2", "value": 1250 },
@@ -266,7 +266,7 @@
     "Screw Driver Stress Test": {
       "today": {
         "availability": 99.5,
-        "upstreamAvailability": 96,
+        "completeness": 96,
         "accessRequests": [
           { "label": "00:00", "value": 2 },
           { "label": "06:00", "value": 3 },
@@ -280,7 +280,7 @@
       },
       "week": {
         "availability": 99.5,
-        "upstreamAvailability": 96,
+        "completeness": 96,
         "accessRequests": [
           { "label": "Mon", "value": 10 },
           { "label": "Tue", "value": 9 },
@@ -297,7 +297,7 @@
       },
       "month": {
         "availability": 99.5,
-        "upstreamAvailability": 96,
+        "completeness": 96,
         "accessRequests": [
           { "label": "Week 1", "value": 65 },
           { "label": "Week 2", "value": 68 },
@@ -311,7 +311,7 @@
       },
       "year": {
         "availability": 99.5,
-        "upstreamAvailability": 96,
+        "completeness": 96,
         "accessRequests": [
           { "label": "Q1", "value": 850 },
           { "label": "Q2", "value": 900 },
@@ -327,7 +327,7 @@
     "Customer Analytics DP": {
       "today": {
         "availability": 80,
-        "upstreamAvailability": 72,
+        "completeness": 72,
         "accessRequests": [
           {
             "label": "00:00",
@@ -363,7 +363,7 @@
       },
       "week": {
         "availability": 84,
-        "upstreamAvailability": 76,
+        "completeness": 76,
         "accessRequests": [
           {
             "label": "Mon",
@@ -411,7 +411,7 @@
       },
       "month": {
         "availability": 88,
-        "upstreamAvailability": 82,
+        "completeness": 82,
         "accessRequests": [
           {
             "label": "Week 1",
@@ -447,7 +447,7 @@
       },
       "year": {
         "availability": 92,
-        "upstreamAvailability": 87,
+        "completeness": 87,
         "accessRequests": [
           {
             "label": "Q1",
@@ -485,7 +485,7 @@
     "Fraud Detection DP": {
       "today": {
         "availability": 35,
-        "upstreamAvailability": 41,
+        "completeness": 41,
         "accessRequests": [
           {
             "label": "00:00",
@@ -521,7 +521,7 @@
       },
       "week": {
         "availability": 48,
-        "upstreamAvailability": 52,
+        "completeness": 52,
         "accessRequests": [
           {
             "label": "Mon",
@@ -569,7 +569,7 @@
       },
       "month": {
         "availability": 61,
-        "upstreamAvailability": 63,
+        "completeness": 63,
         "accessRequests": [
           {
             "label": "Week 1",
@@ -605,7 +605,7 @@
       },
       "year": {
         "availability": 76,
-        "upstreamAvailability": 74,
+        "completeness": 74,
         "accessRequests": [
           {
             "label": "Q1",
@@ -643,7 +643,7 @@
     "Sales Forecasting DP": {
       "today": {
         "availability": 67,
-        "upstreamAvailability": 65,
+        "completeness": 65,
         "accessRequests": [
           {
             "label": "00:00",
@@ -679,7 +679,7 @@
       },
       "week": {
         "availability": 73,
-        "upstreamAvailability": 71,
+        "completeness": 71,
         "accessRequests": [
           {
             "label": "Mon",
@@ -727,7 +727,7 @@
       },
       "month": {
         "availability": 81,
-        "upstreamAvailability": 79,
+        "completeness": 79,
         "accessRequests": [
           {
             "label": "Week 1",
@@ -763,7 +763,7 @@
       },
       "year": {
         "availability": 90,
-        "upstreamAvailability": 86,
+        "completeness": 86,
         "accessRequests": [
           {
             "label": "Q1",
