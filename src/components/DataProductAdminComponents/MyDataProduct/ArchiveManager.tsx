@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import type { DataProduct } from "../../../types/DataProductType";
 import { DetailsModal } from "./DetailsModal";
 import { useAuth } from "../../../contexts/AuthContext";
+import { Banner } from "../../Banner";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -9,7 +10,7 @@ export function ArchiveManager() {
     const { user } = useAuth();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    
+
     const [selectedDp, setSelectedDp] = useState<DataProduct | null>(null);
 
     useEffect(() => {
@@ -26,25 +27,29 @@ export function ArchiveManager() {
             .finally(() => setIsLoading(false));
     }, []);
 
-    const retiredDataProducts = database.filter(dp => 
+    const retiredDataProducts = database.filter(dp =>
         dp.versions.some(v => v.deployment.requestStatus === "Discontinuated")
     );
 
     const getRetiredVersionsText = (dp: DataProduct) => {
         const retiredVersions = dp.versions.filter(v => v.deployment.requestStatus === "Discontinuated");
-        
+
         if (retiredVersions.length === dp.versions.length) {
             return "All";
         }
-        
+
         return retiredVersions.map(v => v.versionNumber).join(", ");
     };
 
     if (isLoading) return <div className="p-8 text-slate-400">Loading archive data...</div>;
 
     return (
-        <div className="flex-1 p-8 overflow-y-auto">
-            
+        <div className="flex-1 p-2 overflow-y-auto">
+
+            <Banner>
+                This section serves as a historical record for your discontinued data products and versions. Here, you can browse through previously deregistered items to review their past metadata, implementation details, and recorded artifacts. Please note that data products in the Archive are read-only and can no longer be modified.
+            </Banner>
+
             <div className="mb-8">
                 <h2 className="text-2xl font-bold text-slate-100 mb-2">Retired Data Products</h2>
                 <p className="text-sm text-slate-400">
@@ -78,7 +83,7 @@ export function ArchiveManager() {
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 text-center">
-                                        <button 
+                                        <button
                                             onClick={() => setSelectedDp(dp)}
                                             className="bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white px-3 py-1.5 rounded transition-colors text-xs font-bold uppercase tracking-wider"
                                         >
@@ -93,10 +98,10 @@ export function ArchiveManager() {
             )}
 
             {selectedDp && (
-                <DetailsModal 
-                    dp={selectedDp} 
+                <DetailsModal
+                    dp={selectedDp}
                     isArchived={true}
-                    onClose={() => setSelectedDp(null)} 
+                    onClose={() => setSelectedDp(null)}
                 />
             )}
         </div>
