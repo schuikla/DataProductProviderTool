@@ -216,7 +216,7 @@ export function MonitoringContent() {
                         <MetricCard title="Availability of my data product" percentage={availability} infoText="This is the availability of your data product." />
                     )}
                     {upstreamAvailability !== undefined && (
-                        <MetricCard title="Availability of data products used by my data product" percentage={upstreamAvailability} infoText="This is the availability of data products used by your data product." />
+                        <MetricCard title="Data Completeness" percentage={upstreamAvailability} infoText="This is the completeness of your data product." />
                     )}
                     {consumptionModeData && (
                         <MetricPieChart title="Consumption Mode" data={consumptionModeData} />

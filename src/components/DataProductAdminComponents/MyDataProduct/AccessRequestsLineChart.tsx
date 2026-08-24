@@ -55,7 +55,7 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
     return (
         <div className="bg-slate-900 border border-slate-800 rounded p-4 flex flex-col items-center relative h-64 justify-between">
             <span className="text-slate-400 text-xs font-medium uppercase tracking-wider w-full text-left mb-4">
-                Successful Access Requests
+                Successful Access
             </span>
 
             <div className="flex-1 w-full">

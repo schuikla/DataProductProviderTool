@@ -1,19 +1,67 @@
 {
   "receivedRequests": [
     {
-      "id": "1",
+      "id": "req-001",
+      "date": "10.05.2026",
+      "sender": "Thomas Müller",
+      "receiver": "Laura Schuiki",
+      "type": "General Inquiry",
+      "dp": "General",
+      "subject": "Question about lab equipment sensor limits",
+      "message": "Hi Laura, do we have any documentation regarding the upper temperature limits for the sensors used in the new lab equipment? Thanks!",
+      "status": "Answered",
+      "response": "Yes, I have forwarded the sensor specification sheet to your email."
+    },
+    {
+      "id": "req-002",
+      "date": "02.06.2026",
+      "sender": "Anna Schmidt",
+      "receiver": "Laura Schuiki",
+      "type": "New DP",
+      "dp": "General",
+      "subject": "Request for Material Testing DP",
+      "message": "We need a new Data Product covering the tensile strength tests from last quarter.",
+      "status": "Rejected",
+      "response": "Currently, we do not have the capacity to build this DP. Please refer to the raw data available in the central data lake."
+    },
+    {
+      "id": "req-003",
+      "date": "24.07.2026",
+      "sender": "Markus Green",
+      "receiver": "Laura Schuiki",
+      "type": "Access Request",
+      "dp": "Research and Development Domain Sustainability Data",
+      "subject": "Access to Sustainability Data for KPI Report",
+      "message": "Hello Laura, I am from the Sustainability Domain. I need API access to the R&D sustainability data to compile our Q3 corporate KPI report. Thank you.",
+      "status": "Accepted",
+      "response": "Hi Markus, your access request has been approved. You should now have full API access via the endpoint provided in the Data Shop."
+    },
+    {
+      "id": "req-004",
+      "date": "22.08.2026",
+      "sender": "Markus Green",
+      "receiver": "Laura Schuiki",
+      "type": "Problem Report",
+      "dp": "Research and Development Domain Sustainability Data",
+      "subject": "DP not of sufficient quality",
+      "message": "Hi Laura, the data quality in this DP is very poor. Half of the power consumption metrics are missing from the latest API pulls, and the timestamps are highly inconsistent. We cannot use this for our reporting in its current state. Can you please check the pipelines?",
+      "status": "Pending",
+      "response": ""
+    },
+    {
+      "id": "req-005",
       "date": "27.04.2026",
-      "sender": "Laura Schuiki",
+      "sender": "Guilherme Silva",
       "receiver": "admin",
       "type": "New DP",
       "dp": "General",
       "subject": "Need new DP for my super important use case",
-      "message": "Hi team,\n\nI would like to request the creation of a new data product for my project. The data product should include the following datasets:\n- Customer demographics\n- Purchase history\n- Web analytics\n\nThe main use case for this data product is to perform advanced customer segmentation and personalized marketing campaigns. Please let me know if you need any additional information or if there are any specific requirements for the data product.\n\nThank you!\nLaura",
+      "message": "Hi team,\n\nI would like to request the creation of a new data product for my project. The data product should include the following datasets:\n- Customer demographics\n- Purchase history\n- Web analytics\n\nThe main use case for this data product is to perform advanced customer segmentation and personalized marketing campaigns. Please let me know if you need any additional information or if there are any specific requirements for the data product.\n\nThank you!\nGuilherme",
       "status": "Answered",
       "response": "foo"
     },
     {
-      "id": "2",
+      "id": "req-006",
       "date": "26.04.2026",
       "sender": "Leonard Labes",
       "receiver": "admin",
@@ -25,7 +73,7 @@
       "response": "Documentation on preprocessing workflows is available in the ML Knowledge Hub. We have also shared links to the feature engineering and data cleaning guidelines."
     },
     {
-      "id": "3",
+      "id": "req-007",
       "date": "25.04.2026",
       "sender": "Marina Costa",
       "receiver": "admin",
@@ -37,7 +85,7 @@
       "response": ""
     },
     {
-      "id": "4",
+      "id": "req-008",
       "date": "24.04.2026",
       "sender": "Daniel Fischer",
       "receiver": "admin",
@@ -49,7 +97,7 @@
       "response": ""
     },
     {
-      "id": "5",
+      "id": "req-009",
       "date": "23.04.2026",
       "sender": "Alicia Romero",
       "receiver": "admin",
@@ -61,7 +109,7 @@
       "response": "I have updated your permissions to read-write access for the Sales Forecasting DP."
     },
     {
-      "id": "6",
+      "id": "req-010",
       "date": "22.04.2026",
       "sender": "Tom Becker",
       "receiver": "admin",
@@ -73,7 +121,7 @@
       "response": ""
     },
     {
-      "id": "7",
+      "id": "req-011",
       "date": "21.04.2026",
       "sender": "Sophie Muller",
       "receiver": "admin",
@@ -85,7 +133,7 @@
       "response": ""
     },
     {
-      "id": "8",
+      "id": "req-012",
       "date": "20.04.2026",
       "sender": "Ricardo Mendes",
       "receiver": "admin",
@@ -97,7 +145,7 @@
       "response": "The public datasets are updated on a monthly basis to ensure you have access to the most recent information."
     },
     {
-      "id": "9",
+      "id": "req-013",
       "date": "19.04.2026",
       "sender": "Nina Hartmann",
       "receiver": "admin",
@@ -109,7 +157,7 @@
       "response": "Unfortunately, I cannot grant temporary access for audit purposes. Please contact the data governance team for further assistance."
     },
     {
-      "id": "10",
+      "id": "req-014",
       "date": "18.04.2026",
       "sender": "Ethan Walker",
       "receiver": "admin",
@@ -123,7 +171,17 @@
   ],
   "sentRequests": [
     {
-      "id": "1",
+      "id": "sent-001",
+      "date": "25.07.2026",
+      "type": "Access Request",
+      "sender": "Laura Schuiki",
+      "receiver": "Markus Green",
+      "subject": "Re: Access to Sustainability Data for KPI Report",
+      "message": "Hi Markus, your access request has been approved. You should now have full API access via the endpoint provided in the Data Shop. Let me know if you need anything else.",
+      "status": "Sent"
+    },
+    {
+      "id": "req-002",
       "date": "27.04.2026",
       "type": "General Inquiry",
       "sender": "admin",
@@ -144,6 +202,128 @@
     }
   ],
   "metrics": {
+    "Research and Development Domain Sustainability Data": {
+      "today": {
+        "availability": 98,
+        "upstreamAvailability": 40,
+        "accessRequests": [
+          { "label": "00:00", "value": 0 },
+          { "label": "06:00", "value": 0 },
+          { "label": "12:00", "value": 0 },
+          { "label": "18:00", "value": 0 }
+        ],
+        "consumptionMode": [
+          { "name": "Data Duplication", "value": 40 },
+          { "name": "API Access", "value": 60 }
+        ]
+      },
+      "week": {
+        "availability": 98,
+        "upstreamAvailability": 40,
+        "accessRequests": [
+          { "label": "Mon", "value": 0 },
+          { "label": "Tue", "value": 0 },
+          { "label": "Wed", "value": 0 },
+          { "label": "Thu", "value": 0 },
+          { "label": "Fri", "value": 0 },
+          { "label": "Sat", "value": 0 },
+          { "label": "Sun", "value": 0 }
+        ],
+        "consumptionMode": [
+          { "name": "Data Duplication", "value": 40 },
+          { "name": "API Access", "value": 60 }
+        ]
+      },
+      "month": {
+        "availability": 98,
+        "upstreamAvailability": 40,
+        "accessRequests": [
+          { "label": "Week 1", "value": 15 },
+          { "label": "Week 2", "value": 5 },
+          { "label": "Week 3", "value": 0 },
+          { "label": "Week 4", "value": 0 }
+        ],
+        "consumptionMode": [
+          { "name": "Data Duplication", "value": 40 },
+          { "name": "API Access", "value": 60 }
+        ]
+      },
+      "year": {
+        "availability": 98,
+        "upstreamAvailability": 40,
+        "accessRequests": [
+          { "label": "Q1", "value": 0 },
+          { "label": "Q2", "value": 1250 },
+          { "label": "Q3", "value": 240 },
+          { "label": "Q4", "value": 0 }
+        ],
+        "consumptionMode": [
+          { "name": "Data Duplication", "value": 40 },
+          { "name": "API Access", "value": 60 }
+        ]
+      }
+    },
+    "Screw Driver Stress Test": {
+      "today": {
+        "availability": 99.5,
+        "upstreamAvailability": 96,
+        "accessRequests": [
+          { "label": "00:00", "value": 2 },
+          { "label": "06:00", "value": 3 },
+          { "label": "12:00", "value": 4 },
+          { "label": "18:00", "value": 1 }
+        ],
+        "consumptionMode": [
+          { "name": "Download", "value": 85 },
+          { "name": "Direct Access", "value": 15 }
+        ]
+      },
+      "week": {
+        "availability": 99.5,
+        "upstreamAvailability": 96,
+        "accessRequests": [
+          { "label": "Mon", "value": 10 },
+          { "label": "Tue", "value": 9 },
+          { "label": "Wed", "value": 11 },
+          { "label": "Thu", "value": 8 },
+          { "label": "Fri", "value": 10 },
+          { "label": "Sat", "value": 2 },
+          { "label": "Sun", "value": 1 }
+        ],
+        "consumptionMode": [
+          { "name": "Download", "value": 85 },
+          { "name": "Direct Access", "value": 15 }
+        ]
+      },
+      "month": {
+        "availability": 99.5,
+        "upstreamAvailability": 96,
+        "accessRequests": [
+          { "label": "Week 1", "value": 65 },
+          { "label": "Week 2", "value": 68 },
+          { "label": "Week 3", "value": 70 },
+          { "label": "Week 4", "value": 62 }
+        ],
+        "consumptionMode": [
+          { "name": "Download", "value": 85 },
+          { "name": "Direct Access", "value": 15 }
+        ]
+      },
+      "year": {
+        "availability": 99.5,
+        "upstreamAvailability": 96,
+        "accessRequests": [
+          { "label": "Q1", "value": 850 },
+          { "label": "Q2", "value": 900 },
+          { "label": "Q3", "value": 880 },
+          { "label": "Q4", "value": 910 }
+        ],
+        "consumptionMode": [
+          { "name": "Download", "value": 85 },
+          { "name": "Direct Access", "value": 15 }
+        ]
+      }
+    },
     "Customer Analytics DP": {
       "today": {
         "availability": 80,
@@ -620,11 +800,142 @@
     }
   },
   "ratings": {
+    "Research and Development Domain Sustainability Data": 1.5,
+    "Screw Driver Stress Test": 4.8,
     "Customer Analytics DP": 4.5,
     "Fraud Detection DP": 3.3,
     "Sales Forecasting DP": 4
   },
   "dataProducts": [
+    {
+      "id": "dp-rnd-sust-001",
+      "name": "Research and Development Domain Sustainability Data",
+      "domain": "Research and Development",
+      "owner": "Laura Schuiki",
+      "description": "Provides sustainability-relevant data regarding the workflows and resource consumption in the Research and Development Domain.",
+      "contacts": [
+        {
+          "id": "contact-001",
+          "name": "Isadora Vidor",
+          "role": "Developer"
+        }
+      ],
+      "versions": [
+        {
+          "versionNumber": "1",
+          "metadata": {
+            "versionDescription": "Version 1.0 of the \"Research and Development Domain Sustainability Data\" Data Product.",
+            "source": "Resource Documentation Database",
+            "dataModel": "RnD_Stutainability_Data_Model.json",
+            "estimatedEOL": "2028-12-31",
+            "slas": [
+              {
+                "id": "sla-001",
+                "name": "Availability",
+                "description": "98% Availability guaranteed"
+              }
+            ],
+            "regulations": [
+              {
+                "id": "reg-001",
+                "name": "Company Access Policy",
+                "description": "Not all data can be accessed by everyone in the company. Departmental restrictions apply."
+              }
+            ],
+            "endpoints": [
+              {
+                "id": "ep-001",
+                "name": "API Access",
+                "deliveryFormat": "REST JSON",
+                "authMethod": "OAuth2",
+                "description": "Programmatic access to sustainability metrics."
+              },
+              {
+                "id": "ep-002",
+                "name": "Data Duplication",
+                "deliveryFormat": "Parquet",
+                "authMethod": "S3 IAM",
+                "description": "Bulk duplication endpoint for data warehouse ingestion."
+              }
+            ]
+          },
+          "implementation": {
+            "transformationsFile": [
+              "sustainability_data_preparation.py",
+              "sustainability_data_transformation.py"
+            ],
+            "accessModesFile": [
+              "sustainability_data_duplication.py",
+              "sustainability_data_api.py"
+            ],
+            "complianceCheckedBy": "Compliance Team"
+          },
+          "deployment": {
+            "requestStatus": "Accepted",
+            "requestMessage": "Deployment approved.",
+            "isPublished": true,
+            "hasUnpublishedChanges": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "dp-rnd-screw-001",
+      "name": "Screw Driver Stress Test",
+      "domain": "Research and Development",
+      "owner": "Laura Schuiki",
+      "description": "Contains telemetry and failure threshold data from automated screwdriver mechanical stress testing.",
+      "contacts": [
+        {
+          "id": "contact-002",
+          "name": "Isadora Vidor",
+          "role": "Developer"
+        }
+      ],
+      "versions": [
+        {
+          "versionNumber": "1",
+          "metadata": {
+            "versionDescription": "Initial release covering standard torque testing.",
+            "source": "Lab Telemetry DB",
+            "dataModel": "Torque_Limits_Model.json",
+            "estimatedEOL": "2029-06-30",
+            "slas": [
+              {
+                "id": "sla-002",
+                "name": "Uptime",
+                "description": "99.9% Uptime for immediate lab feedback."
+              }
+            ],
+            "regulations": [],
+            "endpoints": [
+              {
+                "id": "ep-003",
+                "name": "Lab Download",
+                "deliveryFormat": "CSV",
+                "authMethod": "SSO",
+                "description": "Direct download of stress test batch results."
+              }
+            ]
+          },
+          "implementation": {
+            "transformationsFile": [
+              "clean_telemetry.py"
+            ],
+            "accessModesFile": [
+              "export_batch.py"
+            ],
+            "complianceCheckedBy": "QA Team"
+          },
+          "deployment": {
+            "requestStatus": "Accepted",
+            "requestMessage": "Approved for lab usage.",
+            "isPublished": true,
+            "hasUnpublishedChanges": false
+          }
+        }
+      ]
+    },
     {
       "id": "dp-001",
       "name": "Customer Analytics DP",
