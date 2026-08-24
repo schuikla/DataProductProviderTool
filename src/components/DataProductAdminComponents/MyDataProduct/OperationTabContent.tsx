@@ -18,12 +18,8 @@ export function OperationTabContent() {
             </p>
 
             <Banner>
-                Here, you receive messages from consumers and other providers. You can also send general inquiries to other providers. All other request types have to be sent through the Data Shop. You can find a description of the different types of requests below.
+                Depending on the request and the circumstances, you might want to take further action. This can include referring the person to another existing data product, invoking a change in your data product, or creating a new data product. See the Maintenance section for details.
             </Banner>
-
-            <p className="text-slate-300 leading-relaxed text-sm">
-                Click on a received message to read and answer it. If it is an access request, you also have to specify whether you accept or reject the request. You can filter messages with the dropdown menu below.
-            </p>
 
             <div className="mt-6">
                 <h3 className="text-lg font-semibold text-slate-100 mb-4 border-b border-slate-800 pb-2">
@@ -84,10 +80,6 @@ export function OperationTabContent() {
                     </div>
                 </div>
             </div>
-
-            <Banner>
-                Depending on the request and the circumstances, you might want to take further action. This can include referring the person to another existing data product, invoking a change in your data product, or creating a new data product. See the Maintenance section for details.
-            </Banner>
         </div>
     );
 }
@@ -186,8 +178,6 @@ export function MonitoringContent() {
                 </div>
             )}
 
-
-
             <div className="flex items-center gap-3 mb-8">
                 <span className="text-slate-200 text-md">Consumer Rating:</span>
                 {rating !== undefined && <StarRating rating={rating} />}
@@ -196,7 +186,6 @@ export function MonitoringContent() {
                     <RatingLegendTooltip />
                 </div>
             </div>
-
 
             <div className="flex items-center justify-between mb-4">
                 <span className="text-slate-200 text-md">Metrics:</span>

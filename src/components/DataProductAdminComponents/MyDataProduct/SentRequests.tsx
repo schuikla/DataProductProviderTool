@@ -3,6 +3,7 @@ import type { DataProductSentRequest } from "../../../types/RequestsType";
 import { RequestsBaseTable } from "../../RequestsBaseTable";
 import { SentRequestModal } from "./SentRequestModal";
 import { useAuth } from "../../../contexts/AuthContext";
+import { Banner } from "../../Banner";
 
 export function SentRequests() {
     const { user } = useAuth();
@@ -56,6 +57,10 @@ export function SentRequests() {
 
     return (
         <div className="flex-1 flex flex-col gap-4 w-full h-full min-w-[600px]">
+            <Banner>
+                Here you can send general inquiries to other providers. All other request types have to be sent through the Data Shop. You can filter messages with the dropdown menu below.
+            </Banner>
+            
             <div className="w-fit">
                 <button
                     className="bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-500/10 px-6 py-2 rounded text-sm font-semibold transition-colors"
