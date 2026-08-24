@@ -21,7 +21,7 @@ export function OperationTabContent() {
                 Depending on the request and the circumstances, you might want to take further action. This can include referring the person to another existing data product, invoking a change in your data product, or creating a new data product. See the Maintenance section for details.
             </Banner>
 
-            <div className="mt-6">
+            <div className="mt-2">
                 <h3 className="text-lg font-semibold text-slate-100 mb-4 border-b border-slate-800 pb-2">
                     Types of requests and how to answer them
                 </h3>

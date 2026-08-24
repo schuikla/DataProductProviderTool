@@ -225,12 +225,12 @@ export function DeploymentManager() {
     const canUpdate = isPublished && hasUnpublishedChanges && status === "Accepted";
 
     return (
-        <div className="flex-1 p-8 overflow-y-auto">
+        <div className="flex-1 p-2 overflow-y-auto">
+            <Banner>
+                In this section, you will finalise your data product by requesting permission to publish it from the Data Product Owner. Once you have received permission, you can initiate publication or update. Select an existing DP and the version you want to publish or update.
+            </Banner>
             <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
                 <div className="flex flex-col gap-4">
-                    <Banner>
-                        In this section, you will finalise your data product by requesting permission to publish it from the Data Product Owner. Once you have received permission, you can initiate publication or update. Select an existing DP and the version you want to publish or update.
-                    </Banner>
                     <select
                         value={selectedDpId}
                         onChange={(e) => setSelectedDpId(e.target.value)}
