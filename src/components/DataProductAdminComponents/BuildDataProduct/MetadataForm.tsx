@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 
 const ROLES = ["Developer", "Data Owner", "Data Administrator", "Data Analyst", "Other"];
 
-const FormField = ({ label, value, onChange, info, type = "text", disabled }: { label: string, value: string, onChange: (val: string) => void, info: string, type?: string, disabled?: boolean }) => (
+const FormField = ({ label, value, onChange, info, type = "text", disabled, optional }: { label: string, value: string, onChange: (val: string) => void, info: string, type?: string, disabled?: boolean, optional?: boolean }) => (
     <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">{label}</label>
+            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                {label}
+                {optional && <span className="text-[10px] font-normal lowercase text-slate-500 tracking-normal ml-2">(optional)</span>}</label>
+            {disabled && <span className="text-[10px] font-normal lowercase text-blue-500/70 tracking-normal ml-2">(auto-generated)</span>}
             <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                 <InfoIcon />
                 <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
@@ -20,8 +23,10 @@ const FormField = ({ label, value, onChange, info, type = "text", disabled }: { 
             value={value}
             onChange={(e) => onChange(e.target.value)}
             disabled={disabled}
-            className="bg-slate-950 border border-slate-700 rounded-md px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
-        />
+            className={`border rounded-md px-3 py-2 text-sm focus:outline-none transition-colors w-full ${disabled
+                    ? "bg-slate-900/40 border-slate-800/50 text-slate-500 italic cursor-not-allowed select-none"
+                    : "bg-slate-950 border-slate-700 text-slate-200 focus:border-blue-500"
+                }`} />
     </div>
 );
 
@@ -73,10 +78,10 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField label="ID" value={data.id} onChange={(v) => handleChange('id', v)} info="Unique identifier of your data product, based on the working name given by you." disabled />
+                    <FormField label="ID" value={data.id} onChange={(v) => handleChange('id', v)} info="Unique identifier of your data product, generated automatically." disabled />
                     <FormField label="Name" value={data.name} onChange={(v) => handleChange('name', v)} info="Name of your data product. It is used by consumers, so it should be descriptive." />
                     <FormField label="DP Owner" value={data.owner} onChange={(v) => handleOwnerChange(v)} info="The person responsible for your data product." />
-                    <FormField label="Domain" value={data.domain} onChange={(v) => handleChange('domain', v)} info="Domain your data product belongs to." disabled />
+                    <FormField label="Domain" value={data.domain} onChange={(v) => handleChange('domain', v)} info="Domain your data product belongs to, generated automatically based on the data product's owner domain." disabled />
                 </div>
 
                 <div className="mt-6 flex flex-col gap-1">
@@ -122,7 +127,7 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
                             <div className="flex flex-col gap-1 w-1/2">
                                 <span className="text-[10px] text-slate-500 uppercase">Role:</span>
                                 <select
-                                    value={contact.role}
+                                    value={contact.role || ""}
                                     onChange={(e) => {
                                         const newContacts = [...data.contacts];
                                         newContacts[index].role = e.target.value;
@@ -177,7 +182,7 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                     <FormField label="Source" value={data.source} onChange={(v) => handleChange('source', v)} info="Data sources used for this data product." />
-                    <FormField label="Data Model & Semantics" value={data.dataModel} onChange={(v) => handleChange('dataModel', v)} info="Data Model and semantic information of your output data." />
+                    <FormField optional label="Data Model & Semantics" value={data.dataModel} onChange={(v) => handleChange('dataModel', v)} info="Data Model and semantic information of your output data." />
                 </div>
 
                 <div className="mt-6 flex flex-col gap-1 mb-8">
@@ -211,12 +216,15 @@ export function VersionMetadataForm({ data, onChange, onSave }: {
                     </div>
 
                     <div className="mb-8 w-1/3">
-                        <FormField type="date" label="Estimated EOL" value={data.estimatedEOL} onChange={(v) => handleChange('estimatedEOL', v)} info="Estimation of when your data product will be retired." />
+                        <FormField optional type="date" label="Estimated EOL" value={data.estimatedEOL} onChange={(v) => handleChange('estimatedEOL', v)} info="Estimation of when your data product will be retired." />
                     </div>
 
                     <div className="flex flex-col gap-2 mb-8">
                         <div className="flex items-center gap-2">
-                            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">SLAs:</label>
+                            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                                SLAs:
+                                <span className="text-[10px] font-normal lowercase text-slate-500 tracking-normal ml-2">(optional)</span>
+                            </label>
                             <div className="group relative cursor-help text-slate-500 hover:text-blue-400">
                                 <InfoIcon />
                                 <div className="absolute bottom-full left-0 mb-2 w-48 p-2 bg-slate-800 text-slate-200 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">

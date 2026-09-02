@@ -45,7 +45,7 @@ export const generateEmptyDP = (idSuffix: number, currentUsername: string): Data
     owner: "",
     description: "",
     contacts: [
-        { id: String(Date.now()), name: currentUsername, role: "Creator" }
+        { id: String(Date.now()), name: currentUsername, role: "" }
     ],
     versions: [
         {

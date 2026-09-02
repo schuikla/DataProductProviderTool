@@ -32,9 +32,8 @@ export function DeploymentManager() {
                 let data = allData.filter(dp => {
                     const isOwner = dp.owner === user?.username;
                     const isContact = dp.contacts?.some(contact => contact.name === user?.username);
-                    // const isCreator = dp.versions.some(v => v.metadata.creator === user?.username);
 
-                    return isOwner || isContact; // || isCreator
+                    return isOwner || isContact; 
                 });
 
                 if (data.length === 0) {

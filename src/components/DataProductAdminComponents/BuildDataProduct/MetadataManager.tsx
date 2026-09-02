@@ -16,17 +16,17 @@ export function MetadataManager() {
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [selectedDpId, setSelectedDpId] = useState<string>("");
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
-    
+
     const [draftGlobal, setDraftGlobal] = useState<Omit<DataProduct, 'versions'> | null>(null);
     const [draftVersion, setDraftVersion] = useState<DataProductVersion['metadata'] | null>(null);
-    
+
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         const lastDp = sessionStorage.getItem(LAST_SELECTED_DP);
         let lastVer = sessionStorage.getItem(LAST_SELECTED_VER);
-        
-        if (lastVer === "global" || lastVer === "all") lastVer = null; 
+
+        if (lastVer === "global" || lastVer === "all") lastVer = null;
 
         const fetchInitialData = async () => {
             try {
@@ -36,9 +36,8 @@ export function MetadataManager() {
                 let data = allData.filter(dp => {
                     const isOwner = dp.owner === user?.username;
                     const isContact = dp.contacts?.some(contact => contact.name === user?.username);
-                    // const isCreator = dp.versions.some(v => v.metadata.creator === user?.username);
 
-                    return isOwner || isContact; // || isCreator
+                    return isOwner || isContact;
                 });
 
                 if (data.length === 0) {
@@ -75,7 +74,7 @@ export function MetadataManager() {
             const { versions, ...globalData } = activeDP;
             setDraftGlobal(JSON.parse(JSON.stringify(globalData)));
             setDraftVersion(JSON.parse(JSON.stringify(activeVersion.metadata)));
-            
+
             sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
             sessionStorage.setItem(LAST_SELECTED_VER, activeVersion.versionNumber);
 
@@ -94,7 +93,7 @@ export function MetadataManager() {
                 body: JSON.stringify(newDP)
             });
             const savedDP = await res.json();
-            
+
             setDatabase([...database, savedDP]);
             setSelectedDpId(savedDP.id);
         } catch (error) {
@@ -127,7 +126,7 @@ export function MetadataManager() {
             });
             const savedDP = await res.json();
             setDatabase(database.map(dp => dp.id === savedDP.id ? savedDP : dp));
-            setSelectedVersionNum(newVersionNumber); 
+            setSelectedVersionNum(newVersionNumber);
         } catch (error) {
             console.error("Failed to create new version:", error);
         }
@@ -138,9 +137,9 @@ export function MetadataManager() {
         const dpToUpdate = database.find(dp => dp.id === selectedDpId);
         if (!dpToUpdate) return;
 
-        const updatedVersions = dpToUpdate.versions.map(v => 
-            v.versionNumber === selectedVersionNum 
-                ? { ...v, deployment: { ...v.deployment, hasUnpublishedChanges: true } } 
+        const updatedVersions = dpToUpdate.versions.map(v =>
+            v.versionNumber === selectedVersionNum
+                ? { ...v, deployment: { ...v.deployment, hasUnpublishedChanges: true } }
                 : v
         );
 
@@ -166,9 +165,9 @@ export function MetadataManager() {
         const dpToUpdate = database.find(dp => dp.id === selectedDpId);
         if (!dpToUpdate) return;
 
-        const updatedVersions = dpToUpdate.versions.map(v => 
-            v.versionNumber === selectedVersionNum 
-                ? { ...v, metadata: draftVersion, deployment: { ...v.deployment, hasUnpublishedChanges: true } } 
+        const updatedVersions = dpToUpdate.versions.map(v =>
+            v.versionNumber === selectedVersionNum
+                ? { ...v, metadata: draftVersion, deployment: { ...v.deployment, hasUnpublishedChanges: true } }
                 : v
         );
         const updatedDP = { ...dpToUpdate, versions: updatedVersions };
@@ -194,8 +193,14 @@ export function MetadataManager() {
 
     return (
         <div className="flex-1 overflow-y-auto">
-            
-            <Banner>In this section, you assemble all the metadata needed for the data shop entry and data contract of your data product. Save your progress using the button at the bottom.</Banner>
+
+            <Banner>In this section, you assemble all the metadata needed for the data shop entry and data contract of your data product. Save your progress using the buttons at the bottom of each section.</Banner>
+            <div className="bg-slate-800/30 rounded-lg p-5 border border-slate-700/50 mb-3">
+                <p className="text-slate-300 text-sm">
+                    Scroll down to the Version Metadata section to manage details that apply only to a specific release. You can select an existing version from the dropdown or create a new one. Please note: if your Data Product is already published, saving any changes—whether to the Global Details or a specific version—will require you to submit an update approval request in the Deployment tab before the changes go live in the Data Shop.
+                    Start by selecting an existing Data Product from the top dropdown, or click 'New Data Product' to create a blank one. In the Global Data Product Details section, you define the core identity of your product, including its name, domain, and team members.
+                </p>
+            </div>               
             <div className="flex items-center gap-4 mb-8">
                 <select
                     value={selectedDpId}
@@ -203,10 +208,10 @@ export function MetadataManager() {
                     className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                 >
                     {database
-                    .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
-                    .map(dp => (
-                        <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>
-                    ))}
+                        .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
+                        .map(dp => (
+                            <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>
+                        ))}
                 </select>
                 <button onClick={handleCreateNewDP} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
                     New Data Product
@@ -215,10 +220,10 @@ export function MetadataManager() {
 
             {draftGlobal && (
                 <div className="mb-12">
-                    <GlobalMetadataForm 
-                        data={draftGlobal} 
-                        onChange={setDraftGlobal} 
-                        onSave={handleSaveGlobal} 
+                    <GlobalMetadataForm
+                        data={draftGlobal}
+                        onChange={setDraftGlobal}
+                        onSave={handleSaveGlobal}
                     />
                 </div>
             )}
@@ -232,10 +237,10 @@ export function MetadataManager() {
                     className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
                 >
                     {activeDP?.versions
-                    .filter(v => v.deployment.requestStatus !== 'Discontinuated')
-                    .map(v => (
-                        <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
-                    ))}
+                        .filter(v => v.deployment.requestStatus !== 'Discontinuated')
+                        .map(v => (
+                            <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
+                        ))}
                 </select>
                 <button onClick={handleCreateNewVersion} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
                     New Version
@@ -244,10 +249,10 @@ export function MetadataManager() {
 
             {draftVersion ? (
                 <div className="pb-8">
-                    <VersionMetadataForm 
-                        data={draftVersion} 
-                        onChange={setDraftVersion} 
-                        onSave={handleSaveVersion} 
+                    <VersionMetadataForm
+                        data={draftVersion}
+                        onChange={setDraftVersion}
+                        onSave={handleSaveVersion}
                     />
                 </div>
             ) : (

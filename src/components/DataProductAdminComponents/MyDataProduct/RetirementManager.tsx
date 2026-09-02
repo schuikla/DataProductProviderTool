@@ -22,13 +22,18 @@ export function RetirementManager() {
 
     useEffect(() => {
         setIsLoading(true);
-        fetch(`${API_URL}/dataProducts?owner=${user?.username}`)
+        fetch(`${API_URL}/dataProducts`)
             .then(res => {
                 if (!res.ok) throw new Error("Failed to fetch Data Products");
                 return res.json();
             })
             .then((data: DataProduct[]) => {
-                setDatabase(data);
+                const userRelatedDPs = data.filter(dp => 
+                    dp.owner === user?.username || 
+                    dp.contacts?.some(contact => contact.name === user?.username)
+                );
+
+                setDatabase(userRelatedDPs);
 
                 const initialPubDPs = data.filter(dp =>
                     dp.versions.some(v => v.deployment.isPublished)
@@ -41,7 +46,7 @@ export function RetirementManager() {
             })
             .catch(err => console.error(err))
             .finally(() => setIsLoading(false));
-    }, []);
+    }, [user?.username]);
 
     const publishedDPs = database.filter(dp =>
         dp.versions.some(v => v.deployment.isPublished)

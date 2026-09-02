@@ -9,6 +9,7 @@ import { AccessRequestsLineChart } from "./AccessRequestsLineChart";
 import { DetailsModal } from "./DetailsModal";
 import { Banner } from "../../Banner";
 import { useAuth } from "../../../contexts/AuthContext";
+import type { DataProduct } from "../../../types/DataProductType";
 
 export function OperationTabContent() {
     return (
@@ -78,6 +79,45 @@ export function OperationTabContent() {
                             </p>
                         </div>
                     </div>
+
+                    {/* General Inquiry */}
+                    <div className="bg-slate-800/40 border border-slate-700/50 p-5 rounded-lg flex gap-4">
+                        <div className="mt-1 flex-shrink-0 bg-purple-900/30 text-purple-400 p-2 rounded-md h-fit">
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+                        </div>
+                        <div>
+                            <h4 className="font-semibold text-slate-200 mb-2">General Inquiry</h4>
+                            <p className="text-sm text-slate-400 leading-relaxed">
+                                Data mesh users might have general questions about your data products, documentation, or domain. Use this to provide guidance, share links to resources, or clarify concepts before a formal request is made.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Publication Approval Request */}
+                    <div className="bg-slate-800/40 border border-slate-700/50 p-5 rounded-lg flex gap-4">
+                        <div className="mt-1 flex-shrink-0 bg-cyan-900/30 text-cyan-400 p-2 rounded-md h-fit">
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                        </div>
+                        <div>
+                            <h4 className="font-semibold text-slate-200 mb-2">Publication Approval Request</h4>
+                            <p className="text-sm text-slate-400 leading-relaxed">
+                                Generated when you attempt to publish a new data product. These are sent to the data product owner to ensure your data product meets all metadata and compliance requirements before appearing in the Data Shop.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Update Approval Request */}
+                    <div className="bg-slate-800/40 border border-slate-700/50 p-5 rounded-lg flex gap-4">
+                        <div className="mt-1 flex-shrink-0 bg-orange-900/30 text-orange-400 p-2 rounded-md h-fit">
+                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                        </div>
+                        <div>
+                            <h4 className="font-semibold text-slate-200 mb-2">Update Approval Request</h4>
+                            <p className="text-sm text-slate-400 leading-relaxed">
+                                Generated when you make modifications to an already published data product. To maintain the integrity of the Data Shop, changes to global metadata or version components must be reviewed and approved by the data product owner before they go live.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -101,22 +141,31 @@ export function MonitoringContent() {
         Promise.all([
             fetch(`${API_URL}/metrics`).then(res => res.json()),
             fetch(`${API_URL}/ratings`).then(res => res.json()),
-            fetch(`${API_URL}/dataProducts?owner=${user?.username}`).then(res => res.json())
+            fetch(`${API_URL}/dataProducts`).then(res => res.json())
         ])
             .then(([fetchedMetrics, fetchedRatings, fetchedDataProduct]) => {
+                const userRelatedDPs = fetchedDataProduct.filter((dp: DataProduct) =>
+                    dp.owner === user?.username ||
+                    dp.contacts?.some(contact => contact.name === user?.username)
+                );
+
                 setMetricsData(fetchedMetrics);
                 setRatingsData(fetchedRatings);
-                setDataProductInformation(fetchedDataProduct);
+                setDataProductInformation(userRelatedDPs);
                 setIsLoading(false);
             })
             .catch(err => console.error("Erro ao carregar dados de monitoramento:", err));
-    }, []);
+    }, [user?.username]);
 
     if (isLoading || !metricsData || !ratingsData || !dataProductInformation) {
         return <div className="text-slate-400 p-4">Loading monitoring data...</div>;
     }
 
-    const myProductNames = dataProductInformation.map(dp => dp.name);
+    const publishedDPs = dataProductInformation.filter(dp =>
+        dp.versions.some((v: any) => v.deployment?.isPublished)
+    );
+
+    const myProductNames = publishedDPs.map(dp => dp.name);
 
     const FILTER_OPTIONS = myProductNames.concat(['All published Data Products']);
 

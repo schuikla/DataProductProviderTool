@@ -34,9 +34,8 @@ export function ComponentsManager() {
                 let data = allData.filter(dp => {
                     const isOwner = dp.owner === user?.username;
                     const isContact = dp.contacts?.some(contact => contact.name === user?.username);
-                    // const isCreator = dp.versions.some(v => v.metadata.creator === user?.username);
 
-                    return isOwner || isContact; // || isCreator
+                    return isOwner || isContact;
                 });
 
                 if (data.length === 0) {
@@ -170,7 +169,7 @@ export function ComponentsManager() {
             <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
                 <div className="flex flex-col gap-4">
                     <Banner>
-                        This section describes the steps you go through when implementing the components for your data product. Start by creating a new data product, giving it a name, and selecting your team members. Otherwise, select an already existing data product and continue with its current version or create a new version. A new version is going to require a new approval before deployment is allowed. Save your progress using the button at the bottom.
+                        This section describes the steps you go through when implementing the components for your data product. Use the dropdowns below to select an existing Data Product and version, or create new ones to get started. A new version is going to require a new approval before deployment is allowed. Save your progress using the button at the bottom.
                     </Banner>
                     <div className="flex items-center gap-4">
                         <select
