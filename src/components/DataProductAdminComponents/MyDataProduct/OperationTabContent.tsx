@@ -258,17 +258,18 @@ export function MonitoringContent() {
                         generalData={generalMetrics.accessRequests}
                         specificData={filter !== 'All published Data Products' ? metrics.accessRequests : undefined}
                         specificName={filter !== 'All published Data Products' ? filter : undefined}
+                        infoText="Shows the number of times consumers successfully accessed your data over the selected period."
                     />
                 )}
                 <div className="grid grid-cols-3 gap-4">
                     {availability !== undefined && (
-                        <MetricCard title="Availability of my data product" percentage={availability} infoText="This is the availability of your data product." />
+                        <MetricCard title="Availability of my data product" percentage={availability} infoText="Shows the uptime percentage of your data product, indicating if it has been online and operating correctly." />
                     )}
                     {completeness !== undefined && (
-                        <MetricCard title="Data Completeness" percentage={completeness} infoText="This is the completeness of your data product." />
+                        <MetricCard title="Data Completeness" percentage={completeness} infoText="Shows the quality of your data based on the proportion of records without missing or null fields." />
                     )}
                     {consumptionModeData && (
-                        <MetricPieChart title="Consumption Mode" data={consumptionModeData} />
+                        <MetricPieChart title="Consumption Mode" data={consumptionModeData} infoText="Shows how your data product is being consumed across the available access methods." />
                     )}
                 </div>
             </div>
