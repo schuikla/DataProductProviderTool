@@ -3,11 +3,13 @@ import type { DataProduct } from "../../../types/DataProductType";
 import { DetailsModal } from "./DetailsModal";
 import { useAuth } from "../../../contexts/AuthContext";
 import { Banner } from "../../Banner";
+import { useAlert } from "../../../contexts/AlertProvider";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export function ArchiveManager() {
     const { user } = useAuth();
+    const { showAlert } = useAlert();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
@@ -39,6 +41,54 @@ export function ArchiveManager() {
         }
 
         return retiredVersions.map(v => v.versionNumber).join(", ");
+    };
+
+    const handleUnretire = async (dpId: string, versionNum: string) => {
+        const dpToUpdate = database.find(dp => dp.id === dpId);
+        if (!dpToUpdate) return;
+
+        if (confirm(`Are you sure you want to unretire Version ${versionNum} of ${dpToUpdate.name}? It will be restored as a Draft.`)) {
+            try {
+                const updatedVersions = dpToUpdate.versions.map(v => {
+                    if (v.versionNumber === versionNum) {
+                        return {
+                            ...v,
+                            deployment: {
+                                ...v.deployment,
+                                requestStatus: "Draft" as const, 
+                                isPublished: false
+                            }
+                        };
+                    }
+                    return v;
+                });
+
+                const response = await fetch(`${API_URL}/dataProducts/${dpId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ versions: updatedVersions })
+                });
+
+                if (!response.ok) throw new Error("Failed to unretire DP");
+
+                showAlert(`Version ${versionNum} unretired successfully!`, "success");
+
+                const updatedDBResponse = await fetch(`${API_URL}/dataProducts?owner=${user?.username}`);
+                const updatedDB = await updatedDBResponse.json();
+                setDatabase(updatedDB);
+                
+                const remainingRetired = updatedVersions.filter(v => v.deployment.requestStatus === "Discontinuated");
+                if (remainingRetired.length === 0) {
+                    setSelectedDp(null);
+                } else {
+                    setSelectedDp({ ...dpToUpdate, versions: updatedVersions });
+                }
+
+            } catch (error) {
+                console.error("Error unretiring DP:", error);
+                showAlert("An error occurred while trying to unretire the Data Product.", "error");
+            }
+        }
     };
 
     if (isLoading) return <div className="p-8 text-slate-400">Loading archive data...</div>;
@@ -102,6 +152,7 @@ export function ArchiveManager() {
                     dp={selectedDp}
                     isArchived={true}
                     onClose={() => setSelectedDp(null)}
+                    onUnretire={handleUnretire}
                 />
             )}
         </div>

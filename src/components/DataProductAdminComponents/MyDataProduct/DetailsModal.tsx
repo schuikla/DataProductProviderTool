@@ -5,9 +5,10 @@ interface DetailsModalProps {
     dp: DataProduct;
     onClose: () => void;
     isArchived: boolean;
+    onUnretire?: (dpId: string, versionNumber: string) => void;
 }
 
-export function DetailsModal({ dp, onClose, isArchived }: DetailsModalProps) {
+export function DetailsModal({ dp, onClose, isArchived, onUnretire }: DetailsModalProps) {
     const shownedVersions = isArchived ? dp.versions.filter(v => v.deployment.requestStatus === "Discontinuated") : dp.versions.filter(v => v.deployment.isPublished);
     const [activeTab, setActiveTab] = useState(shownedVersions[0]?.versionNumber);
 
@@ -188,7 +189,15 @@ export function DetailsModal({ dp, onClose, isArchived }: DetailsModalProps) {
                     </div>
                 </div>
 
-                <div className="p-4 border-t border-slate-800 bg-slate-900 shrink-0 flex justify-end">
+                <div className="gap-3 p-4 border-t border-slate-800 bg-slate-900 shrink-0 flex justify-end">
+                    {isArchived && onUnretire && activeTab ? (
+                        <button 
+                            onClick={() => onUnretire(dp.id, activeTab)}
+                            className="bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-700/50 hover:border-emerald-500 px-4 py-2 rounded text-sm font-semibold transition-colors"
+                        >
+                            Restore Version {activeTab}
+                        </button>
+                    ) : <div />}
                     <button onClick={onClose} className="bg-slate-700 hover:bg-slate-600 text-white px-6 py-2 rounded text-sm font-semibold transition-colors">
                         Close
                     </button>
