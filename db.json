@@ -940,7 +940,7 @@
       "id": "dp-001",
       "name": "Customer Analytics DP",
       "domain": "Customer",
-      "owner": "Data Product Team",
+      "owner": "admin",
       "description": "Provides insights into customer behavior, preferences, and segmentation.",
       "contacts": [
         {
@@ -1008,7 +1008,7 @@
       "id": "dp-002",
       "name": "Fraud Detection DP",
       "domain": "Risk",
-      "owner": "Data Product Team",
+      "owner": "admin",
       "description": "Helps identify and prevent fraudulent activities in transactions.",
       "contacts": [
         {
@@ -1072,7 +1072,7 @@
       "id": "dp-003",
       "name": "Sales Forecasting DP",
       "domain": "Sales",
-      "owner": "Data Product Team",
+      "owner": "admin",
       "description": "Predicts future sales trends based on historical data and market analysis.",
       "contacts": [
         {
@@ -1137,6 +1137,11 @@
       "id": "owner-001",
       "username": "Laura Schuiki",
       "domain": "Research and Development Domain"
+    },
+    {
+      "id": "owner-002",
+      "username": "admin",
+      "domain": "General"
     }
   ]
 }
