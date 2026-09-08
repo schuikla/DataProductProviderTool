@@ -101,8 +101,7 @@ export function OperationTabContent() {
                         <div>
                             <h4 className="font-semibold text-slate-200 mb-2">Publication Approval Request</h4>
                             <p className="text-sm text-slate-400 leading-relaxed">
-                                Generated when you attempt to publish a new data product. These are sent to the data product owner to ensure your data product meets all metadata and compliance requirements before appearing in the Data Shop.
-                            </p>
+                                "Submitted when a developer attempts to publish a new data product. As the data product owner, you must review and approve this request to ensure all metadata and compliance requirements are met before it appears in the Data Shop."                            </p>
                         </div>
                     </div>
 
@@ -114,8 +113,7 @@ export function OperationTabContent() {
                         <div>
                             <h4 className="font-semibold text-slate-200 mb-2">Update Approval Request</h4>
                             <p className="text-sm text-slate-400 leading-relaxed">
-                                Generated when you make modifications to an already published data product. To maintain the integrity of the Data Shop, changes to global metadata or version components must be reviewed and approved by the data product owner before they go live.
-                            </p>
+                                "Submitted when a developer requests to apply modifications to an already published data product. As the owner, you must review and approve these changes before they go live to maintain the integrity of the Data Shop."                            </p>
                         </div>
                     </div>
                 </div>
