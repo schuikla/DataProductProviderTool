@@ -4,10 +4,12 @@ import { RequestsBaseTable } from "../../RequestsBaseTable";
 import { SentRequestModal } from "./SentRequestModal";
 import { useAuth } from "../../../contexts/AuthContext";
 import { Banner } from "../../Banner";
+import { DropDownFilter } from "../../DropDownFilter";
 
 export function SentRequests() {
     const { user } = useAuth();
     const [requests, setRequests] = useState<DataProductSentRequest[]>([]);
+    const [filter, setFilter] = useState("All");
     const [selectedRequest, setSelectedRequest] = useState<DataProductSentRequest | null>(null);
     const [openNewRequestModal, setOpenNewRequestModal] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
@@ -53,6 +55,9 @@ export function SentRequests() {
         }
     };
 
+    const filterOptions = ["All", ...Array.from(new Set(requests.map(req => req.dp)))];
+    const filteredRequests = requests.filter((req) => filter === 'All' || req.dp === filter);
+
     if (isLoading) return <div className="text-slate-400 p-4">Loading sent requests...</div>;
 
     return (
@@ -60,7 +65,11 @@ export function SentRequests() {
             <Banner>
                 Here you can send general inquiries to other providers. All other request types have to be sent through the Data Shop. You can filter messages with the dropdown menu below.
             </Banner>
-            
+
+            <div className="w-fit">
+                <DropDownFilter options={filterOptions} value={filter} onChange={setFilter} />
+            </div>
+
             <div className="w-fit">
                 <button
                     className="bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-500/10 px-6 py-2 rounded text-sm font-semibold transition-colors"
@@ -71,7 +80,7 @@ export function SentRequests() {
             </div>
 
             <RequestsBaseTable
-                requests={requests}
+                requests={filteredRequests}
                 isSent={true}
                 onRowClick={(req) => setSelectedRequest(req as DataProductSentRequest)}
             />

@@ -178,7 +178,8 @@
       "receiver": "Markus Green",
       "subject": "Re: Access to Sustainability Data for KPI Report",
       "message": "Hi Markus, your access request has been approved. You should now have full API access via the endpoint provided in the Data Shop. Let me know if you need anything else.",
-      "status": "Sent"
+      "status": "Sent",
+      "dp": "Research and Development Domain Sustainability Data"
     },
     {
       "id": "req-002",
@@ -188,7 +189,8 @@
       "receiver": "Data Product Team",
       "subject": "Requesting new data product for market analysis",
       "message": "Hi team,\n\nI would like to request the creation of a new data product focused on market analysis. The data product should include datasets such as:\n- Market trends\n- Competitor analysis\n- Customer feedback\n\nThis data product will help us gain insights into market dynamics and improve our strategic decision-making. Please let me know if you need any additional information or if there are specific requirements for this request.\n\nThank you!",
-      "status": "Sent"
+      "status": "Sent",
+      "dp": "General"
     },
     {
       "id": "1782868915264",
@@ -198,7 +200,8 @@
       "receiver": "foo",
       "sender": "admin",
       "message": "barrr",
-      "status": "Sent"
+      "status": "Sent", 
+      "dp": "General"
     }
   ],
   "metrics": {
