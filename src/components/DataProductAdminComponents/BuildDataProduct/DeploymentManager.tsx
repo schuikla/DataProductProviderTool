@@ -155,22 +155,26 @@ export function DeploymentManager() {
             });
 
             if (!activeVersion.deployment.isPublished) {
+                const metricsResponse = await fetch(`${API_URL}/metrics`);
+                const existingMetrics = await metricsResponse.json();
 
-                await fetch(`${API_URL}/metrics`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        [activeDP.name]: generateEmptyMetrics()
-                    })
-                });
+                if (!existingMetrics[activeDP.name]) {
+                    await fetch(`${API_URL}/metrics`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            [activeDP.name]: generateEmptyMetrics()
+                        })
+                    });
 
-                await fetch(`${API_URL}/ratings`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        [activeDP.name]: 0
-                    })
-                });
+                    await fetch(`${API_URL}/ratings`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            [activeDP.name]: 0
+                        })
+                    });
+                }
             }
 
             updateDeploymentState({
