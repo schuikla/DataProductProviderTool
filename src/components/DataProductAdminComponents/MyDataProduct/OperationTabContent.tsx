@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { RatingLegendTooltip, StarRating } from "../../StarRating";
 import { MetricCard } from "../../MetricCard";
 import { InfoIcon } from "../../InfoIcon";
-import type { ConsumerRating, Metric, MonitoringData, Period } from "../../../types/MetricsType";
+import type { ConsumerRating, DataProductMetrics, Metric, MonitoringData, Period } from "../../../types/MetricsType";
 import { DropDownFilter } from "../../DropDownFilter";
 import { MetricPieChart } from "../../MetricPieChart";
 import { AccessRequestsLineChart } from "./AccessRequestsLineChart";
@@ -101,7 +101,7 @@ export function OperationTabContent() {
                         <div>
                             <h4 className="font-semibold text-slate-200 mb-2">Publication Approval Request</h4>
                             <p className="text-sm text-slate-400 leading-relaxed">
-                                "Submitted when a developer attempts to publish a new data product. As the data product owner, you must review and approve this request to ensure all metadata and compliance requirements are met before it appears in the Data Shop."                            </p>
+                                Submitted when a developer attempts to publish a new data product. As the data product owner, you must review and approve this request to ensure all metadata and compliance requirements are met before it appears in the Data Shop.                            </p>
                         </div>
                     </div>
 
@@ -125,6 +125,7 @@ export function OperationTabContent() {
 export function MonitoringContent() {
     const { user } = useAuth();
     const [filter, setFilter] = useState("All published Data Products");
+    const [versionFilter, setVersionFilter] = useState("All versions");
     const [metricTimeFilter, setMetricTimeFilter] = useState<Period>("today");
 
     const [metricsData, setMetricsData] = useState<MonitoringData | null>(null);
@@ -154,6 +155,10 @@ export function MonitoringContent() {
             })
             .catch(err => console.error("Erro ao carregar dados de monitoramento:", err));
     }, [user?.username]);
+
+    useEffect(() => {
+        setVersionFilter("All versions");
+    }, [filter]);
 
     if (isLoading || !metricsData || !ratingsData || !dataProductInformation) {
         return <div className="text-slate-400 p-4">Loading monitoring data...</div>;
@@ -189,15 +194,43 @@ export function MonitoringContent() {
         );
     }
 
-    const generalMetrics = getGeneralMetrics(myMetricsData, metricTimeFilter);
-    const metrics = filter === 'All published Data Products' ? generalMetrics : myMetricsData[filter][metricTimeFilter];
-    const rating = getGeneralRating(myRatingsData);
+    let versionOptions = ["All versions"];
+    if (filter !== "All published Data Products" && myMetricsData[filter]) {
+        const availableVersions = Object.keys(myMetricsData[filter]);
+        versionOptions = versionOptions.concat(availableVersions);
+    }
 
-    const availability = metrics?.availability;
+    let metricsToDisplay: Metric;
+    let ratingToDisplay: number;
 
-    const completeness = metrics?.completeness;
-    const consumptionModeData = metrics?.consumptionMode;
-    const accessRequests = metrics?.accessRequests;
+    if (filter === "All published Data Products") {
+        const allMetricsFlat = Object.values(myMetricsData).flatMap(dpVersions => Object.values(dpVersions));
+        const allRatingsFlat = Object.values(myRatingsData).flatMap(dpVersions => Object.values(dpVersions));
+
+        metricsToDisplay = calculateAverageMetrics(allMetricsFlat, metricTimeFilter);
+        ratingToDisplay = calculateAverageRating(allRatingsFlat);
+
+    } else {
+        const dpMetrics = myMetricsData[filter];
+        const dpRatings = myRatingsData[filter];
+
+        if (versionFilter === "All versions") {
+            const versionsFlat = Object.values(dpMetrics);
+            const ratingsFlat = Object.values(dpRatings);
+
+            metricsToDisplay = calculateAverageMetrics(versionsFlat, metricTimeFilter);
+            ratingToDisplay = calculateAverageRating(ratingsFlat);
+        } else {
+            metricsToDisplay = dpMetrics[versionFilter][metricTimeFilter];
+            ratingToDisplay = dpRatings[versionFilter];
+        }
+    }
+
+    // For the gray line chart, we want to show the absolute general metrics (average of all DPs) for comparison, regardless of the selected filter.
+    const absoluteGeneralMetrics = calculateAverageMetrics(
+        Object.values(myMetricsData).flatMap(dpVersions => Object.values(dpVersions)),
+        metricTimeFilter
+    );
 
     const selectedDPDetails = dataProductInformation.find((dp) => dp.name === filter);
 
@@ -209,6 +242,14 @@ export function MonitoringContent() {
                     value={filter}
                     onChange={setFilter}
                 />
+
+                {filter !== "All published Data Products" && (
+                    <DropDownFilter
+                        options={versionOptions}
+                        value={versionFilter}
+                        onChange={setVersionFilter}
+                    />
+                )}
             </div>
 
             <Banner type="info">Here you can monitor your data products performance and SLAs. Select the data product you want to observe and the time frame for which you want to see the metrics. Additionally, you can see the rating consumers are giving your data product. If you notice a significant non-fulfillment of SLAs or a drop in consumer interest, consider taking further action. See the Maintenance section for details. In other instances, you might choose to retire the current version or the complete data product. See the Retirement section for details.
@@ -227,7 +268,7 @@ export function MonitoringContent() {
 
             <div className="flex items-center gap-3 mb-8">
                 <span className="text-slate-200 text-md">Consumer Rating:</span>
-                {rating !== undefined && <StarRating rating={rating} />}
+                {ratingToDisplay !== undefined && !isNaN(ratingToDisplay) ? <StarRating rating={ratingToDisplay} /> : <span className="text-slate-400">No ratings available</span>}
                 <div className="relative flex items-center group cursor-pointer">
                     <InfoIcon />
                     <RatingLegendTooltip />
@@ -251,23 +292,23 @@ export function MonitoringContent() {
             </div>
 
             <div className="flex flex-col gap-4">
-                {accessRequests !== undefined && (
+                {metricsToDisplay.accessRequests !== undefined && (
                     <AccessRequestsLineChart
-                        generalData={generalMetrics.accessRequests}
-                        specificData={filter !== 'All published Data Products' ? metrics.accessRequests : undefined}
-                        specificName={filter !== 'All published Data Products' ? filter : undefined}
+                        generalData={absoluteGeneralMetrics.accessRequests}
+                        specificData={filter === 'All published Data Products' ? undefined : metricsToDisplay.accessRequests}
+                        specificName={filter === 'All published Data Products' ? undefined : `${filter} ${versionFilter !== "All versions" ? `v${versionFilter}` : ""}`}
                         infoText="Shows the number of times consumers successfully accessed your data over the selected period."
                     />
                 )}
                 <div className="grid grid-cols-3 gap-4">
-                    {availability !== undefined && (
-                        <MetricCard title="Availability of my data product" percentage={availability} infoText="Shows the uptime percentage of your data product, indicating if it has been online and operating correctly." />
+                    {metricsToDisplay.availability !== undefined && (
+                        <MetricCard title="Availability of my data product" percentage={metricsToDisplay.availability} infoText="Shows the uptime percentage of your data product, indicating if it has been online and operating correctly." />
                     )}
-                    {completeness !== undefined && (
-                        <MetricCard title="Data Completeness" percentage={completeness} infoText="Shows the quality of your data based on the proportion of records without missing or null fields." />
+                    {metricsToDisplay.completeness !== undefined && (
+                        <MetricCard title="Data Completeness" percentage={metricsToDisplay.completeness} infoText="Shows the quality of your data based on the proportion of records without missing or null fields." />
                     )}
-                    {consumptionModeData && (
-                        <MetricPieChart title="Consumption Mode" data={consumptionModeData} infoText="Shows how your data product is being consumed across the available access methods." />
+                    {metricsToDisplay.consumptionMode !== undefined && (
+                        <MetricPieChart title="Consumption Mode" data={metricsToDisplay.consumptionMode} infoText="Shows how your data product is being consumed across the available access methods." />
                     )}
                 </div>
             </div>
@@ -283,9 +324,8 @@ export function MonitoringContent() {
     );
 }
 
-function getGeneralMetrics(data: MonitoringData, period: Period): Metric {
-    const values = Object.values(data).map((dp) => dp[period]);
-    const total = values.length;
+function calculateAverageMetrics(metricsArray: DataProductMetrics[], period: Period): Metric {
+    const total = metricsArray.length;
 
     if (total === 0) {
         return {
@@ -295,6 +335,8 @@ function getGeneralMetrics(data: MonitoringData, period: Period): Metric {
             consumptionMode: []
         };
     }
+
+    const values = metricsArray.map(m => m[period]);
 
     const allConsumptionModes = Array.from(
         new Set(values.flatMap((item) => item.consumptionMode.map((mode) => mode.name)))
@@ -306,12 +348,12 @@ function getGeneralMetrics(data: MonitoringData, period: Period): Metric {
         accessRequests: values[0].accessRequests.map((_, index) => {
             const label = values[0].accessRequests[index].label;
             const sumOfSuccessful = values.reduce(
-                (acc, item) => acc + (item.accessRequests[index].value || 0),
+                (acc, item) => acc + (item.accessRequests[index]?.value || 0),
                 0
             );
             return {
                 label,
-                value: sumOfSuccessful
+                value: sumOfSuccessful // Ou "sumOfSuccessful / total" se quiser a média em vez da soma no gráfico
             };
         }),
 
@@ -329,8 +371,8 @@ function getGeneralMetrics(data: MonitoringData, period: Period): Metric {
     };
 }
 
-function getGeneralRating(data: ConsumerRating): number {
-    const values = Object.values(data);
-    const total = values.length;
-    return values.reduce((acc, item) => acc + item, 0) / total;
+function calculateAverageRating(ratingsArray: number[]): number {
+    const total = ratingsArray.length;
+    if (total === 0) return 0;
+    return ratingsArray.reduce((acc, val) => acc + val, 0) / total;
 }

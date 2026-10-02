@@ -15,11 +15,15 @@ export type DataProductMetrics = {
 }
 
 export type MonitoringData = {
-    [dataProduct: string]: DataProductMetrics;
+    [dataProduct: string]: {
+        [versionNumber: string]: DataProductMetrics;
+    }
 }
 
 export type ConsumerRating = {
-    [dataProduct: string]: number;
+    [dataProduct: string]: {
+        [versionNumber: string]: number;
+    };
 };
 
 export function generateEmptyMetrics(): DataProductMetrics {
