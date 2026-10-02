@@ -155,23 +155,38 @@ export function DeploymentManager() {
             });
 
             if (!activeVersion.deployment.isPublished) {
-                const metricsResponse = await fetch(`${API_URL}/metrics`);
+                const [metricsResponse, ratingsResponse] = await Promise.all([
+                    fetch(`${API_URL}/metrics`),
+                    fetch(`${API_URL}/ratings`)
+                ]);
                 const existingMetrics = await metricsResponse.json();
+                const existingRatings = await ratingsResponse.json();
 
-                if (!existingMetrics[activeDP.name]) {
+                const currentDpMetrics = existingMetrics[activeDP.name] || {};
+                const currentDpRatings = existingRatings[activeDP.name] || {};
+
+                if (!currentDpMetrics[activeVersion.versionNumber]) {
                     await fetch(`${API_URL}/metrics`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
-                            [activeDP.name]: generateEmptyMetrics()
+                            [activeDP.name]: {
+                                ...currentDpMetrics, 
+                                [activeVersion.versionNumber]: generateEmptyMetrics() 
+                            }
                         })
                     });
+                }
 
+                if (currentDpRatings[activeVersion.versionNumber] === undefined) {
                     await fetch(`${API_URL}/ratings`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
-                            [activeDP.name]: 0
+                            [activeDP.name]: {
+                                ...currentDpRatings, 
+                                [activeVersion.versionNumber]: 0 
+                            }
                         })
                     });
                 }
