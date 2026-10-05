@@ -165,6 +165,55 @@ export function DeploymentManager() {
                 const currentDpMetrics = existingMetrics[activeDP.name] || {};
                 const currentDpRatings = existingRatings[activeDP.name] || {};
 
+                let metricsToSave = generateEmptyMetrics();
+                let ratingToSave = 0;
+
+                if (activeDP.name === "Research and Development Domain Sustainability Data" && activeVersion.versionNumber === "2") {
+                    ratingToSave = 4.0;
+                    metricsToSave = {
+                        today: {
+                            availability: 99.9, completeness: 98,
+                            accessRequests: [
+                                { label: "00:00", value: 12 }, { label: "06:00", value: 45 },
+                                { label: "12:00", value: 85 }, { label: "18:00", value: 50 }
+                            ],
+                            consumptionMode: [
+                                { name: "Data Duplication", value: 15 }, { name: "API Access", value: 85 }
+                            ]
+                        },
+                        week: {
+                            availability: 99.9, completeness: 98,
+                            accessRequests: [
+                                { label: "Mon", value: 120 }, { label: "Tue", value: 150 }, { label: "Wed", value: 180 },
+                                { label: "Thu", value: 210 }, { label: "Fri", value: 190 }, { label: "Sat", value: 60 }, { label: "Sun", value: 40 }
+                            ],
+                            consumptionMode: [
+                                { name: "Data Duplication", value: 15 }, { name: "API Access", value: 85 }
+                            ]
+                        },
+                        month: {
+                            availability: 99.8, completeness: 97,
+                            accessRequests: [
+                                { label: "Week 1", value: 500 }, { label: "Week 2", value: 650 },
+                                { label: "Week 3", value: 720 }, { label: "Week 4", value: 800 }
+                            ],
+                            consumptionMode: [
+                                { name: "Data Duplication", value: 15 }, { name: "API Access", value: 85 }
+                            ]
+                        },
+                        year: {
+                            availability: 99.8, completeness: 97,
+                            accessRequests: [
+                                { label: "Q1", value: 0 }, { label: "Q2", value: 0 },
+                                { label: "Q3", value: 500 }, { label: "Q4", value: 2670 }
+                            ],
+                            consumptionMode: [
+                                { name: "Data Duplication", value: 15 }, { name: "API Access", value: 85 }
+                            ]
+                        }
+                    };
+                }
+
                 if (!currentDpMetrics[activeVersion.versionNumber]) {
                     await fetch(`${API_URL}/metrics`, {
                         method: "PATCH",
@@ -172,7 +221,7 @@ export function DeploymentManager() {
                         body: JSON.stringify({
                             [activeDP.name]: {
                                 ...currentDpMetrics, 
-                                [activeVersion.versionNumber]: generateEmptyMetrics() 
+                                [activeVersion.versionNumber]: metricsToSave 
                             }
                         })
                     });
@@ -185,7 +234,7 @@ export function DeploymentManager() {
                         body: JSON.stringify({
                             [activeDP.name]: {
                                 ...currentDpRatings, 
-                                [activeVersion.versionNumber]: 0 
+                                [activeVersion.versionNumber]: ratingToSave
                             }
                         })
                     });
