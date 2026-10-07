@@ -19,6 +19,7 @@ export function MetadataManager() {
 
     const [draftGlobal, setDraftGlobal] = useState<Omit<DataProduct, 'versions'> | null>(null);
     const [draftVersion, setDraftVersion] = useState<DataProductVersion['metadata'] | null>(null);
+    const [versionToCopy, setVersionToCopy] = useState<string>("");
 
     const [isLoading, setIsLoading] = useState(true);
 
@@ -81,6 +82,10 @@ export function MetadataManager() {
             if (selectedVersionNum !== activeVersion.versionNumber) {
                 setSelectedVersionNum(activeVersion.versionNumber);
             }
+
+            if (!versionToCopy || !activeDP.versions.find(v => v.versionNumber === versionToCopy)) {
+                setVersionToCopy(activeDP.versions[0].versionNumber);
+            }
         }
     }, [selectedDpId, selectedVersionNum, database]);
 
@@ -129,6 +134,17 @@ export function MetadataManager() {
             setSelectedVersionNum(newVersionNumber);
         } catch (error) {
             console.error("Failed to create new version:", error);
+        }
+    };
+
+    const handleCopyMetadata = () => {
+        const dp = database.find(dp => dp.id === selectedDpId);
+        if (!dp || !versionToCopy) return;
+
+        const sourceVersion = dp.versions.find(v => v.versionNumber === versionToCopy);
+        if (sourceVersion) {
+            setDraftVersion(JSON.parse(JSON.stringify(sourceVersion.metadata)));
+            showAlert(`Metadata copied from Version ${versionToCopy}! Don't forget to save.`, "info");
         }
     };
 
@@ -245,6 +261,29 @@ export function MetadataManager() {
                 <button onClick={handleCreateNewVersion} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
                     New Version
                 </button>
+
+                {activeDP && activeDP.versions.length > 0 && (
+                    <div className="flex items-center gap-3 ml-auto pl-4">
+                        <button
+                            onClick={handleCopyMetadata}
+                            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold py-1.5 px-4 rounded transition-colors"
+                        >
+                            Copy metadata
+                        </button>
+                        <span className="text-sm text-slate-400">from:</span>
+                        <select
+                            value={versionToCopy}
+                            onChange={(e) => setVersionToCopy(e.target.value)}
+                            className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-1.5 outline-none focus:border-blue-500 w-32"
+                        >
+                            {activeDP.versions
+                                .filter(v => v.deployment.requestStatus !== 'Discontinuated')
+                                .map(v => (
+                                    <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
+                                ))}
+                        </select>
+                    </div>
+                )}
             </div>
 
             {draftVersion ? (
