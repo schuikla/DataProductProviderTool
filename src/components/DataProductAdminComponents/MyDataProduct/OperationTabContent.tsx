@@ -171,6 +171,8 @@ export function MonitoringContent() {
     const myProductNames = publishedDPs.map(dp => dp.name);
 
     const FILTER_OPTIONS = myProductNames.concat(['All published Data Products']);
+    
+    const selectedDPDetails = dataProductInformation.find((dp) => dp.name === filter);
 
     const myMetricsData = Object.keys(metricsData)
         .filter(key => myProductNames.includes(key))
@@ -178,7 +180,7 @@ export function MonitoringContent() {
             obj[key] = metricsData[key];
             return obj;
         }, {} as MonitoringData);
-
+        
     const myRatingsData = Object.keys(ratingsData)
         .filter(key => myProductNames.includes(key))
         .reduce((obj, key) => {
@@ -196,27 +198,63 @@ export function MonitoringContent() {
 
     let versionOptions = ["All versions"];
     if (filter !== "All published Data Products" && myMetricsData[filter]) {
-        const availableVersions = Object.keys(myMetricsData[filter]);
-        versionOptions = versionOptions.concat(availableVersions);
+        const activeNonRetiredVersions = selectedDPDetails.versions
+            .filter((v: any) => v.deployment?.requestStatus !== "Discontinuated")
+            .map((v: any) => v.versionNumber);
+
+        const availableMetricsVersions = Object.keys(myMetricsData[filter])
+            .filter(verNum => activeNonRetiredVersions.includes(verNum));
+
+        versionOptions = versionOptions.concat(availableMetricsVersions);
     }
 
     let metricsToDisplay: Metric;
     let ratingToDisplay: number;
 
-    if (filter === "All published Data Products") {
-        const allMetricsFlat = Object.values(myMetricsData).flatMap(dpVersions => Object.values(dpVersions));
-        const allRatingsFlat = Object.values(myRatingsData).flatMap(dpVersions => Object.values(dpVersions));
+   if (filter === "All published Data Products") {
+        const allActiveMetricsFlat: DataProductMetrics[] = [];
+        const allActiveRatingsFlat: number[] = [];
 
-        metricsToDisplay = calculateAverageMetrics(allMetricsFlat, metricTimeFilter);
-        ratingToDisplay = calculateAverageRating(allRatingsFlat);
+        publishedDPs.forEach(dp => {
+            const dpName = dp.name;
+            const metricsObj = myMetricsData[dpName];
+            const ratingsObj = myRatingsData[dpName];
+
+            if (metricsObj) {
+                dp.versions.forEach((v: any) => {
+                    if (v.deployment?.requestStatus !== "Discontinuated" && metricsObj[v.versionNumber]) {
+                        allActiveMetricsFlat.push(metricsObj[v.versionNumber]);
+                        if (ratingsObj && ratingsObj[v.versionNumber] !== undefined) {
+                            allActiveRatingsFlat.push(ratingsObj[v.versionNumber]);
+                        }
+                    }
+                });
+            }
+        });
+
+        metricsToDisplay = calculateAverageMetrics(allActiveMetricsFlat, metricTimeFilter);
+        ratingToDisplay = calculateAverageRating(allActiveRatingsFlat);
 
     } else {
         const dpMetrics = myMetricsData[filter];
         const dpRatings = myRatingsData[filter];
 
-        if (versionFilter === "All versions") {
-            const versionsFlat = Object.values(dpMetrics);
-            const ratingsFlat = Object.values(dpRatings);
+        if (versionFilter === "All versions" && selectedDPDetails) {
+            const activeVersionsForThisDP = selectedDPDetails.versions
+                .filter((v: any) => v.deployment?.requestStatus !== "Discontinuated")
+                .map((v: any) => v.versionNumber);
+
+            const versionsFlat: DataProductMetrics[] = [];
+            const ratingsFlat: number[] = [];
+
+            activeVersionsForThisDP.forEach((verNum: string) => {
+                if (dpMetrics && dpMetrics[verNum]) {
+                    versionsFlat.push(dpMetrics[verNum]);
+                }
+                if (dpRatings && dpRatings[verNum] !== undefined) {
+                    ratingsFlat.push(dpRatings[verNum]);
+                }
+            });
 
             metricsToDisplay = calculateAverageMetrics(versionsFlat, metricTimeFilter);
             ratingToDisplay = calculateAverageRating(ratingsFlat);
@@ -231,8 +269,6 @@ export function MonitoringContent() {
         Object.values(myMetricsData).flatMap(dpVersions => Object.values(dpVersions)),
         metricTimeFilter
     );
-
-    const selectedDPDetails = dataProductInformation.find((dp) => dp.name === filter);
 
     return (
         <div className="w-full h-full flex flex-col">
