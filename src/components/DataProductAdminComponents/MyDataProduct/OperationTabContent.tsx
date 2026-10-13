@@ -171,7 +171,7 @@ export function MonitoringContent() {
     const myProductNames = publishedDPs.map(dp => dp.name);
 
     const FILTER_OPTIONS = myProductNames.concat(['All published Data Products']);
-    
+
     const selectedDPDetails = dataProductInformation.find((dp) => dp.name === filter);
 
     const myMetricsData = Object.keys(metricsData)
@@ -180,7 +180,7 @@ export function MonitoringContent() {
             obj[key] = metricsData[key];
             return obj;
         }, {} as MonitoringData);
-        
+
     const myRatingsData = Object.keys(ratingsData)
         .filter(key => myProductNames.includes(key))
         .reduce((obj, key) => {
@@ -211,7 +211,7 @@ export function MonitoringContent() {
     let metricsToDisplay: Metric;
     let ratingToDisplay: number;
 
-   if (filter === "All published Data Products") {
+    if (filter === "All published Data Products") {
         const allActiveMetricsFlat: DataProductMetrics[] = [];
         const allActiveRatingsFlat: number[] = [];
 
@@ -280,11 +280,19 @@ export function MonitoringContent() {
                 />
 
                 {filter !== "All published Data Products" && (
-                    <DropDownFilter
-                        options={versionOptions}
-                        value={versionFilter}
-                        onChange={setVersionFilter}
-                    />
+                    <div className="mb-6 w-48">
+                        <select
+                            value={versionFilter}
+                            onChange={(e) => setVersionFilter(e.target.value)}
+                            className="w-full bg-slate-950 border border-slate-600 text-slate-200 text-sm rounded px-3 py-2 focus:outline-none focus:border-blue-500"
+                        >
+                            {versionOptions.map((option) => (
+                                <option key={option} value={option}>
+                                    {option === "All versions" ? option : `Version ${option}`}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
                 )}
             </div>
 
