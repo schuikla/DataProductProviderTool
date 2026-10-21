@@ -160,13 +160,13 @@ export function ComponentsManager() {
         }
     };
 
-    if (isLoading) return <div className="p-8 text-slate-400">Loading initial state...</div>;
+    if (isLoading) return <div className="p-8 text-slate-500">Loading initial state...</div>;
 
     const activeDP = database.find(dp => dp.id === selectedDpId);
 
     return (
         <div className="flex-1 overflow-y-auto">
-            <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
+            <div className="flex items-start gap-8 mb-8 border-b border-slate-200 pb-6">
                 <div className="flex flex-col gap-4">
                     <Banner>
                         This section describes the steps you go through when implementing the components for your data product. Use the dropdowns below to select an existing Data Product and version, or create new ones to get started. A new version is going to require a new approval before deployment is allowed. Save your progress using the button at the bottom.
@@ -175,7 +175,7 @@ export function ComponentsManager() {
                         <select
                             value={selectedDpId}
                             onChange={(e) => setSelectedDpId(e.target.value)}
-                            className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                         >
                             {database
                                 .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
@@ -183,7 +183,7 @@ export function ComponentsManager() {
                                     <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>
                                 ))}
                         </select>
-                        <button onClick={handleCreateNewDP} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
+                        <button onClick={handleCreateNewDP} className="bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold py-2 px-4 rounded-lg transition-colors shadow-sm">
                             New Data Product
                         </button>
                     </div>
@@ -192,7 +192,7 @@ export function ComponentsManager() {
                         <select
                             value={selectedVersionNum}
                             onChange={(e) => setSelectedVersionNum(e.target.value)}
-                            className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                         >
                             {activeDP?.versions
                                 .filter(v => v.deployment.requestStatus !== 'Discontinuated')
@@ -200,7 +200,7 @@ export function ComponentsManager() {
                                     <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
                                 ))}
                         </select>
-                        <button onClick={handleCreateNewVersion} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
+                        <button onClick={handleCreateNewVersion} className="bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold py-2 px-4 rounded-lg transition-colors shadow-sm">
                             New Version
                         </button>
                     </div>
@@ -215,7 +215,7 @@ export function ComponentsManager() {
                     currentUsername={user!.username}
                 />
             ) : (
-                <div className="text-slate-400">Loading components data...</div>
+                <div className="text-slate-500">Loading components data...</div>
             )}
         </div>
     );

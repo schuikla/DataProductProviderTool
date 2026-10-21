@@ -26,21 +26,21 @@ export function AlertProvider({ children }: { children: ReactNode }) {
             
             {alert && (
                 <div className="fixed top-6 right-6 z-[100] animate-in slide-in-from-top-5 fade-in duration-300">
-                    <div className={`flex items-center gap-3 px-5 py-3 rounded-md shadow-xl border min-w-[250px] ${
-                        alert.type === 'success' ? 'bg-emerald-950 border-emerald-800 text-emerald-200' :
-                        alert.type === 'error' ? 'bg-rose-950 border-rose-800 text-rose-200' :
-                        'bg-slate-800 border-slate-700 text-slate-200'
+                    <div className={`flex items-center gap-3 px-5 py-3 rounded-2xl shadow-xl border min-w-[250px] font-medium text-sm ${
+                        alert.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
+                        alert.type === 'error' ? 'bg-rose-50 border-rose-200 text-rose-800' :
+                        'bg-purple-50 border-purple-200 text-purple-900'
                     }`}>
                         
-                        {alert.type === 'success' && <span className="text-emerald-500">✓</span>}
-                        {alert.type === 'error' && <span className="text-rose-500">⚠</span>}
-                        {alert.type === 'info' && <span className="text-blue-500">ℹ</span>}
+                        {alert.type === 'success' && <span className="text-emerald-600 font-bold">✓</span>}
+                        {alert.type === 'error' && <span className="text-rose-600 font-bold">⚠</span>}
+                        {alert.type === 'info' && <span className="text-purple-700 font-bold">ℹ</span>}
                         
-                        <span className="flex-1 text-sm font-medium">{alert.message}</span>
+                        <span className="flex-1">{alert.message}</span>
                         
                         <button 
                             onClick={() => setAlert(null)} 
-                            className="ml-4 opacity-50 hover:opacity-100 transition-opacity text-current"
+                            className="ml-4 opacity-60 hover:opacity-100 transition-opacity text-current font-bold"
                         >
                             ✕
                         </button>

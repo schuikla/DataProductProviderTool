@@ -12,7 +12,7 @@ export default function App() {
     <AlertProvider>
       <BrowserRouter>
         <AuthProvider>
-          <div className="min-h-screen flex flex-col bg-slate-950 font-sans">
+          <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-slate-900">
             <Header />
 
             <main className="flex-1 flex flex-col">
@@ -40,10 +40,10 @@ export function ProtectedRoute() {
 
   if (isLoading) {
     return (
-      <main className="flex-1 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3 text-slate-400">
-          <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-          <span className="text-lg font-medium">Loading...</span>
+      <main className="flex-1 flex items-center justify-center bg-slate-50">
+        <div className="flex flex-col items-center gap-3 text-slate-500">
+          <div className="w-8 h-8 border-4 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+          <span className="text-lg font-semibold">Loading...</span>
         </div>
       </main>
     );

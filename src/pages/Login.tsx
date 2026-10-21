@@ -27,23 +27,23 @@ export function Login() {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center p-4">
-      <div className="relative w-full max-w-md p-8 bg-slate-900 border border-slate-700 rounded-xl shadow-xl">
+    <div className="flex-1 flex items-center justify-center p-4 bg-slate-50">
+      <div className="relative w-full max-w-md p-8 bg-white border border-slate-200 rounded-2xl shadow-xl">
 
-        <div className="absolute -top-3 left-6 bg-blue-600 text-white px-3 py-1 text-xs font-bold rounded shadow-sm">
+        <div className="absolute -top-3 left-6 bg-purple-700 text-white px-3.5 py-1 text-xs font-bold rounded-lg shadow-sm">
           LOGIN
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-6">
 
           {error && (
-            <div className="p-3 bg-red-500/10 border border-red-500/50 text-red-400 text-sm rounded-lg">
+            <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl font-medium">
               {error}
             </div>
           )}
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="username-input" className="text-sm font-semibold text-slate-300">
+            <label htmlFor="username-input" className="text-sm font-bold text-slate-700">
               USERNAME:
             </label>
             <input
@@ -53,12 +53,12 @@ export function Login() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="username"
-              className="px-4 py-2 text-slate-100 bg-slate-800 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-4 py-2.5 text-slate-800 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-purple-600 focus:border-purple-600 shadow-sm transition-all"
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="password-input" className="text-sm font-semibold text-slate-300">
+            <label htmlFor="password-input" className="text-sm font-bold text-slate-700">
               PASSWORD:
             </label>
             <input
@@ -68,14 +68,14 @@ export function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="********"
-              className="px-4 py-2 text-slate-100 bg-slate-800 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-4 py-2.5 text-slate-800 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-purple-600 focus:border-purple-600 shadow-sm transition-all"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="self-center mt-2 px-8 py-2.5 font-bold text-white bg-blue-600 rounded-full hover:bg-blue-500 transition-colors"
+            className="self-center mt-2 px-8 py-2.5 font-bold text-white bg-purple-700 rounded-xl hover:bg-purple-800 transition-colors shadow-sm disabled:opacity-50"
           >
             LOGIN
           </button>

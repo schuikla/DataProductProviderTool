@@ -68,9 +68,9 @@ export function DataProductAdminTool() {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveMainTab(tab.id)}
-                                className={`px-6 py-2.5 text-sm font-medium rounded-t-lg transition-colors border ${isActive
-                                    ? 'bg-purple-700 border-purple-700 text-white shadow-sm'
-                                    : 'bg-white border-slate-200 text-slate-600 hover:text-purple-700 hover:bg-purple-50'
+                                className={`px-6 py-2.5 text-sm font-semibold rounded-t-xl transition-all border border-b-0 ${isActive
+                                    ? 'bg-white border-slate-200 text-purple-700 shadow-sm border-t-2 border-t-purple-600' 
+                                    : 'bg-slate-100/60 border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-white'
                                     }`}
                             >
                                 {tab.label}
@@ -80,11 +80,10 @@ export function DataProductAdminTool() {
                 </div>
 
                 {/* Main Container */}
-                <div className="border-t-4 border-t-purple-700 border border-slate-200 bg-white rounded-b-lg rounded-tr-lg min-h-[600px] flex shadow-lg">
+                <div className="border border-slate-200 bg-white rounded-r-2xl rounded-bl-2xl min-h-[600px] flex shadow-sm">
                     <SideTabMenuContainer SideTabs={activeSubTabs} />
                 </div>
             </div>
         </div>
     );
 }
-

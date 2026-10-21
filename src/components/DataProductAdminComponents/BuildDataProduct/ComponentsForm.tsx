@@ -27,30 +27,30 @@ const FileUploadBlock = ({
 
     return (
         <div className="flex flex-col gap-2 mb-8">
-            <h3 className="text-lg font-bold text-slate-100">{title}</h3>
-            <p className="text-sm text-slate-400">{description}</p>
+            <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+            <p className="text-sm text-slate-600">{description}</p>
 
-            <span className="text-xs font-semibold text-slate-300 uppercase mt-2">Upload relevant artifacts:</span>
+            <span className="text-xs font-bold text-slate-700 uppercase mt-2">Upload relevant artifacts:</span>
 
-            <label className="w-full max-w-md border border-slate-700 bg-slate-950 hover:border-blue-500 rounded-md p-6 flex flex-col items-center justify-center cursor-pointer transition-colors border-dashed">
+            <label className="w-full max-w-md border border-slate-300 bg-white hover:border-purple-600 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors border-dashed shadow-sm">
                 <input
                     type="file"
                     multiple
                     className="hidden"
                     onChange={handleAddFiles}
                 />
-                <span className="text-slate-400 font-medium">Click to select files...</span>
-                <span className="text-xs text-slate-600 mt-1">You can select multiple files</span>
+                <span className="text-slate-700 font-semibold">Click to select files...</span>
+                <span className="text-xs text-slate-400 mt-1">You can select multiple files</span>
             </label>
 
             {fileNames.length > 0 && (
                 <div className="w-full max-w-md mt-3 flex flex-col gap-2">
                     {fileNames.map(name => (
-                        <div key={name} className="flex justify-between items-center bg-slate-900 border border-slate-700 px-3 py-2 rounded text-sm">
-                            <span className="text-blue-400 font-medium truncate pr-4">📄 {name}</span>
+                        <div key={name} className="flex justify-between items-center bg-white border border-slate-200 px-3.5 py-2 rounded-xl text-sm shadow-sm">
+                            <span className="text-purple-700 font-semibold truncate pr-4">📄 {name}</span>
                             <button
                                 onClick={() => handleRemoveFile(name)}
-                                className="text-slate-400 hover:text-rose-500 transition-colors"
+                                className="text-slate-400 hover:text-rose-600 transition-colors font-bold"
                             >
                                 x
                             </button>
@@ -77,9 +77,9 @@ export function ComponentsForm({ data, onChange, onSave, currentUsername }: Comp
     return (
         <div className="flex flex-col max-w-4xl pt-4">
 
-            <div className="mb-8 border-b border-slate-800 pb-8">
-                <h3 className="text-lg font-bold text-slate-100 mb-2">Request Data Usage</h3>
-                <p className="text-sm text-slate-400">In order to start implementing your data product, you first need to ensure you have access to the data sources you need. These can be operational systems as well as other data products. You can send access requests to registered data products in the data shop.</p>
+            <div className="mb-8 border-b border-slate-200 pb-8">
+                <h3 className="text-lg font-bold text-slate-900 mb-2">Request Data Usage</h3>
+                <p className="text-sm text-slate-600">In order to start implementing your data product, you first need to ensure you have access to the data sources you need. These can be operational systems as well as other data products. You can send access requests to registered data products in the data shop.</p>
             </div>
 
             <FileUploadBlock
@@ -96,9 +96,9 @@ export function ComponentsForm({ data, onChange, onSave, currentUsername }: Comp
                 onChange={(names) => handleChange('accessModesFile', names)}
             />
 
-            <div className="flex flex-col gap-2 mb-8 border-t border-slate-800 pt-8">
-                <h3 className="text-lg font-bold text-slate-100">Verify regulatory compliance</h3>
-                <p className="text-sm text-slate-400 mb-4">
+            <div className="flex flex-col gap-2 mb-8 border-t border-slate-200 pt-8">
+                <h3 className="text-lg font-bold text-slate-900">Verify regulatory compliance</h3>
+                <p className="text-sm text-slate-600 mb-4">
                     In order to ensure regulatory compliance, it is mandatory that all policies applicable to the data used in your data product are verified by a member of your team. Once you have verified compliance, tick the checkbox below. Other members of your team can see that you have verified policy compliance, and only you can revoke this verification if you have not yet requested publication approval.
                 </p>
 
@@ -114,10 +114,10 @@ export function ComponentsForm({ data, onChange, onSave, currentUsername }: Comp
                             disabled={isComplianceDisabled}
                             checked={isComplianceChecked}
                             onChange={(e) => handleChange('complianceCheckedBy', e.target.checked ? currentUsername : null)}
-                            className={`peer appearance-none w-5 h-5 border-2 rounded transition-all ${
+                            className={`peer appearance-none w-5 h-5 border-2 rounded-md transition-all ${
                                 isComplianceDisabled
-                                ? "border-slate-800/50 bg-slate-900/40 cursor-not-allowed checked:bg-blue-900/30 checked:border-blue-900/50"
-                                : "border-slate-600 bg-slate-900 cursor-pointer checked:bg-blue-600 checked:border-blue-600"
+                                ? "border-slate-300 bg-slate-100 cursor-not-allowed checked:bg-purple-300 checked:border-purple-300"
+                                : "border-slate-400 bg-white cursor-pointer checked:bg-purple-700 checked:border-purple-700 shadow-sm"
                                 }`}
                         />
                         <svg
@@ -131,9 +131,9 @@ export function ComponentsForm({ data, onChange, onSave, currentUsername }: Comp
                     </div>
 
                     <span
-                        className={`text-sm transition-colors ${isComplianceDisabled
-                            ? "text-slate-500 italic select-none"
-                            : "text-slate-300 group-hover:text-slate-100"
+                        className={`text-sm font-medium transition-colors ${isComplianceDisabled
+                            ? "text-slate-400 italic select-none"
+                            : "text-slate-700 group-hover:text-slate-900"
                             }`}
                     >
                         I <strong>({isComplianceChecked ? data.complianceCheckedBy : currentUsername})</strong> assure that I have verified compliance of my data product with all regulatory guidelines.
@@ -142,7 +142,7 @@ export function ComponentsForm({ data, onChange, onSave, currentUsername }: Comp
             </div>
 
             <div className="pt-4">
-                <button onClick={onSave} className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-8 rounded transition-colors">
+                <button onClick={onSave} className="bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-8 rounded-lg transition-colors shadow-sm">
                     Save Components
                 </button>
             </div>

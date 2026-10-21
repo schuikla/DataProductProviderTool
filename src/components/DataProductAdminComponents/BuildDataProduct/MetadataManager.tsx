@@ -203,7 +203,7 @@ export function MetadataManager() {
         }
     };
 
-    if (isLoading) return <div className="p-8 text-slate-400">Loading metadata...</div>;
+    if (isLoading) return <div className="p-8 text-slate-500">Loading metadata...</div>;
 
     const activeDP = database.find(dp => dp.id === selectedDpId);
 
@@ -211,8 +211,8 @@ export function MetadataManager() {
         <div className="flex-1 overflow-y-auto">
 
             <Banner>In this section, you assemble all the metadata needed for the data shop entry and data contract of your data product. Save your progress using the buttons at the bottom of each section.</Banner>
-            <div className="bg-slate-800/30 rounded-lg p-5 border border-slate-700/50 mb-3">
-                <p className="text-slate-300 text-sm">
+            <div className="bg-white rounded-2xl p-6 border border-slate-200 mb-6 shadow-sm">
+                <p className="text-slate-700 text-sm font-medium">
                     Scroll down to the Version Metadata section to manage details that apply only to a specific release. You can select an existing version from the dropdown or create a new one. Please note: if your Data Product is already published, saving any changes—whether to the Global Details or a specific version—will require you to submit an update approval request in the Deployment tab before the changes go live in the Data Shop.
                     Start by selecting an existing Data Product from the top dropdown, or click 'New Data Product' to create a blank one. In the Global Data Product Details section, you define the core identity of your product, including its name, domain, and team members.
                 </p>
@@ -221,7 +221,7 @@ export function MetadataManager() {
                 <select
                     value={selectedDpId}
                     onChange={(e) => setSelectedDpId(e.target.value)}
-                    className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                    className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                 >
                     {database
                         .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
@@ -229,7 +229,7 @@ export function MetadataManager() {
                             <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>
                         ))}
                 </select>
-                <button onClick={handleCreateNewDP} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
+                <button onClick={handleCreateNewDP} className="bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold py-2 px-4 rounded-lg shadow-sm transition-colors">
                     New Data Product
                 </button>
             </div>
@@ -244,13 +244,13 @@ export function MetadataManager() {
                 </div>
             )}
 
-            <hr className="border-slate-800 mb-8" />
+            <hr className="border-slate-200 mb-8" />
 
-            <div className="flex items-center gap-4 mb-8">
+            <div className="flex items-center gap-4 mb-8 flex-wrap">
                 <select
                     value={selectedVersionNum}
                     onChange={(e) => setSelectedVersionNum(e.target.value)}
-                    className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                    className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                 >
                     {activeDP?.versions
                         .filter(v => v.deployment.requestStatus !== 'Discontinuated')
@@ -258,7 +258,7 @@ export function MetadataManager() {
                             <option key={v.versionNumber} value={v.versionNumber}>Version {v.versionNumber}</option>
                         ))}
                 </select>
-                <button onClick={handleCreateNewVersion} className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-4 rounded transition-colors">
+                <button onClick={handleCreateNewVersion} className="bg-purple-700 hover:bg-purple-800 text-white text-sm font-semibold py-2 px-4 rounded-lg shadow-sm transition-colors">
                     New Version
                 </button>
 
@@ -266,15 +266,15 @@ export function MetadataManager() {
                     <div className="flex items-center gap-3 ml-auto pl-4">
                         <button
                             onClick={handleCopyMetadata}
-                            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold py-1.5 px-4 rounded transition-colors"
+                            className="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold py-2 px-4 rounded-lg transition-colors shadow-sm"
                         >
                             Copy metadata
                         </button>
-                        <span className="text-sm text-slate-400">from:</span>
+                        <span className="text-sm font-medium text-slate-600">from:</span>
                         <select
                             value={versionToCopy}
                             onChange={(e) => setVersionToCopy(e.target.value)}
-                            className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-1.5 outline-none focus:border-blue-500 w-32"
+                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-32 transition-all"
                         >
                             {activeDP.versions
                                 .filter(v => v.deployment.requestStatus !== 'Discontinuated')
@@ -295,7 +295,7 @@ export function MetadataManager() {
                     />
                 </div>
             ) : (
-                <div className="text-slate-400">Loading version metadata...</div>
+                <div className="text-slate-500">Loading version metadata...</div>
             )}
         </div>
     );

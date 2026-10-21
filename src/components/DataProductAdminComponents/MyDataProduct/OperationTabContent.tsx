@@ -29,13 +29,13 @@ export function OperationTabContent() {
 
                 <div className="grid md:grid-cols-2 gap-4">
                     {/* Access Requests */}
-                    <div className="bg-purple-50/60 border border-purple-200/80 p-5 rounded-xl flex gap-4 shadow-sm hover:shadow-md transition-all">
-                        <div className="mt-1 flex-shrink-0 bg-purple-600 text-white p-2.5 rounded-lg shadow-sm h-fit">
+                    <div className="bg-indigo-50/60 border border-indigo-200/80 p-5 rounded-xl flex gap-4 shadow-sm hover:shadow-md transition-all">
+                        <div className="mt-1 flex-shrink-0 bg-indigo-600 text-white p-2.5 rounded-lg shadow-sm h-fit">
                             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>
                         </div>
                         <div>
-                            <h4 className="font-bold text-purple-950 mb-1.5">Access Requests</h4>
-                            <p className="text-sm text-purple-900/80 leading-relaxed">
+                            <h4 className="font-bold text-indigo-950 mb-1.5">Access Requests</h4>
+                            <p className="text-sm text-indigo-900/80 leading-relaxed">
                                 Data mesh users will ask for access to your data product. You need to consider the request, and depending on the person asking and their use case, you accept or reject it. Access requests should be accepted in accordance with regulations and policies. You might have to reject an access request, but you will be able to grant access if you take additional action.
                             </p>
                         </div>

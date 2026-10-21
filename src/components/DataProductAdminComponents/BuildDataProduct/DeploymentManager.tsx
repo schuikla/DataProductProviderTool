@@ -272,13 +272,14 @@ export function DeploymentManager() {
         });
     };
 
-    if (isLoading || database.length === 0 || !activeVersion || !activeDP) return <div className="p-8 text-slate-400">Loading...</div>;
+    if (isLoading || database.length === 0 || !activeVersion || !activeDP) return <div className="p-8 text-slate-500">Loading...</div>;
 
-    const m = activeVersion.metadata;
-    const i = activeVersion.implementation;
-    const status = activeVersion.deployment.requestStatus;
-    const isPublished = activeVersion.deployment.isPublished;
-    const hasUnpublishedChanges = activeVersion.deployment.hasUnpublishedChanges;
+    const activeVersionData = activeVersion;
+    const m = activeVersionData.metadata;
+    const i = activeVersionData.implementation;
+    const status = activeVersionData.deployment.requestStatus;
+    const isPublished = activeVersionData.deployment.isPublished;
+    const hasUnpublishedChanges = activeVersionData.deployment.hasUnpublishedChanges;
 
     const isGlobalMetadataFilled = !!(activeDP.name && activeDP.owner && activeDP.domain && activeDP.description && activeDP.id);
     const isVersionMetadataFilled = !!(m.source && m.endpoints && m.regulations && m.versionDescription);
@@ -296,12 +297,12 @@ export function DeploymentManager() {
             <Banner>
                 In this section, you will finalise your data product by requesting permission to publish it from the Data Product Owner. Once you have received permission, you can initiate publication or update. Select an existing DP and the version you want to publish or update.
             </Banner>
-            <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
+            <div className="flex items-start gap-8 mb-8 border-b border-slate-200 pb-6">
                 <div className="flex flex-col gap-4">
                     <select
                         value={selectedDpId}
                         onChange={(e) => setSelectedDpId(e.target.value)}
-                        className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                        className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                     >
                         {database
                             .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
@@ -310,7 +311,7 @@ export function DeploymentManager() {
                     <select
                         value={selectedVersionNum}
                         onChange={(e) => setSelectedVersionNum(e.target.value)}
-                        className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                        className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                     >
                         {activeDP?.versions
                             .filter(v => v.deployment.requestStatus !== 'Discontinuated')
@@ -323,15 +324,15 @@ export function DeploymentManager() {
 
                 {!isPublished ? (
                     <div className="mb-12">
-                        <h3 className="text-2xl font-bold text-slate-100 mb-2">Publish Data Product</h3>
-                        <p className="text-sm text-slate-400 mb-6">Use the button below to create a publication request that will be addressed to the owner of the data product. Once they approve your request, the request status will switch to “Approved”. Once this happens, you can initiate the publication process. You can only create the request if all mandatory fields in the implementation phase are filled in.</p>
-                        <p className="text-sm text-slate-400 mb-6">Before you publish your data product to the data shop, ensure that all information is correct. Once you have received publication approval, use the button below to publish your data product.</p>
+                        <h3 className="text-2xl font-bold text-slate-900 mb-2">Publish Data Product</h3>
+                        <p className="text-sm text-slate-600 mb-6">Use the button below to create a publication request that will be addressed to the owner of the data product. Once they approve your request, the request status will switch to “Approved”. Once this happens, you can initiate the publication process. You can only create the request if all mandatory fields in the implementation phase are filled in.</p>
+                        <p className="text-sm text-slate-600 mb-6">Before you publish your data product to the data shop, ensure that all information is correct. Once you have received publication approval, use the button below to publish your data product.</p>
 
                         <div className="flex gap-4 items-center mb-4">
                             <button
                                 onClick={() => setIsModalOpen(true)}
                                 disabled={!canCreateRequest}
-                                className="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-slate-700"
+                                className="bg-white hover:bg-slate-50 text-slate-800 font-bold py-2.5 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 shadow-sm"
                             >
                                 Create Request
                             </button>
@@ -339,30 +340,30 @@ export function DeploymentManager() {
                             <button
                                 onClick={handlePublish}
                                 disabled={!canPublish}
-                                className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                             >
                                 Publish Data Product
                             </button>
                         </div>
 
                         {!isMetadataFilled || !isImplementationFilled ? (
-                            <p className="text-xs text-rose-400 font-medium mb-4">
+                            <p className="text-xs text-rose-600 font-bold mb-4">
                                 Please fill out all required fields in Components and Metadata to unlock.
                             </p>
                         ) : null}
 
-                        <p className="text-sm text-slate-300 font-medium mt-2 flex items-center gap-2">
+                        <p className="text-sm text-slate-800 font-semibold mt-2 flex items-center gap-2">
                             Request Status: <StatusBadge status={status} />
                         </p>
                     </div>
                 ) : (
                     <div className="mb-12">
-                        <h3 className="text-2xl font-bold text-slate-100 mb-2">Update Data Shop Entry</h3>
-                        <p className="text-sm text-slate-400 mb-6">Use the button below to create an update request that will be addressed to the owner of the data product. Once they approve your request, the request status will switch to “Approved”. Once this happens, you can initiate the update process. You can only create the request if all mandatory fields in the implementation phase are filled in.</p>
-                        <p className="text-sm text-slate-400 mb-6">Before you update your data product in the data shop, ensure that all information is correct. Once you have received update approval, use the button below to update your data product.</p>
+                        <h3 className="text-2xl font-bold text-slate-900 mb-2">Update Data Shop Entry</h3>
+                        <p className="text-sm text-slate-600 mb-6">Use the button below to create an update request that will be addressed to the owner of the data product. Once they approve your request, the request status will switch to “Approved”. Once this happens, you can initiate the update process. You can only create the request if all mandatory fields in the implementation phase are filled in.</p>
+                        <p className="text-sm text-slate-600 mb-6">Before you update your data product in the data shop, ensure that all information is correct. Once you have received update approval, use the button below to update your data product.</p>
 
                         {!hasUnpublishedChanges ? (
-                            <div className="bg-emerald-900/20 border border-emerald-800/50 p-4 rounded-md text-emerald-400 text-sm">
+                            <div className="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-emerald-800 text-sm font-medium shadow-sm">
                                 This version is currently published and up-to-date in the Data Shop. No unpublished changes detected.
                             </div>
                         ) : (
@@ -371,7 +372,7 @@ export function DeploymentManager() {
                                     <button
                                         onClick={() => setIsModalOpen(true)}
                                         disabled={!canCreateRequest}
-                                        className="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-slate-700"
+                                        className="bg-white hover:bg-slate-50 text-slate-800 font-bold py-2.5 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed border border-slate-300 shadow-sm"
                                     >
                                         Create Update Request
                                     </button>
@@ -379,13 +380,13 @@ export function DeploymentManager() {
                                     <button
                                         onClick={handleUpdateEntry}
                                         disabled={!canUpdate}
-                                        className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                                     >
                                         Update Entry
                                     </button>
                                 </div>
 
-                                <p className="text-sm text-slate-300 font-medium mt-2 flex items-center gap-2">
+                                <p className="text-sm text-slate-800 font-semibold mt-2 flex items-center gap-2">
                                     Request Status: <StatusBadge status={status} />
                                 </p>
                             </>

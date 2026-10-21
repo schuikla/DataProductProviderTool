@@ -18,17 +18,17 @@ export function PublicationRequestModal({ dpName, dpOwner, initialMessage, reque
     const handleModalClick = (e: React.MouseEvent) => e.stopPropagation();
 
     return (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4" onClick={onClose}>
-            <div className="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-lg shadow-xl flex flex-col" onClick={handleModalClick}>
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
+            <div className="bg-white border border-slate-200 w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col" onClick={handleModalClick}>
                 
-                <div className="flex justify-between items-start p-6 border-b border-slate-800">
-                    <div className="text-slate-300 text-sm space-y-1">
-                        <p><span className="font-semibold text-slate-100">Subject:</span> {requestType} for {dpName || "Unnamed DP"}</p>
-                        <p><span className="font-semibold text-slate-100">Type:</span> {requestType}</p>
-                        <p><span className="font-semibold text-slate-100">Receiver:</span> {dpOwner || "Not assigned"}</p>
-                        <p><span className="font-semibold text-slate-100">Date:</span> {formattedDate}</p>
+                <div className="flex justify-between items-start p-6 border-b border-slate-100">
+                    <div className="text-slate-600 text-sm space-y-1">
+                        <p><span className="font-bold text-slate-800">Subject:</span> {requestType} for {dpName || "Unnamed DP"}</p>
+                        <p><span className="font-bold text-slate-800">Type:</span> {requestType}</p>
+                        <p><span className="font-bold text-slate-800">Receiver:</span> {dpOwner || "Not assigned"}</p>
+                        <p><span className="font-bold text-slate-800">Date:</span> {formattedDate}</p>
                     </div>
-                    <button onClick={onClose} className="text-slate-400 hover:text-white transition-colors">✕</button>
+                    <button onClick={onClose} className="text-slate-400 hover:text-slate-700 transition-colors text-lg font-bold">✕</button>
                 </div>
 
                 <div className="p-6 flex flex-col gap-4">
@@ -36,20 +36,20 @@ export function PublicationRequestModal({ dpName, dpOwner, initialMessage, reque
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Message Text..."
-                        className="w-full border border-slate-700 bg-slate-950 rounded-md p-4 min-h-[160px] text-slate-300 text-sm resize-none focus:outline-none focus:border-blue-500 transition-colors"
+                        className="w-full border border-slate-300 bg-white rounded-xl p-4 min-h-[160px] text-slate-800 text-sm resize-none focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all shadow-sm"
                     />
                 </div>
 
-                <div className="flex justify-start gap-3 p-6 border-t border-slate-800 bg-slate-900/50 rounded-b-lg">
+                <div className="flex justify-start gap-3 p-6 border-t border-slate-100 bg-slate-50/50 rounded-b-2xl">
                     <button
-                        className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-purple-700 hover:bg-purple-800 text-white px-6 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                         disabled={!message.trim()}
                         onClick={() => onSave(message, false)}
                     >
                         Send
                     </button>
                     <button
-                        className="bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-500/10 px-6 py-2 rounded text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-transparent border border-purple-600 text-purple-700 hover:bg-purple-50 px-6 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                         onClick={() => onSave(message, true)}
                     >
                         Save
