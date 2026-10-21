@@ -43,8 +43,6 @@ export function ReceivedRequests() {
                 const updatedVersions = targetDP.versions.map((v: any) => {
                     const isTargetVersion = targetVersionNumber ? v.versionNumber === targetVersionNumber : true;
                     
-                    console.log(`Request subject: ${request.status}`);
-                    console.log(`Checking version ${v.versionNumber} against target version ${targetVersionNumber}: ${isTargetVersion}`);
                     if (isTargetVersion && v.deployment.requestStatus === "Pending") {
                         return {
                             ...v,
@@ -86,8 +84,6 @@ export function ReceivedRequests() {
                 setRequests((prev) => prev.map((req) => req.id === savedReq.id ? savedReq : req));
                 setSelectedRequest(null);
 
-                console.log(`Request ${savedReq.id} updated with status: ${savedReq.status}`);
-
                 if (savedReq.status === "Accepted" || savedReq.status === "Rejected") {
                     await syncDataProductStatus(savedReq);
                 }
@@ -101,7 +97,7 @@ export function ReceivedRequests() {
     const filteredRequests = requests.filter((req) => filter === 'All' || req.dp === filter);
 
     if (isLoading) {
-        return <div className="text-slate-400 p-4">Loading requests...</div>;
+        return <div className="text-slate-500 p-4">Loading requests...</div>;
     }
 
     return (

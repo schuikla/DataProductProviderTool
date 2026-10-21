@@ -1,8 +1,8 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend } from "recharts";
 import { InfoIcon } from "./InfoIcon";
 
-const SLATE_800 = '#1e293b';
-const COLORS = ['#10b981', '#fbbf24', '#f43f5e', SLATE_800];
+const SLATE_200 = '#e2e8f0';
+const COLORS = ['#059669', '#d97706', '#e11d48', SLATE_200];
 
 const CustomLegend = (props: any) => {
     const { payload } = props;
@@ -16,11 +16,11 @@ const CustomLegend = (props: any) => {
                             className="w-2 h-2 rounded-full block"
                             style={{ backgroundColor: entry.color }}
                         />
-                        <span className="text-slate-400 truncate max-w-[80px]" title={entry.value}>
+                        <span className="text-slate-600 truncate max-w-[80px]" title={entry.value}>
                             {entry.value}
                         </span>
                     </div>
-                    <span className="font-bold text-slate-200">
+                    <span className="font-bold text-slate-800">
                         {Math.trunc(entry.payload.value)}%
                     </span>
                 </li>
@@ -31,8 +31,8 @@ const CustomLegend = (props: any) => {
 
 export function MetricPieChart({ data, title, infoText }: { data: { name: string, value: number }[], title: string, infoText?: string }) {
     return (
-        <div className="bg-slate-900 border border-slate-800 rounded p-4 flex flex-col relative shadow-sm h-40 justify-between">
-            <span className="text-slate-400 text-xs font-medium uppercase tracking-wider text-center mb-1">
+        <div className="bg-white border border-slate-200/90 rounded-xl p-4 flex flex-col relative shadow-sm h-40 justify-between hover:shadow-md transition-shadow">
+            <span className="text-slate-600 text-xs font-bold uppercase tracking-wider text-center mb-1">
                 {title}
             </span>
 
@@ -64,10 +64,10 @@ export function MetricPieChart({ data, title, infoText }: { data: { name: string
                     </PieChart>
                 </ResponsiveContainer>
             </div>
-            <div className="absolute bottom-2 right-2 group cursor-help">
+            <div className="absolute top-3 right-3 group cursor-help">
                 <InfoIcon />
                 {infoText && (
-                    <div className="absolute bottom-full right-0 mb-2 w-48 p-2 bg-slate-800 text-slate-100 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 text-center pointer-events-none">
+                    <div className="absolute bottom-full right-0 mb-2 w-48 p-2.5 bg-slate-900 text-white text-xs rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 text-center pointer-events-none">
                         {infoText}
                     </div>
                 )}

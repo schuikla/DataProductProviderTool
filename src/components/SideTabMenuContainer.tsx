@@ -28,13 +28,13 @@ export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; })
     const getButtonClass = (isActive: boolean) =>
         `w-full text-left px-4 py-2 text-sm rounded transition-colors border ${
             isActive
-                ? "bg-blue-500 border-blue-500 text-white font-semibold"
-                : "bg-transparent border-slate-600 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                ? "bg-purple-600 border-purple-600 text-white font-semibold"
+                : "bg-white border-slate-200 text-slate-600 hover:bg-purple-50 hover:text-purple-700"
         }`;
 
     return (
         <>
-            <div className="w-56 border-r-4 border-blue-500 p-4 flex flex-col gap-2">
+            <div className="w-56 border-r border-slate-200 p-4 flex flex-col gap-2">
                 {SideTabs.map((mainTab) => {
                     const isMainActive = activeMainTabId === mainTab.id && activeSubTabId === null;
 
@@ -42,7 +42,7 @@ export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; })
                         <div key={mainTab.id}>
                             <button
                                 onClick={() => handleMainTabClick(mainTab.id)}
-                                className={getButtonClass(isMainActive)}
+                                className={`${getButtonClass(isMainActive)} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2`}
                             >
                                 {mainTab.label}
                             </button>
@@ -56,7 +56,7 @@ export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; })
                                             <button
                                                 key={subTab.id}
                                                 onClick={() => handleSubTabClick(mainTab.id, subTab.id)}
-                                                className={getButtonClass(isSubActive)}
+                                                className={`${getButtonClass(isSubActive)} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2`}
                                             >
                                                 {subTab.label}
                                             </button>
@@ -70,7 +70,7 @@ export function SideTabMenuContainer({ SideTabs }: { SideTabs: SideTabType[]; })
             </div>
 
             <div className="flex-1 p-8">
-                <h2 className="text-2xl font-bold text-slate-100 mb-6 border-b border-slate-800 pb-4">
+                <h2 className="text-2xl font-bold text-slate-900 mb-6 border-b border-slate-200 pb-4">
                     {activeSubTab ? `${activeSubTab.label}` : activeMainTab?.label}
                 </h2>
                 

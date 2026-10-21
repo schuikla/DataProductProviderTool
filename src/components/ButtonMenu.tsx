@@ -11,7 +11,7 @@ export function ButtonMenu({ MenuOptions }: { MenuOptions: MenuOptionType[] }) {
                     {MenuOptions.map((service) => (
                         <button
                             key={service.id}
-                            className="flex flex-col items-center justify-center gap-3 p-8 bg-blue-600 rounded-2xl hover:bg-blue-500 transition-colors shadow-lg group text-center aspect-video sm:aspect-auto sm:min-h-[12rem]"
+                            className="flex flex-col items-center justify-center gap-3 p-8 bg-purple-700 rounded-2xl hover:bg-purple-800 transition-colors shadow-lg group text-center aspect-video sm:aspect-auto sm:min-h-[12rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-4"
                             onClick={() => {
                                 if (service.to) {
                                     navigate(service.to);
@@ -21,7 +21,7 @@ export function ButtonMenu({ MenuOptions }: { MenuOptions: MenuOptionType[] }) {
                             <h2 className="text-2xl font-bold text-white tracking-tight">
                                 {service.title}
                             </h2>
-                            <p className="text-blue-100 text-sm opacity-90 group-hover:opacity-100 transition-opacity">
+                            <p className="text-purple-100 text-sm opacity-90 group-hover:opacity-100 transition-opacity font-medium">
                                 {service.description}
                             </p>
                         </button>

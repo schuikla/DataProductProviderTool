@@ -4,8 +4,8 @@ import { InfoIcon } from "../../InfoIcon";
 const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
         return (
-            <div className="bg-slate-950 border border-slate-800 p-3 rounded shadow-xl flex flex-col gap-1 z-50 min-w-[120px]">
-                <span className="text-slate-400 text-xs font-semibold uppercase border-b border-slate-800 pb-1 mb-1">
+            <div className="bg-white border border-slate-200 p-3 rounded-lg shadow-xl flex flex-col gap-1 z-50 min-w-[130px]">
+                <span className="text-slate-500 text-xs font-semibold uppercase border-b border-slate-100 pb-1 mb-1">
                     {label}
                 </span>
                 {payload.map((entry: any, index: number) => (
@@ -53,15 +53,15 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
     const isComparing = !!specificData;
 
     return (
-        <div className="bg-slate-900 border border-slate-800 rounded p-4 flex flex-col items-center relative h-64 justify-between">
-            <span className="text-slate-400 text-xs font-medium uppercase tracking-wider w-full text-left mb-4">
+        <div className="bg-white border border-slate-200/90 rounded-xl p-5 flex flex-col items-center relative h-64 justify-between shadow-sm">
+            <span className="text-slate-600 text-xs font-bold uppercase tracking-wider w-full text-left mb-4">
                 Successful Access
             </span>
 
             <div className="flex-1 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                         <XAxis
                             dataKey="label"
                             stroke="#64748b"
@@ -77,35 +77,35 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
                             axisLine={false}
                         />
 
-                        <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#334155', strokeWidth: 2 }} />
+                        <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#cbd5e1', strokeWidth: 1.5 }} />
                         
                         <Line
                             type="monotone"
                             dataKey="Total Requests"
-                            stroke={isComparing ? "#cbd5e1" : "#3b82f6"}
+                            stroke={isComparing ? "#64748b" : "#7e22ce"}
                             strokeWidth={isComparing ? 2 : 3}
                             strokeDasharray={isComparing ? "5 5" : ""}
                             dot={false}
-                            activeDot={{ r: isComparing ? 4 : 6, fill: isComparing ? "#cbd5e1" : "#3b82f6" }}
+                            activeDot={{ r: isComparing ? 4 : 6, fill: isComparing ? "#64748b" : "#7e22ce" }}
                         />
 
                         {isComparing && (
                             <Line
                                 type="monotone"
                                 dataKey={specificName || "Specific DP"}
-                                stroke="#3b82f6"
+                                stroke="#7e22ce"
                                 strokeWidth={3}
                                 dot={false}
-                                activeDot={{ r: 6, fill: "#3b82f6", stroke: "#fff", strokeWidth: 2 }}
+                                activeDot={{ r: 6, fill: "#7e22ce", stroke: "#fff", strokeWidth: 2 }}
                             />
                         )}
                     </LineChart>
                 </ResponsiveContainer>
             </div>
-            <div className="absolute top-2 right-2 group cursor-help">
+            <div className="absolute top-4 right-4 group cursor-help">
                 <InfoIcon />
                 {infoText && (
-                    <div className="absolute bottom-full right-0 mb-2 w-48 p-2 bg-slate-800 text-slate-100 text-xs rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 text-center pointer-events-none">
+                    <div className="absolute bottom-full right-0 mb-2 w-48 p-2.5 bg-slate-900 text-white text-xs rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 text-center pointer-events-none">
                         {infoText}
                     </div>
                 )}

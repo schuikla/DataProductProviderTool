@@ -21,23 +21,23 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
 
     return (
         <div
-            className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
             onClick={onClose}
         >
             <div
-                className="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-lg shadow-xl flex flex-col"
+                className="bg-white border border-slate-200 w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col"
                 onClick={handleModalClick}
             >
-                <div className="flex justify-between items-start p-6 border-b border-slate-800">
-                    <div className="text-slate-300 text-sm space-y-1">
-                        <p><span className="font-semibold text-slate-100">Subject:</span> {request.subject}</p>
-                        <p><span className="font-semibold text-slate-100">Type:</span> {request.type}</p>
-                        <p><span className="font-semibold text-slate-100">Sender:</span> {request.sender}</p>
-                        <p><span className="font-semibold text-slate-100">Date:</span> {request.date}</p>
+                <div className="flex justify-between items-start p-6 border-b border-slate-100">
+                    <div className="text-slate-600 text-sm space-y-1">
+                        <p><span className="font-bold text-slate-800">Subject:</span> {request.subject}</p>
+                        <p><span className="font-bold text-slate-800">Type:</span> {request.type}</p>
+                        <p><span className="font-bold text-slate-800">Sender:</span> {request.sender}</p>
+                        <p><span className="font-bold text-slate-800">Date:</span> {request.date}</p>
                     </div>
                     <button
                         onClick={onClose}
-                        className="text-slate-400 hover:text-white transition-colors"
+                        className="text-slate-400 hover:text-slate-700 transition-colors text-lg font-bold"
                     >
                         ✕
                     </button>
@@ -46,12 +46,12 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                 <div className="p-6 flex flex-col gap-6">
                     {request.message && (
                         <div className="flex flex-col gap-2">
-                            <span className="text-sm font-semibold text-slate-200">
+                            <span className="text-sm font-bold text-slate-800">
                                 Message
                             </span>
 
-                            <div className="rounded-lg border border-slate-700 bg-slate-800/50 p-4">
-                                <p className="text-sm text-slate-300 whitespace-pre-wrap">
+                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
+                                <p className="text-sm text-slate-700 whitespace-pre-wrap">
                                     {request.message}
                                 </p>
                             </div>
@@ -60,8 +60,8 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
 
                     {isAcceptableRequest && (
                         <div className="flex flex-col gap-2">
-                            <span className="text-sm font-semibold text-slate-200">Answer:</span>
-                            <div className="flex gap-4 text-sm text-slate-300">
+                            <span className="text-sm font-bold text-slate-800">Answer:</span>
+                            <div className="flex gap-4 text-sm text-slate-700 font-medium">
                                 <label className="flex items-center gap-2 cursor-pointer">
                                     <input
                                         type="radio"
@@ -69,7 +69,7 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                                         value="accept"
                                         checked={decision === "accept" || request.status === "Accepted"}
                                         onChange={() => setDecision("accept")}
-                                        className="accent-blue-500"
+                                        className="accent-purple-600"
                                     />
                                     Accept
                                 </label>
@@ -80,7 +80,7 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                                         value="reject"
                                         checked={decision === "reject" || request.status === "Rejected"}
                                         onChange={() => setDecision("reject")}
-                                        className="accent-blue-500"
+                                        className="accent-purple-600"
                                     />
                                     Reject
                                 </label>
@@ -94,7 +94,7 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                             disabled={isAnswered}
                             onChange={(e) => setReplyMessage(e.target.value)}
                             placeholder="Type your response here..."
-                            className="w-full border border-slate-700 bg-slate-950 rounded-md p-4 min-h-[120px] text-slate-300 text-sm resize-none focus:outline-none focus:border-blue-500 transition-colors"
+                            className="w-full border border-slate-300 bg-white rounded-xl p-4 min-h-[120px] text-slate-800 text-sm resize-none focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all shadow-sm disabled:bg-slate-50 disabled:text-slate-500"
                         />
                     </div>
 
@@ -103,9 +103,9 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                     </div>
                 </div>
 
-                <div className="flex justify-start gap-3 p-6 border-t border-slate-800 bg-slate-900/50 rounded-b-lg">
+                <div className="flex justify-start gap-3 p-6 border-t border-slate-100 bg-slate-50/50 rounded-b-2xl">
                     <button
-                        className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-purple-700 hover:bg-purple-800 text-white px-6 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                         disabled={(isAcceptableRequest && !decision) || isAnswered}
                         onClick={() => {
                             onSave({ ...request, response: replyMessage, status: !isAcceptableRequest ? "Answered" : decision === "accept" ? "Accepted" : "Rejected" });
@@ -114,7 +114,7 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                         Send
                     </button>
                     <button
-                        className="bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-500/10 px-6 py-2 rounded text-sm font-semibold transition-colors"
+                        className="bg-transparent border border-purple-600 text-purple-700 hover:bg-purple-50 px-6 py-2 rounded-lg text-sm font-semibold transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                         onClick={() => {
                             onSave({ ...request, response: replyMessage, status: "Draft" });
                         }}

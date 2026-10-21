@@ -57,7 +57,7 @@ export function DataProductAdminTool() {
     const activeSubTabs = activeMainTab === 'my-data-products' ? SIDE_TABS_MY_DP : SIDE_TABS_BUILD_DP;
 
     return (
-        <div className="flex-1 p-8 bg-gray-950 text-slate-100 min-h-screen">
+        <div className="flex-1 p-8 bg-slate-50 text-slate-900 min-h-screen">
             <div className="max-w-full mx-auto">
 
                 {/* Main Tabs Menu */}
@@ -68,9 +68,9 @@ export function DataProductAdminTool() {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveMainTab(tab.id)}
-                                className={`px-5 py-2 text-sm font-medium rounded-t-md transition-colors border ${isActive
-                                    ? 'bg-blue-500 border-blue-500 text-white'
-                                    : 'bg-transparent border-slate-600 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                                className={`px-6 py-2.5 text-sm font-medium rounded-t-lg transition-colors border ${isActive
+                                    ? 'bg-purple-700 border-purple-700 text-white shadow-sm'
+                                    : 'bg-white border-slate-200 text-slate-600 hover:text-purple-700 hover:bg-purple-50'
                                     }`}
                             >
                                 {tab.label}
@@ -80,7 +80,7 @@ export function DataProductAdminTool() {
                 </div>
 
                 {/* Main Container */}
-                <div className="border-t-4 border-t-blue-500 border border-slate-700 bg-slate-900 rounded-b-lg rounded-tr-  lg min-h-[600px] flex shadow-2xl">
+                <div className="border-t-4 border-t-purple-700 border border-slate-200 bg-white rounded-b-lg rounded-tr-lg min-h-[600px] flex shadow-lg">
                     <SideTabMenuContainer SideTabs={activeSubTabs} />
                 </div>
             </div>

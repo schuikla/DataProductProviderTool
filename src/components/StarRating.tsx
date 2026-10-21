@@ -1,7 +1,7 @@
 export function StarRating({rating} : { rating: number }) {
     if(rating === 5) {
         return (
-            <div className="flex gap-1 text-emerald-500">
+            <div className="flex gap-1 text-emerald-600">
                 {[1, 2, 3, 4, 5].map((star) => (
                     <StarFilled key={star} />
                 ))}
@@ -9,7 +9,7 @@ export function StarRating({rating} : { rating: number }) {
         );
     } else if (rating >= 4.5) {
         return (
-            <div className="flex gap-1 text-emerald-500">
+            <div className="flex gap-1 text-emerald-600">
                 {[1, 2, 3, 4].map((star) => (
                     <StarFilled key={star} />
                 ))}
@@ -18,7 +18,7 @@ export function StarRating({rating} : { rating: number }) {
         );
     } else if (rating >= 4) {
         return (
-            <div className="flex gap-1 text-emerald-500">
+            <div className="flex gap-1 text-emerald-600">
                 {[1, 2, 3, 4].map((star) => (
                     <StarFilled key={star} />
                 ))}
@@ -27,7 +27,7 @@ export function StarRating({rating} : { rating: number }) {
         );
     } else if(rating >= 3.5) {
         return (
-            <div className="flex gap-1 text-yellow-500">
+            <div className="flex gap-1 text-amber-500">
                 {[1, 2, 3].map((star) => (
                     <StarFilled key={star} />
                 ))}
@@ -38,7 +38,7 @@ export function StarRating({rating} : { rating: number }) {
     }
     else if (rating >= 3) {
         return (
-            <div className="flex gap-1 text-yellow-500">
+            <div className="flex gap-1 text-amber-500">
                 {[1, 2, 3].map((star) => (
                     <StarFilled key={star} />
                 ))}
@@ -49,7 +49,7 @@ export function StarRating({rating} : { rating: number }) {
         );
     } else if (rating >= 2.5) 
         return (
-            <div className="flex gap-1 text-yellow-500">
+            <div className="flex gap-1 text-amber-500">
                 {[1, 2].map((star) => (
                     <StarFilled key={star} />
                 ))}
@@ -61,7 +61,7 @@ export function StarRating({rating} : { rating: number }) {
         );
      else if (rating >= 2) {
         return (
-            <div className="flex gap-1 text-rose-500">
+            <div className="flex gap-1 text-rose-600">
                 {[1, 2].map((star) => (
                     <StarFilled key={star} />
                 ))}
@@ -72,7 +72,7 @@ export function StarRating({rating} : { rating: number }) {
         );
     } else if (rating >= 1.5) {
         return (
-            <div className="flex gap-1 text-rose-500">
+            <div className="flex gap-1 text-rose-600">
                 <StarFilled key={1} />
                 <StarHalfFilled key="half" />
                 {[3, 4, 5].map((star) => (
@@ -82,7 +82,7 @@ export function StarRating({rating} : { rating: number }) {
         );
     } else if (rating >= 1) {
         return (
-            <div className="flex gap-1 text-rose-500">
+            <div className="flex gap-1 text-rose-600">
                 <StarFilled key={1} />
                 {[2, 3, 4, 5].map((star) => (
                     <StarEmpty key={star} />
@@ -91,7 +91,7 @@ export function StarRating({rating} : { rating: number }) {
         );
     } else if (rating >= 0.5) {
         return (
-            <div className="flex gap-1 text-rose-500">
+            <div className="flex gap-1 text-rose-600">
                 <StarHalfFilled key="half" />
                 {[2, 3, 4, 5].map((star) => (
                     <StarEmpty key={star} />
@@ -141,16 +141,16 @@ function StarHalfFilled({ className = "w-6 h-6" }: { className?: string }) {
 
 export function RatingLegendTooltip() {
     const legendItems = [
-        { stars: 5, label: "Excellent", color: "text-emerald-500" },
-        { stars: 4, label: "Good", color: "text-emerald-500" },
-        { stars: 3, label: "Acceptable", color: "text-yellow-500" },
-        { stars: 2, label: "Improvement needed", color: "text-rose-500" },
-        { stars: 1, label: "Significant improvement needed", color: "text-rose-500" },
+        { stars: 5, label: "Excellent", color: "text-emerald-600" },
+        { stars: 4, label: "Good", color: "text-emerald-600" },
+        { stars: 3, label: "Acceptable", color: "text-amber-500" },
+        { stars: 2, label: "Improvement needed", color: "text-rose-600" },
+        { stars: 1, label: "Significant improvement needed", color: "text-rose-600" },
     ];
 
     return (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[260px] p-4 bg-slate-800 border border-slate-700 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-            <h4 className="text-sm font-bold text-slate-100 mb-3 border-b border-slate-700 pb-2 text-center">
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[260px] p-4 bg-white border border-slate-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <h4 className="text-sm font-bold text-slate-800 mb-3 border-b border-slate-100 pb-2 text-center">
                 Overall Star Rating
             </h4>
             
@@ -161,17 +161,17 @@ export function RatingLegendTooltip() {
                             {[1, 2, 3, 4, 5].map((num) => (
                                 num <= item.stars 
                                     ? <StarFilled key={num} className="w-4 h-4" /> 
-                                    : <StarEmpty key={num} className="w-4 h-4 text-slate-600" />
+                                    : <StarEmpty key={num} className="w-4 h-4 text-slate-300" />
                             ))}
                         </div>
-                        <span className="text-xs font-medium text-slate-300">
+                        <span className="text-xs font-medium text-slate-600">
                             {item.label}
                         </span>
                     </div>
                 ))}
             </div>
 
-            <div className="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-slate-800"></div>
+            <div className="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-white"></div>
         </div>
     );
 }

@@ -6,7 +6,8 @@ export function DonutChart({ percentage, colorClass, strokeColor }: { percentage
     return (
         <div className="relative flex items-center justify-center">
             <svg className="transform -rotate-90 w-24 h-24">
-                <circle cx="48" cy="48" r={radius} stroke="currentColor" strokeWidth="8" fill="transparent" className="text-slate-800" />                <circle
+                <circle cx="48" cy="48" r={radius} stroke="currentColor" strokeWidth="8" fill="transparent" className="text-slate-100" />
+                <circle
                     cx="48" cy="48" r={radius}
                     stroke={strokeColor}
                     strokeWidth="8" fill="transparent"

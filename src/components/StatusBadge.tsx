@@ -3,7 +3,7 @@ import type { ReceivedRequestStatus, SentRequestStatus, } from "../types/Request
 
 export function StatusBadge({ status }: { status: ReceivedRequestStatus | SentRequestStatus | DeploymentStatus }) {
     return (
-        <span className={`px-2 py-1 rounded text-xs font-medium ${StatusToColor(status)}`}>
+        <span className={`px-2.5 py-1 rounded-md text-xs font-semibold ${StatusToColor(status)}`}>
             {status}
         </span>
     )
@@ -11,15 +11,15 @@ export function StatusBadge({ status }: { status: ReceivedRequestStatus | SentRe
 
 function StatusToColor(status: ReceivedRequestStatus | SentRequestStatus | DeploymentStatus) {
     const STATUS_COLORS: Record<ReceivedRequestStatus | SentRequestStatus | DeploymentStatus, string> = {
-        'Pending': 'bg-amber-500/10 text-amber-500 border border-amber-500/20',
-        'Answered': 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20',
-        'Accepted': 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20',
-        'Rejected': 'bg-rose-500/10 text-rose-500 border border-rose-500/20',
-        'Draft': 'bg-blue-500/10 text-blue-500 border border-blue-500/20',
-        'Sent': 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20',
-        'Answer Received': 'bg-amber-500/10 text-amber-500 border border-amber-500/20',
-        'Not created': 'bg-gray-500/10 text-gray-500 border border-gray-500/20',
-        'Discontinuated': 'bg-rose-500/10 text-rose-500 border border-rose-500/20',
+        'Pending': 'bg-amber-100 text-amber-800 border border-amber-300',
+        'Answered': 'bg-emerald-100 text-emerald-800 border border-emerald-300',
+        'Accepted': 'bg-emerald-100 text-emerald-800 border border-emerald-300',
+        'Rejected': 'bg-rose-100 text-rose-800 border border-rose-300',
+        'Draft': 'bg-purple-100 text-purple-800 border border-purple-300',
+        'Sent': 'bg-emerald-100 text-emerald-800 border border-emerald-300',
+        'Answer Received': 'bg-amber-100 text-amber-800 border border-amber-300',
+        'Not created': 'bg-slate-100 text-slate-700 border border-slate-300',
+        'Discontinuated': 'bg-rose-100 text-rose-800 border border-rose-300',
     };
-    return STATUS_COLORS[status] || 'bg-gray-500/10 text-gray-500 border border-gray-500/20';
+    return STATUS_COLORS[status] || 'bg-slate-100 text-slate-700 border border-slate-300';
 }

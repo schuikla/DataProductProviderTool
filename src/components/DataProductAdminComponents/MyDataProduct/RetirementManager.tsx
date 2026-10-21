@@ -151,10 +151,10 @@ export function RetirementManager() {
         }
     };
 
-    if (isLoading) return <div className="p-8 text-slate-400">Fetching data from server...</div>;
+    if (isLoading) return <div className="p-8 text-slate-500">Fetching data from server...</div>;
 
     if (publishedDPs.length === 0 || !activeDP) return (
-        <div className="p-8 text-slate-400">
+        <div className="p-8 text-slate-500">
             No published Data Products available to retire.
         </div>
     );
@@ -165,7 +165,7 @@ export function RetirementManager() {
                 In this section, you can retire your data products or specific versions of them. Start by selecting the data product and version you want to retire. If you want to retire the complete data product select “all versions”. Before you can retire your data product you need to notify consumers and upstream providers.
             </Banner>
 
-            <div className="flex items-start gap-8 mb-8 border-b border-slate-800 pb-6">
+            <div className="flex items-start gap-8 mb-8 border-b border-slate-200 pb-6">
                 <div className="flex flex-col gap-4">
                     <div className="flex items-center gap-4">
                         <select
@@ -174,7 +174,7 @@ export function RetirementManager() {
                                 setSelectedDpId(e.target.value);
                                 setSelectedVersionNum("all");
                             }}
-                            className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                         >
                             {publishedDPs.map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
                         </select>
@@ -183,7 +183,7 @@ export function RetirementManager() {
                         <select
                             value={selectedVersionNum}
                             onChange={(e) => setSelectedVersionNum(e.target.value)}
-                            className="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-md px-3 py-2 outline-none focus:border-blue-500 w-64"
+                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                         >
                             <option value="all">All versions</option>
                             {publishedVersions.map(v => (
@@ -197,39 +197,39 @@ export function RetirementManager() {
             <div className="flex flex-col max-w-4xl pt-4">
 
                 <div className="mb-10">
-                    <h3 className="text-xl font-bold text-slate-100 mb-2">Notify consumers</h3>
-                    <p className="text-sm text-slate-400 mb-4">
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Notify consumers</h3>
+                    <p className="text-sm text-slate-600 mb-4">
                         Click on the button below to create a new message automatically addressed to all consumers of {selectedVersionNum === 'all' ? 'any version of this Data Product' : `Version ${selectedVersionNum}`}. Enter a custom message text, e.g., to refer them to other data products or providers.
                     </p>
                     <button
                         onClick={() => setModalTarget("consumers")}
-                        className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors"
+                        className="bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors shadow-sm"
                     >
                         Create Message
                     </button>
                 </div>
 
                 <div className="mb-10">
-                    <h3 className="text-xl font-bold text-slate-100 mb-2">Notify providers</h3>
-                    <p className="text-sm text-slate-400 mb-4">
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Notify providers</h3>
+                    <p className="text-sm text-slate-600 mb-4">
                         Click on the button below to create a new message automatically addressed to all upstream providers of your data product’s data sources. Enter a custom message text if you want.
                     </p>
                     <button
                         onClick={() => setModalTarget("providers")}
-                        className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors"
+                        className="bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors shadow-sm"
                     >
                         Create Message
                     </button>
                 </div>
 
-                <div className="pt-8 border-t border-slate-800">
-                    <h3 className="text-xl font-bold text-slate-100 mb-2">Deregister & retire data product</h3>
-                    <p className="text-sm text-slate-400 mb-4">
+                <div className="pt-8 border-t border-slate-200">
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Deregister & retire data product</h3>
+                    <p className="text-sm text-slate-600 mb-4">
                         To deregister your data product from the data shop, click the button below. This will remove your data product’s entry in the data shop so that it cannot be found by consumers anymore. Afterwards, ensure that all deployed components of your data product are removed in order to save resources.
                     </p>
                     <button
                         onClick={handleDeregister}
-                        className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded transition-colors"
+                        className="bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors shadow-sm"
                     >
                         Deregister DP
                     </button>

@@ -58,7 +58,7 @@ export function SentRequests() {
     const filterOptions = ["All", ...Array.from(new Set(requests.map(req => req.dp)))];
     const filteredRequests = requests.filter((req) => filter === 'All' || req.dp === filter);
 
-    if (isLoading) return <div className="text-slate-400 p-4">Loading sent requests...</div>;
+    if (isLoading) return <div className="text-slate-500 p-4">Loading sent requests...</div>;
 
     return (
         <div className="flex-1 flex flex-col gap-4 w-full h-full min-w-[600px]">
@@ -72,7 +72,7 @@ export function SentRequests() {
 
             <div className="w-fit">
                 <button
-                    className="bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-500/10 px-6 py-2 rounded text-sm font-semibold transition-colors"
+                    className="bg-transparent border border-purple-600 text-purple-700 hover:bg-purple-50 px-6 py-2 rounded-lg text-sm font-semibold transition-colors shadow-sm"
                     onClick={() => setOpenNewRequestModal(true)}
                 >
                     New Request

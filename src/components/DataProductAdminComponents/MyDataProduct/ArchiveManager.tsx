@@ -91,7 +91,7 @@ export function ArchiveManager() {
         }
     };
 
-    if (isLoading) return <div className="p-8 text-slate-400">Loading archive data...</div>;
+    if (isLoading) return <div className="p-8 text-slate-500">Loading archive data...</div>;
 
     return (
         <div className="flex-1 overflow-y-auto">
@@ -101,41 +101,41 @@ export function ArchiveManager() {
             </Banner>
 
             <div className="mb-8">
-                <h2 className="text-2xl font-bold text-slate-100 mb-2">Retired Data Products</h2>
-                <p className="text-sm text-slate-400">
+                <h2 className="text-2xl font-bold text-slate-900 mb-2">Retired Data Products</h2>
+                <p className="text-sm text-slate-600">
                     A historical record of all data products and versions that have been deregistered or discontinued.
                 </p>
             </div>
 
             {retiredDataProducts.length === 0 ? (
-                <div className="bg-slate-900 border border-slate-800 rounded-lg p-8 text-center text-slate-500">
+                <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 shadow-sm">
                     No retired data products found in the archive.
                 </div>
             ) : (
-                <div className="border border-slate-700 rounded-md overflow-hidden bg-slate-950 shadow-sm max-w-4xl">
+                <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm max-w-4xl">
                     <table className="w-full text-sm text-left border-collapse">
-                        <thead className="bg-slate-900 text-slate-300">
+                        <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
                             <tr>
-                                <th className="px-6 py-4 font-semibold border-b border-r border-slate-800 w-32">ID</th>
-                                <th className="px-6 py-4 font-semibold border-b border-r border-slate-800">Name</th>
-                                <th className="px-6 py-4 font-semibold border-b border-r border-slate-800 w-32 text-center">Version</th>
-                                <th className="px-6 py-4 font-semibold border-b border-slate-800 w-24 text-center">Action</th>
+                                <th className="px-6 py-4 font-bold border-r border-slate-200 w-32">ID</th>
+                                <th className="px-6 py-4 font-bold border-r border-slate-200">Name</th>
+                                <th className="px-6 py-4 font-bold border-r border-slate-200 w-32 text-center">Version</th>
+                                <th className="px-6 py-4 font-bold w-24 text-center">Action</th>
                             </tr>
                         </thead>
-                        <tbody className="text-slate-300">
+                        <tbody className="text-slate-700 divide-y divide-slate-100">
                             {retiredDataProducts.map(dp => (
-                                <tr key={dp.id} className="hover:bg-slate-800/50 transition-colors border-b border-slate-800 last:border-0">
-                                    <td className="px-6 py-4 border-r border-slate-800 font-mono text-xs">{dp.id}</td>
-                                    <td className="px-6 py-4 border-r border-slate-800 font-medium text-slate-200">{dp.name}</td>
-                                    <td className="px-6 py-4 border-r border-slate-800 text-center">
-                                        <span className="bg-slate-800 px-2 py-1 rounded text-xs font-semibold text-slate-400">
+                                <tr key={dp.id} className="hover:bg-purple-50/50 transition-colors">
+                                    <td className="px-6 py-4 border-r border-slate-100 font-mono text-xs font-semibold text-slate-600">{dp.id}</td>
+                                    <td className="px-6 py-4 border-r border-slate-100 font-semibold text-slate-900">{dp.name}</td>
+                                    <td className="px-6 py-4 border-r border-slate-100 text-center">
+                                        <span className="bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700">
                                             {getRetiredVersionsText(dp)}
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 text-center">
                                         <button
                                             onClick={() => setSelectedDp(dp)}
-                                            className="bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white px-3 py-1.5 rounded transition-colors text-xs font-bold uppercase tracking-wider"
+                                            className="bg-purple-100 text-purple-700 hover:bg-purple-600 hover:text-white px-3 py-1.5 rounded-md transition-colors text-xs font-bold uppercase tracking-wider border border-purple-200"
                                         >
                                             Info
                                         </button>
