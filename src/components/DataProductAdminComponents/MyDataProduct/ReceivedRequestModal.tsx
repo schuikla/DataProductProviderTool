@@ -31,6 +31,7 @@ export function ReceivedRequestModal({ request, onClose, onSave }: ReceivedReque
                 <div className="flex justify-between items-start p-6 border-b border-slate-100">
                     <div className="text-slate-600 text-sm space-y-1">
                         <p><span className="font-bold text-slate-800">Subject:</span> {request.subject}</p>
+                        <p><span className="font-bold text-slate-800">Data Product:</span> {request.dp}</p>
                         <p><span className="font-bold text-slate-800">Type:</span> {request.type}</p>
                         <p><span className="font-bold text-slate-800">Sender:</span> {request.sender}</p>
                         <p><span className="font-bold text-slate-800">Date:</span> {request.date}</p>

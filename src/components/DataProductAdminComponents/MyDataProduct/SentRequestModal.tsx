@@ -60,6 +60,10 @@ export function SentRequestModal({
                         </label>
 
                         <p className="flex items-center gap-2">
+                            <span className="font-bold text-slate-800 w-20 shrink-0">Data Product:</span>
+                            <span className="px-3 py-1 text-slate-700">{request.dp}</span>
+                        </p>
+                        <p className="flex items-center gap-2">
                             <span className="font-bold text-slate-800 w-20 shrink-0">Type:</span>
                             <span className="px-3 py-1 text-slate-700">{request.type}</span>
                         </p>
