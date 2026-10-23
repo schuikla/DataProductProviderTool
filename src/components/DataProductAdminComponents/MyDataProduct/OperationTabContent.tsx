@@ -311,7 +311,7 @@ export function MonitoringContent() {
                 </div>
             )}
 
-            <div className="flex items-center gap-3 mb-8 bg-slate-50 border border-slate-200/80 p-4 rounded-xl shadow-sm w-fit">
+            <div className="flex items-center gap-3 mb-8 w-fit">
                 <span className="text-slate-800 text-md font-semibold">Consumer Rating:</span>
                 {ratingToDisplay !== undefined && !isNaN(ratingToDisplay) ? <StarRating rating={ratingToDisplay} /> : <span className="text-slate-500">No ratings available</span>}
                 <div className="relative flex items-center group cursor-pointer">
