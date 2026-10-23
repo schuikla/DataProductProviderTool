@@ -22,41 +22,58 @@ const MAIN_TABS = [
     { id: 'build-your-data-product', label: 'Build Your Own Data Product' },
 ];
 
-const SIDE_TABS_MY_DP: SideTabType[] = [
-    {
-        id: 'operation', label: 'Operation', component: () => <OperationTabContent />, subTabs: [
-            { id: 'my-data-products', label: 'My Data Products', component: () => <MyDataProducts onNavigateTab={(_tabName, _selectedDpName) => {}} /> },
-            { id: 'received-requests', label: 'Received Requests', component: () => <ReceivedRequests /> },
-            { id: 'sent-requests', label: 'Sent Requests', component: () => <SentRequests /> },
-            { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent /> },],
-    },
-    {
-        id: 'maintenance', label: 'Maintenance', component: () => <MaintenanceTabContent />
-    },
-    {
-        id: 'retirement', label: 'Retirement', component: () => <RetirementTabContent />, subTabs: [
-            { id: 'retire data product', label: 'Retire Data Product', component: () => <RetirementManager /> },
-            { id: 'archive', label: 'Archive', component: () => <ArchiveManager /> },
-        ]
-    },
-];
-
-const SIDE_TABS_BUILD_DP: SideTabType[] = [
-    {
-        id: 'invention', label: 'Invention', component: () => <InventionTabContent />
-    },
-    { id: 'design', label: 'Design', component: () => <DesignTabContent /> },
-    {
-        id: 'implementation', label: 'Implementation', component: () => <ImplementationTabContent />, subTabs: [
-            { id: 'components', label: 'Components', component: () => <ComponentsManager /> },
-            { id: 'metadata', label: 'Metadata', component: () => <MetadataManager /> },
-            { id: 'deployment', label: 'Deployment', component: () => <DeploymentManager /> },
-        ]
-    },
-];
-
 export function DataProductAdminTool() {
     const [activeMainTab, setActiveMainTab] = useState(MAIN_TABS[0].id);
+    
+    const [activeMainTabId, setActiveMainTabId] = useState('operation');
+    const [activeSubTabId, setActiveSubTabId] = useState<string | null>(null);
+    const [selectedDpFilter, setSelectedDpFilter] = useState<string | undefined>(undefined);
+
+    const handleNavigateTab = (tabName: string, selectedDpName?: string) => {
+        setActiveMainTabId('operation');
+        setActiveSubTabId(tabName);
+        setSelectedDpFilter(selectedDpName);
+    };
+
+    const handleSubTabChange = (subTabId: string | null) => {
+        setActiveSubTabId(subTabId);
+        setSelectedDpFilter(undefined);
+    };
+
+    const SIDE_TABS_MY_DP: SideTabType[] = [
+        {
+            id: 'operation', label: 'Operation', component: () => <OperationTabContent />, subTabs: [
+                { id: 'my-data-products', label: 'My Data Products', component: () => <MyDataProducts onNavigateTab={handleNavigateTab} /> },
+                { id: 'received-requests', label: 'Received Requests', component: () => <ReceivedRequests initialDpFilter={selectedDpFilter} /> },
+                { id: 'sent-requests', label: 'Sent Requests', component: () => <SentRequests /> },
+                { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent initialDpFilter={selectedDpFilter} /> },
+            ],
+        },
+        {
+            id: 'maintenance', label: 'Maintenance', component: () => <MaintenanceTabContent />
+        },
+        {
+            id: 'retirement', label: 'Retirement', component: () => <RetirementTabContent />, subTabs: [
+                { id: 'retire data product', label: 'Retire Data Product', component: () => <RetirementManager /> },
+                { id: 'archive', label: 'Archive', component: () => <ArchiveManager /> },
+            ]
+        },
+    ];
+
+    const SIDE_TABS_BUILD_DP: SideTabType[] = [
+        {
+            id: 'invention', label: 'Invention', component: () => <InventionTabContent />
+        },
+        { id: 'design', label: 'Design', component: () => <DesignTabContent /> },
+        {
+            id: 'implementation', label: 'Implementation', component: () => <ImplementationTabContent />, subTabs: [
+                { id: 'components', label: 'Components', component: () => <ComponentsManager /> },
+                { id: 'metadata', label: 'Metadata', component: () => <MetadataManager /> },
+                { id: 'deployment', label: 'Deployment', component: () => <DeploymentManager /> },
+            ]
+        },
+    ];
+
     const activeSubTabs = activeMainTab === 'my-data-products' ? SIDE_TABS_MY_DP : SIDE_TABS_BUILD_DP;
 
     return (
@@ -70,7 +87,14 @@ export function DataProductAdminTool() {
                         return (
                             <button
                                 key={tab.id}
-                                onClick={() => setActiveMainTab(tab.id)}
+                                onClick={() => {
+                                    setActiveMainTab(tab.id);
+                                    if (tab.id === 'my-data-products') {
+                                        setActiveMainTabId('operation');
+                                        setActiveSubTabId(null);
+                                        setSelectedDpFilter(undefined);
+                                    }
+                                }}
                                 className={`px-6 py-2.5 text-sm font-semibold rounded-t-xl transition-all border border-b-0 ${isActive
                                     ? 'bg-white border-slate-200 text-purple-700 shadow-sm border-t-2 border-t-purple-600' 
                                     : 'bg-slate-100/60 border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -84,7 +108,16 @@ export function DataProductAdminTool() {
 
                 {/* Main Container */}
                 <div className="border border-slate-200 bg-white rounded-r-2xl rounded-bl-2xl min-h-[600px] flex shadow-sm">
-                    <SideTabMenuContainer SideTabs={activeSubTabs} />
+                    <SideTabMenuContainer 
+                        SideTabs={activeSubTabs} 
+                        activeMainTabId={activeMainTabId}
+                        setActiveMainTabId={(id) => {
+                            setActiveMainTabId(id);
+                            setSelectedDpFilter(undefined);
+                        }}
+                        activeSubTabId={activeSubTabId}
+                        setActiveSubTabId={handleSubTabChange}
+                    />
                 </div>
             </div>
         </div>

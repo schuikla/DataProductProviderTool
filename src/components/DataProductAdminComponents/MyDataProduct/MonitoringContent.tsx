@@ -11,9 +11,9 @@ import { MetricCard } from "../../MetricCard";
 import { MetricPieChart } from "../../MetricPieChart";
 import { DetailsModal } from "./DetailsModal";
 
-export function MonitoringContent() {
+export function MonitoringContent({ initialDpFilter }: { initialDpFilter?: string | null }) {    
     const { user } = useAuth();
-    const [filter, setFilter] = useState("All published Data Products");
+    const [filter, setFilter] = useState(initialDpFilter || "All published Data Products");
     const [versionFilter, setVersionFilter] = useState("All versions");
     const [metricTimeFilter, setMetricTimeFilter] = useState<Period>("today");
 

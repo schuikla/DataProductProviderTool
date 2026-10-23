@@ -6,9 +6,9 @@ import { RequestsBaseTable } from "../../RequestsBaseTable";
 import { useAuth } from "../../../contexts/AuthContext";
 import { Banner } from "../../Banner";
 
-export function ReceivedRequests() {
+export function ReceivedRequests({ initialDpFilter }: { initialDpFilter?: string | null }) {
     const { user } = useAuth();
-    const [filter, setFilter] = useState("All");
+    const [filter, setFilter] = useState(initialDpFilter || "All");
     const [requests, setRequests] = useState<DataProductReceivedRequest[]>([]);
     const [selectedRequest, setSelectedRequest] = useState<DataProductReceivedRequest | null>(null);
     const API_URL = import.meta.env.VITE_API_URL;

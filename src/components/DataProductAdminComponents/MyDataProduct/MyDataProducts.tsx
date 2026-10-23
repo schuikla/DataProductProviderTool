@@ -126,7 +126,7 @@ export function MyDataProducts({ onNavigateTab }: MyDataProductsProps) {
                                                 </span>
 
                                                 <button
-                                                    onClick={() => onNavigateTab("requests", dp.name)}
+                                                    onClick={() => onNavigateTab("received-requests", dp.name)}
                                                     className="text-purple-600 hover:text-purple-800 hover:underline text-sm font-medium transition-colors"
                                                 >
                                                     View requests
