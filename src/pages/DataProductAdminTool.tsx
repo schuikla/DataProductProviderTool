@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { SideTabMenuContainer } from '../components/SideTabMenuContainer';
-import { MonitoringContent, OperationTabContent } from '../components/DataProductAdminComponents/MyDataProduct/OperationTabContent';
+import { OperationTabContent } from '../components/DataProductAdminComponents/MyDataProduct/OperationTabContent';
 import type { SideTabType } from '../types/SideTabType';
 import { ReceivedRequests } from '../components/DataProductAdminComponents/MyDataProduct/ReceivedRequests';
 import { SentRequests } from '../components/DataProductAdminComponents/MyDataProduct/SentRequests';
@@ -14,6 +14,8 @@ import { DesignTabContent } from '../components/DataProductAdminComponents/Build
 import { ImplementationTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/ImplementationTabContent';
 import { MaintenanceTabContent } from '../components/DataProductAdminComponents/MyDataProduct/MaintenanceTabContent';
 import { RetirementTabContent } from '../components/DataProductAdminComponents/MyDataProduct/RetirementTabContent';
+import { MyDataProducts } from '../components/DataProductAdminComponents/MyDataProduct/MyDataProducts';
+import { MonitoringContent } from '../components/DataProductAdminComponents/MyDataProduct/MonitoringContent';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
@@ -23,6 +25,7 @@ const MAIN_TABS = [
 const SIDE_TABS_MY_DP: SideTabType[] = [
     {
         id: 'operation', label: 'Operation', component: () => <OperationTabContent />, subTabs: [
+            { id: 'my-data-products', label: 'My Data Products', component: () => <MyDataProducts onNavigateTab={(_tabName, _selectedDpName) => {}} /> },
             { id: 'received-requests', label: 'Received Requests', component: () => <ReceivedRequests /> },
             { id: 'sent-requests', label: 'Sent Requests', component: () => <SentRequests /> },
             { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent /> },],
