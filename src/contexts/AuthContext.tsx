@@ -49,10 +49,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(mockUser);
       return true;
     }
-    if (user === 'Laura Schuiki' && pass === '123456') {
+    if (user === 'Jane Doe' && pass === '123456') {
       const mockToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjMiLCJpYXQiOjE1MTYyMzkwMjJ9.mocksignature";
       const mockUser: User = { 
-        username: 'Laura Schuiki',
+        username: 'Jane Doe',
         roles: ['Data Owner'],
         domain: 'Research and Development'
       };

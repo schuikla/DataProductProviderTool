@@ -4,11 +4,11 @@
       "id": "req-001",
       "date": "10.05.2026",
       "sender": "Thomas Müller",
-      "receiver": "Laura Schuiki",
+      "receiver": "Jane Doe",
       "type": "General Inquiry",
       "dp": "General",
       "subject": "Question about lab equipment sensor limits",
-      "message": "Hi Laura, do we have any documentation regarding the upper temperature limits for the sensors used in the new lab equipment? Thanks!",
+      "message": "Hi Jane, do we have any documentation regarding the upper temperature limits for the sensors used in the new lab equipment? Thanks!",
       "status": "Answered",
       "response": "Yes, I have forwarded the sensor specification sheet to your email."
     },
@@ -16,7 +16,7 @@
       "id": "req-002",
       "date": "02.06.2026",
       "sender": "Anna Schmidt",
-      "receiver": "Laura Schuiki",
+      "receiver": "Jane Doe",
       "type": "New DP",
       "dp": "General",
       "subject": "Request for Material Testing DP",
@@ -28,11 +28,11 @@
       "id": "req-003",
       "date": "24.07.2026",
       "sender": "Markus Green",
-      "receiver": "Laura Schuiki",
+      "receiver": "Jane Doe",
       "type": "Access Request",
       "dp": "Research and Development Sustainability Data",
       "subject": "Access to Sustainability Data for KPI Report",
-      "message": "Hello Laura, I am from the Sustainability Domain. I need API access to the R&D sustainability data to compile our Q3 corporate KPI report. Thank you.",
+      "message": "Hello Jane, I am from the Sustainability Domain. I need API access to the R&D sustainability data to compile our Q3 corporate KPI report. Thank you.",
       "status": "Accepted",
       "response": "Hi Markus, your access request has been approved. You should now have full API access via the endpoint provided in the Data Shop."
     },
@@ -40,11 +40,11 @@
       "id": "req-004",
       "date": "22.08.2026",
       "sender": "Markus Green",
-      "receiver": "Laura Schuiki",
+      "receiver": "Jane Doe",
       "type": "Problem Report",
       "dp": "Research and Development Sustainability Data",
       "subject": "DP not of sufficient quality",
-      "message": "Hi Laura, the data quality in this DP is very poor. Half of the power consumption metrics are missing from the latest API pulls, and the timestamps are highly inconsistent. We cannot use this for our reporting in its current state. Can you please check the pipelines?",
+      "message": "Hi Jane, the data quality in this DP is very poor. Half of the power consumption metrics are missing from the latest API pulls, and the timestamps are highly inconsistent. We cannot use this for our reporting in its current state. Can you please check the pipelines?",
       "status": "Pending",
       "response": ""
     },
@@ -174,7 +174,7 @@
       "id": "sent-001",
       "date": "25.07.2026",
       "type": "Access Request",
-      "sender": "Laura Schuiki",
+      "sender": "Jane Doe",
       "receiver": "Markus Green",
       "subject": "Re: Access to Sustainability Data for KPI Report",
       "message": "Hi Markus, your access request has been approved. You should now have full API access via the endpoint provided in the Data Shop. Let me know if you need anything else.",
@@ -996,12 +996,12 @@
       "id": "dp-rnd-sust-001",
       "name": "Research and Development Sustainability Data",
       "domain": "Research and Development",
-      "owner": "Laura Schuiki",
+      "owner": "Jane Doe",
       "description": "Provides sustainability-relevant data regarding the workflows and resource consumption in the Research and Development Domain.",
       "contacts": [
         {
           "id": "contact-001",
-          "name": "Isadora Vidor",
+          "name": "Jan Janssen",
           "role": "Developer"
         }
       ],
@@ -1068,12 +1068,12 @@
       "id": "dp-rnd-screw-001",
       "name": "Screw Driver Stress Test",
       "domain": "Research and Development",
-      "owner": "Laura Schuiki",
+      "owner": "Jane Doe",
       "description": "Contains telemetry and failure threshold data from automated screwdriver mechanical stress testing.",
       "contacts": [
         {
           "id": "contact-002",
-          "name": "Isadora Vidor",
+          "name": "Jan Janssen",
           "role": "Developer"
         }
       ],
@@ -1267,7 +1267,7 @@
         },
         {
           "id": "contact-005",
-          "name": "Laura Wilson",
+          "name": "Jane Wilson",
           "role": "Business Analyst"
         }
       ],
@@ -1320,7 +1320,7 @@
   "owners": [
     {
       "id": "owner-001",
-      "username": "Laura Schuiki",
+      "username": "Jane Doe",
       "domain": "Research and Development"
     },
     {
