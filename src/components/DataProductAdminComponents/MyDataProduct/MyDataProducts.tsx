@@ -7,9 +7,10 @@ import { Banner } from "../../Banner";
 
 interface MyDataProductsProps {
     onNavigateTab: (tabName: string, selectedDpName?: string) => void;
+    onNavigateImplementationTab?: (tabName: string, selectedDpName?: string) => void;
 }
 
-export function MyDataProducts({ onNavigateTab }: MyDataProductsProps) {
+export function MyDataProducts({ onNavigateTab, onNavigateImplementationTab }: MyDataProductsProps) {
     const { user } = useAuth();
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [ratingsData, setRatingsData] = useState<Record<string, any>>({});
@@ -161,6 +162,7 @@ export function MyDataProducts({ onNavigateTab }: MyDataProductsProps) {
                     dp={selectedDp}
                     isArchived={false}
                     onClose={() => setSelectedDp(null)}
+                    onNavigateTab={onNavigateImplementationTab}
                 />
             )}
         </div>

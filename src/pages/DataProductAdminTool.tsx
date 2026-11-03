@@ -29,8 +29,15 @@ export function DataProductAdminTool() {
     const [activeSubTabId, setActiveSubTabId] = useState<string | null>(null);
     const [selectedDpFilter, setSelectedDpFilter] = useState<string | undefined>(undefined);
 
-    const handleNavigateTab = (tabName: string, selectedDpName?: string) => {
+    const handleOperationNavigateTab = (tabName: string, selectedDpName?: string) => {
         setActiveMainTabId('operation');
+        setActiveSubTabId(tabName);
+        setSelectedDpFilter(selectedDpName);
+    };
+
+   const handleImplementationNavigateTab = (tabName: string, selectedDpName?: string) => {
+        setActiveMainTab('build-your-data-product');   
+        setActiveMainTabId('implementation');
         setActiveSubTabId(tabName);
         setSelectedDpFilter(selectedDpName);
     };
@@ -43,10 +50,10 @@ export function DataProductAdminTool() {
     const SIDE_TABS_MY_DP: SideTabType[] = [
         {
             id: 'operation', label: 'Operation', component: () => <OperationTabContent />, subTabs: [
-                { id: 'my-data-products', label: 'My Data Products', component: () => <MyDataProducts onNavigateTab={handleNavigateTab} /> },
+                { id: 'my-data-products', label: 'My Data Products', component: () => <MyDataProducts onNavigateTab={handleOperationNavigateTab} onNavigateImplementationTab={handleImplementationNavigateTab} /> },
                 { id: 'received-requests', label: 'Received Requests', component: () => <ReceivedRequests initialDpFilter={selectedDpFilter} /> },
                 { id: 'sent-requests', label: 'Sent Requests', component: () => <SentRequests /> },
-                { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent initialDpFilter={selectedDpFilter} /> },
+                { id: 'monitoring', label: 'Monitoring', component: () => <MonitoringContent initialDpFilter={selectedDpFilter} onNavigateImplementationTab={handleImplementationNavigateTab} /> },
             ],
         },
         {
@@ -68,7 +75,7 @@ export function DataProductAdminTool() {
         {
             id: 'implementation', label: 'Implementation', component: () => <ImplementationTabContent />, subTabs: [
                 { id: 'components', label: 'Components', component: () => <ComponentsManager /> },
-                { id: 'metadata', label: 'Metadata', component: () => <MetadataManager /> },
+                { id: 'metadata', label: 'Metadata', component: () => <MetadataManager initialDpFilter={selectedDpFilter} /> },
                 { id: 'deployment', label: 'Deployment', component: () => <DeploymentManager /> },
             ]
         },

@@ -11,7 +11,7 @@ import { MetricCard } from "../../MetricCard";
 import { MetricPieChart } from "../../MetricPieChart";
 import { DetailsModal } from "./DetailsModal";
 
-export function MonitoringContent({ initialDpFilter }: { initialDpFilter?: string | null }) {    
+export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab }: { initialDpFilter?: string | null; onNavigateImplementationTab: (tabName: string, selectedDpName?: string) => void }) {    
     const { user } = useAuth();
     const [filter, setFilter] = useState(initialDpFilter || "All published Data Products");
     const [versionFilter, setVersionFilter] = useState("All versions");
@@ -250,6 +250,7 @@ export function MonitoringContent({ initialDpFilter }: { initialDpFilter?: strin
                     dp={selectedDPDetails}
                     isArchived={false}
                     onClose={() => setOpenModal(false)}
+                    onNavigateTab={onNavigateImplementationTab}
                 />
             )}
         </div>

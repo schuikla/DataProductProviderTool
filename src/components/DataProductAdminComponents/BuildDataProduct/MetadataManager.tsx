@@ -10,7 +10,7 @@ export const LAST_SELECTED_VER = '@dp-management-platform:last_selected_ver';
 const API_URL = import.meta.env.VITE_API_URL;
 
 
-export function MetadataManager() {
+export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string | null }) {
     const { user } = useAuth();
     const { showAlert } = useAlert();
     const [database, setDatabase] = useState<DataProduct[]>([]);
@@ -64,6 +64,15 @@ export function MetadataManager() {
 
         fetchInitialData();
     }, []);
+
+    useEffect(() => {
+        if (initialDpFilter && database.length > 0) {
+            const targetDp = database.find(dp => dp.name === initialDpFilter || dp.id === initialDpFilter);
+            if (targetDp) {
+                setSelectedDpId(targetDp.id);
+            }
+        }
+    }, [initialDpFilter, database]);
 
     useEffect(() => {
         if (database.length === 0 || !selectedDpId) return;
