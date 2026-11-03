@@ -54,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const mockUser: User = { 
         username: 'Laura Schuiki',
         roles: ['Data Owner'],
-        domain: 'Research and Development Domain'
+        domain: 'Research and Development'
       };
       localStorage.setItem(STORAGE_USER, JSON.stringify(mockUser));
       localStorage.setItem(STORAGE_TOKEN, mockToken);

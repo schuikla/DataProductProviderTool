@@ -30,7 +30,7 @@
       "sender": "Markus Green",
       "receiver": "Laura Schuiki",
       "type": "Access Request",
-      "dp": "Research and Development Domain Sustainability Data",
+      "dp": "Research and Development Sustainability Data",
       "subject": "Access to Sustainability Data for KPI Report",
       "message": "Hello Laura, I am from the Sustainability Domain. I need API access to the R&D sustainability data to compile our Q3 corporate KPI report. Thank you.",
       "status": "Accepted",
@@ -42,7 +42,7 @@
       "sender": "Markus Green",
       "receiver": "Laura Schuiki",
       "type": "Problem Report",
-      "dp": "Research and Development Domain Sustainability Data",
+      "dp": "Research and Development Sustainability Data",
       "subject": "DP not of sufficient quality",
       "message": "Hi Laura, the data quality in this DP is very poor. Half of the power consumption metrics are missing from the latest API pulls, and the timestamps are highly inconsistent. We cannot use this for our reporting in its current state. Can you please check the pipelines?",
       "status": "Pending",
@@ -179,7 +179,7 @@
       "subject": "Re: Access to Sustainability Data for KPI Report",
       "message": "Hi Markus, your access request has been approved. You should now have full API access via the endpoint provided in the Data Shop. Let me know if you need anything else.",
       "status": "Sent",
-      "dp": "Research and Development Domain Sustainability Data"
+      "dp": "Research and Development Sustainability Data"
     },
     {
       "id": "req-002",
@@ -205,7 +205,7 @@
     }
   ],
   "metrics": {
-    "Research and Development Domain Sustainability Data": {
+    "Research and Development Sustainability Data": {
       "1": {
         "today": {
           "availability": 98,
@@ -975,7 +975,7 @@
     }
   },
   "ratings": {
-    "Research and Development Domain Sustainability Data": {
+    "Research and Development Sustainability Data": {
       "1": 1.5
     },
     "Screw Driver Stress Test": {
@@ -994,7 +994,7 @@
   "dataProducts": [
     {
       "id": "dp-rnd-sust-001",
-      "name": "Research and Development Domain Sustainability Data",
+      "name": "Research and Development Sustainability Data",
       "domain": "Research and Development",
       "owner": "Laura Schuiki",
       "description": "Provides sustainability-relevant data regarding the workflows and resource consumption in the Research and Development Domain.",
@@ -1009,7 +1009,7 @@
         {
           "versionNumber": "1",
           "metadata": {
-            "versionDescription": "Version 1.0 of the \"Research and Development Domain Sustainability Data\" Data Product.",
+            "versionDescription": "Version 1.0 of the \"Research and Development Sustainability Data\" Data Product.",
             "source": "Resource Documentation Database",
             "dataModel": "RnD_Stutainability_Data_Model.json",
             "estimatedEOL": "2028-12-31",
@@ -1321,7 +1321,7 @@
     {
       "id": "owner-001",
       "username": "Laura Schuiki",
-      "domain": "Research and Development Domain"
+      "domain": "Research and Development"
     },
     {
       "id": "owner-002",

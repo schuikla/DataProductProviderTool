@@ -168,7 +168,7 @@ export function DeploymentManager() {
                 let metricsToSave = generateEmptyMetrics();
                 let ratingToSave = 0;
 
-                if (activeDP.name === "Research and Development Domain Sustainability Data" && activeVersion.versionNumber === "2") {
+                if (activeDP.name === "Research and Development Sustainability Data" && activeVersion.versionNumber === "2") {
                     ratingToSave = 4.0;
                     metricsToSave = {
                         today: {
