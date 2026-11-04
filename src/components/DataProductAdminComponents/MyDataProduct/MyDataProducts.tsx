@@ -85,7 +85,6 @@ export function MyDataProducts({ onNavigateTab, onNavigateImplementationTab }: M
                                 <th className="px-6 py-3 font-semibold w-32">ID</th>
                                 <th className="px-6 py-3 font-semibold">Name</th>
                                 <th className="px-6 py-3 font-semibold">Owner</th>
-                                <th className="px-6 py-3 font-semibold text-center w-28">Details</th>
                                 <th className="px-6 py-3 font-semibold text-center whitespace-nowrap">Pending Requests</th>
                                 <th className="px-6 py-3 font-semibold text-center w-48">Rating</th>
                             </tr>
@@ -101,20 +100,20 @@ export function MyDataProducts({ onNavigateTab, onNavigateImplementationTab }: M
                                         <td className="px-6 py-4 font-mono text-xs text-slate-500">{dp.id}</td>
 
                                         {/* Name */}
-                                        <td className="px-6 py-4 font-medium text-slate-900">{dp.name}</td>
+                                        <td className="px-6 py-4">
+                                            <div className="flex items-center gap-4">
+                                                <span className="font-semibold text-slate-900 text-sm tracking-tight">{dp.name}</span>
+                                                <button
+                                                    onClick={() => setSelectedDp(dp)}
+                                                    className="px-3 py-1.5 rounded-md border text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-600 hover:text-white hover:border-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2"
+                                                >
+                                                    Info
+                                                </button>
+                                            </div>
+                                        </td>
 
                                         {/* Owner */}
                                         <td className="px-6 py-4 text-slate-600">{dp.owner}</td>
-
-                                        {/* Info Button */}
-                                        <td className="px-6 py-4 text-center">
-                                            <button
-                                                onClick={() => setSelectedDp(dp)}
-                                                className="text-purple-600 hover:text-purple-800 hover:underline text-sm font-medium transition-colors"
-                                            >
-                                                View details
-                                            </button>
-                                        </td>
 
                                         {/* Pending Requests */}
 
