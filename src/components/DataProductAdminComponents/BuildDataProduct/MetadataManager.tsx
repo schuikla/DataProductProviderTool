@@ -219,13 +219,11 @@ export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string 
     return (
         <div className="flex-1 overflow-y-auto">
 
-            <Banner>In this section, you assemble all the metadata needed for the data shop entry and data contract of your data product. Save your progress using the buttons at the bottom of each section.</Banner>
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 mb-6 shadow-sm">
-                <p className="text-slate-700 text-sm font-medium">
-                    Scroll down to the Version Metadata section to manage details that apply only to a specific release. You can select an existing version from the dropdown or create a new one. Please note: if your Data Product is already published, saving any changes—whether to the Global Details or a specific version—will require you to submit an update approval request in the Deployment tab before the changes go live in the Data Shop.
-                    Start by selecting an existing Data Product from the top dropdown, or click 'New Data Product' to create a blank one. In the Global Data Product Details section, you define the core identity of your product, including its name, domain, and team members.
-                </p>
-            </div>               
+            <Banner type="warning">In this section, you assemble all the metadata needed for the data shop entry and data contract of your data product. Save your progress using the buttons at the bottom of each section.</Banner>
+            <Banner>
+                Scroll down to the Version Metadata section to manage details that apply only to a specific release. You can select an existing version from the dropdown or create a new one. Please note: if your Data Product is already published, saving any changes—whether to the Global Details or a specific version—will require you to submit an update approval request in the Deployment tab before the changes go live in the Data Shop.
+                Start by selecting an existing Data Product from the top dropdown, or click 'New Data Product' to create a blank one. In the Global Data Product Details section, you define the core identity of your product, including its name, domain, and team members.
+            </Banner>
             <div className="flex items-center gap-4 mb-8">
                 <select
                     value={selectedDpId}

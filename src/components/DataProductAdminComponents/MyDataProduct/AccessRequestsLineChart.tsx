@@ -105,7 +105,7 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
             <div className="absolute top-4 right-4 group cursor-help">
                 <InfoIcon />
                 {infoText && (
-                    <div className="absolute bottom-full right-0 mb-2 w-48 p-2.5 bg-slate-900 text-white text-xs rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 text-center pointer-events-none">
+                    <div className="absolute bottom-full right-0 mb-2 w-56 p-3 bg-white text-slate-700 text-xs leading-relaxed rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-20 text-left pointer-events-none">
                         {infoText}
                     </div>
                 )}

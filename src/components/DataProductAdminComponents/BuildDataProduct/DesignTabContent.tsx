@@ -105,11 +105,10 @@ export function DesignTabContent() {
     }
 
     return (
-        <div className="flex flex-col gap-6 max-w-5xl">
+        <div className="flex flex-col gap-4 max-w-5xl">
             <Banner>
                 This phase is about defining all aspects of your data product in detail. This includes sources you will use, transformations you'll apply to the data, what access modes you'll provide to consumers, and more. This will act as a roadmap for your implementation phase.
             </Banner>
-
 
             <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
                 <p className="text-slate-700 text-sm font-medium">
@@ -123,7 +122,7 @@ export function DesignTabContent() {
                 </div>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                     <h3 className="text-base font-bold text-slate-900">Select Data Product to track design:</h3>
                     <p className="text-xs text-slate-500 mt-0.5">Your checklist and notes are saved individually per product.</p>
