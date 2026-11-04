@@ -1,8 +1,7 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend } from "recharts";
 import { InfoIcon } from "./InfoIcon";
 
-const SLATE_200 = '#e2e8f0';
-const COLORS = ['#059669', '#d97706', '#e11d48', SLATE_200];
+const COLORS = ['#059669', '#d97706', '#6366f1', '#94a3b8'];
 
 const CustomLegend = (props: any) => {
     const { payload } = props;
@@ -67,7 +66,7 @@ export function MetricPieChart({ data, title, infoText }: { data: { name: string
             <div className="absolute top-3 right-3 group cursor-help">
                 <InfoIcon />
                 {infoText && (
-                    <div className="absolute bottom-full right-0 mb-2 w-48 p-2.5 bg-slate-900 text-white text-xs rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 text-center pointer-events-none">
+                    <div className="absolute bottom-full right-0 mb-2 w-56 p-3 bg-white text-slate-700 text-xs leading-relaxed rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-20 text-left pointer-events-none">
                         {infoText}
                     </div>
                 )}
