@@ -4,6 +4,9 @@ import { DetailsModal } from "./DetailsModal";
 import { StarRating } from "../../StarRating";
 import { useAuth } from "../../../contexts/AuthContext";
 import { Banner } from "../../Banner";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChartColumn } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
 
 interface MyDataProductsProps {
     onNavigateTab: (tabName: string, selectedDpName?: string) => void;
@@ -83,7 +86,7 @@ export function MyDataProducts({ onNavigateTab, onNavigateImplementationTab }: M
                                 <th className="px-6 py-3 font-semibold">Name</th>
                                 <th className="px-6 py-3 font-semibold">Owner</th>
                                 <th className="px-6 py-3 font-semibold text-center w-28">Details</th>
-                                <th className="px-6 py-3 font-semibold text-center w-40">Pending Requests</th>
+                                <th className="px-6 py-3 font-semibold text-center whitespace-nowrap">Pending Requests</th>
                                 <th className="px-6 py-3 font-semibold text-center w-48">Rating</th>
                             </tr>
                         </thead>
@@ -106,11 +109,11 @@ export function MyDataProducts({ onNavigateTab, onNavigateImplementationTab }: M
                                         {/* Info Button */}
                                         <td className="px-6 py-4 text-center">
                                             <button
-                                                    onClick={() => setSelectedDp(dp)}
-                                                    className="text-purple-600 hover:text-purple-800 hover:underline text-sm font-medium transition-colors"
-                                                >
-                                                    View details
-                                                </button>
+                                                onClick={() => setSelectedDp(dp)}
+                                                className="text-purple-600 hover:text-purple-800 hover:underline text-sm font-medium transition-colors"
+                                            >
+                                                View details
+                                            </button>
                                         </td>
 
                                         {/* Pending Requests */}
@@ -126,12 +129,23 @@ export function MyDataProducts({ onNavigateTab, onNavigateImplementationTab }: M
                                                     {pendingCount}
                                                 </span>
 
-                                                <button
-                                                    onClick={() => onNavigateTab("received-requests", dp.name)}
-                                                    className="text-purple-600 hover:text-purple-800 hover:underline text-sm font-medium transition-colors"
-                                                >
-                                                    View requests
-                                                </button>
+                                                <div className="relative group">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => onNavigateTab("received-requests", dp.name)}
+                                                        aria-label="View requests"
+                                                        className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-500 hover:text-purple-700 hover:bg-purple-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors"
+                                                    >
+                                                        <FontAwesomeIcon icon={faEnvelope} className="w-4 h-4" />
+                                                    </button>
+
+                                                    <span
+                                                        role="tooltip"
+                                                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-lg ring-1 ring-slate-200/70 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-20 pointer-events-none"
+                                                    >
+                                                        View requests
+                                                    </span>
+                                                </div>
                                             </div>
                                         </td>
 
@@ -141,12 +155,22 @@ export function MyDataProducts({ onNavigateTab, onNavigateImplementationTab }: M
                                             <div className="flex items-center justify-center gap-3">
                                                 <StarRating rating={ratingValue} />
 
-                                                <button
-                                                    onClick={() => onNavigateTab("monitoring", dp.name)}
-                                                    className="text-purple-600 hover:text-purple-800 hover:underline text-sm font-medium transition-colors whitespace-nowrap"
-                                                >
-                                                    View Monitoring
-                                                </button>
+                                                <div className="relative group">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => onNavigateTab("monitoring", dp.name)}
+                                                        aria-label="View monitoring"
+                                                        className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-500 hover:text-purple-700 hover:bg-purple-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-colors"
+                                                    >
+                                                        <FontAwesomeIcon icon={faChartColumn} className="w-4 h-4" />
+                                                    </button>
+                                                    <span
+                                                        role="tooltip"
+                                                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-lg bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-lg ring-1 ring-slate-200/70 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-20 pointer-events-none"
+                                                    >
+                                                        View monitoring
+                                                    </span>
+                                                </div>
                                             </div>
                                         </td>
                                     </tr>
