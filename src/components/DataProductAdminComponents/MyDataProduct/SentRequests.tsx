@@ -61,7 +61,7 @@ export function SentRequests() {
     if (isLoading) return <div className="text-slate-500 p-4">Loading sent requests...</div>;
 
     return (
-        <div className="flex-1 flex flex-col gap-4 w-full h-full min-w-[600px]">
+        <div className="flex-1 flex flex-col gap-4 w-full h-full min-w-[600px] max-w-6xl">
             <Banner>
                 Here you can send general inquiries to other providers. All other request types have to be sent through the Data Shop. You can filter messages with the dropdown menu below.
             </Banner>

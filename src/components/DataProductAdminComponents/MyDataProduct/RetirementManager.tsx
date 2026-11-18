@@ -160,7 +160,7 @@ export function RetirementManager() {
     );
 
     return (
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto max-w-6xl">
             <Banner type="warning">
                 In this section, you can retire your data products or specific versions of them. Start by selecting the data product and version you want to retire. If you want to retire the complete data product select “all versions”. Before you can retire your data product you need to notify consumers and upstream providers.
             </Banner>

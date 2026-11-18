@@ -2,7 +2,7 @@ import { Banner } from "../../Banner";
 
 export function InventionTabContent() {
     return (
-        <div className="flex flex-col gap-8 max-w-5xl">
+        <div className="flex flex-col gap-8 max-w-6xl">
             <p className="text-slate-700 leading-relaxed text-lg font-normal">
                 Do you have data you would like to share with other people? This tool guides you through creating your very own data product.
             </p>

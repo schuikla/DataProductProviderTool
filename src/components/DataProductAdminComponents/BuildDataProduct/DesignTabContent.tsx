@@ -105,7 +105,7 @@ export function DesignTabContent() {
     }
 
     return (
-        <div className="flex flex-col gap-4 max-w-5xl">
+        <div className="flex flex-col gap-4 max-w-6xl">
             <Banner>
                 This phase is about defining all aspects of your data product in detail. This includes sources you will use, transformations you'll apply to the data, what access modes you'll provide to consumers, and more. This will act as a roadmap for your implementation phase.
             </Banner>

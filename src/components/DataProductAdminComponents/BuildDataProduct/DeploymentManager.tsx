@@ -293,7 +293,7 @@ export function DeploymentManager() {
     const canUpdate = isPublished && hasUnpublishedChanges && status === "Accepted";
 
     return (
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto max-w-6xl">
             <Banner>
                 In this section, you will finalise your data product by requesting permission to publish it from the Data Product Owner. Once you have received permission, you can initiate publication or update. Select an existing DP and the version you want to publish or update.
             </Banner>

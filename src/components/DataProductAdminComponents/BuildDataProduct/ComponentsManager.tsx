@@ -165,7 +165,7 @@ export function ComponentsManager() {
     const activeDP = database.find(dp => dp.id === selectedDpId);
 
     return (
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto max-w-6xl">
             <div className="flex items-start gap-8 mb-8 border-b border-slate-200 pb-6">
                 <div className="flex flex-col gap-4">
                     <Banner>

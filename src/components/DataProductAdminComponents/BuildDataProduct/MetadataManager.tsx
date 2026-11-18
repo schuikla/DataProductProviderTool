@@ -217,7 +217,7 @@ export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string 
     const activeDP = database.find(dp => dp.id === selectedDpId);
 
     return (
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto max-w-6xl">
 
             <Banner type="warning">In this section, you assemble all the metadata needed for the data shop entry and data contract of your data product. Save your progress using the buttons at the bottom of each section.</Banner>
             <Banner>

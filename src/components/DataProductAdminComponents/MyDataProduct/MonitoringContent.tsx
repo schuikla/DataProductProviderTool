@@ -159,7 +159,7 @@ export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab
     );
 
     return (
-        <div className="w-full h-full flex flex-col">
+        <div className="w-full h-full flex flex-col max-w-6xl">
             <div className="flex items-center gap-4">
                 <DropDownFilter
                     options={FILTER_OPTIONS}

@@ -101,7 +101,7 @@ export function ReceivedRequests({ initialDpFilter }: { initialDpFilter?: string
     }
 
     return (
-        <div className="flex-1 flex flex-col gap-4 w-full h-full min-w-[600px]">
+        <div className="flex-1 flex flex-col gap-4 w-full h-full min-w-[600px] max-w-6xl">
             <Banner>
                 Here, you receive messages from consumers and other providers. You can find a description of the different types of requests in the operations tab. Click on a received message to read and answer it. If it is an access request, update approval request, or publish approval request, you also have to specify whether you accept or reject the request. You can filter messages with the dropdown menu below.
             </Banner>

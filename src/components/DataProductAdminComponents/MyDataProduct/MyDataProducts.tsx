@@ -68,7 +68,7 @@ export function MyDataProducts({ onNavigateTab, onNavigateImplementationTab }: M
     };
 
     return (
-        <div className="flex-1 overflow-y-auto max-w-7xl mx-auto">
+        <div className="flex-1 overflow-y-auto max-w-6xl">
             <Banner type="info">
                 Overview of all your data products. Use the actions below to inspect details, review pending requests, or check performance metrics.
             </Banner>
