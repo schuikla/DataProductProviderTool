@@ -136,7 +136,7 @@ export function RetirementManager() {
                     body: JSON.stringify({ versions: updatedVersions })
                 });
 
-                if (!response.ok) throw new Error("Failed to deregister DP");
+                if (!response.ok) throw new Error("Failed to deregister Data Product");
 
                 showAlert(`${activeDP.name} (${scopeText}) has been retired successfully.`, "success");
 
@@ -145,7 +145,7 @@ export function RetirementManager() {
                 setDatabase(updatedDB);
 
             } catch (error) {
-                console.error("Error updating DP on JSON server:", error);
+                console.error("Error updating Data Product on JSON server:", error);
                 showAlert("An error occurred while trying to deregister the Data Product.", "error");
             }
         }
@@ -231,7 +231,7 @@ export function RetirementManager() {
                         onClick={handleDeregister}
                         className="bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-6 rounded-lg transition-colors shadow-sm"
                     >
-                        Deregister DP
+                        Deregister Data Product
                     </button>
                 </div>
             </div>

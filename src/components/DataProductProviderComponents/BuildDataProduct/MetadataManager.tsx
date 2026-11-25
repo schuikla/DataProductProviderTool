@@ -111,7 +111,7 @@ export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string 
             setDatabase([...database, savedDP]);
             setSelectedDpId(savedDP.id);
         } catch (error) {
-            console.error("Failed to create DP:", error);
+            console.error("Failed to create data product:", error);
         }
     };
 

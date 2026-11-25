@@ -62,7 +62,7 @@ export function OperationTabContent() {
                             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
                         </div>
                         <div>
-                            <h4 className="font-bold text-emerald-950 mb-1.5">New DP</h4>
+                            <h4 className="font-bold text-emerald-950 mb-1.5">New Data Product</h4>
                             <p className="text-sm text-emerald-900/80 leading-relaxed">
                                 Consumers might request that you develop a new data product. You need to consider their request and, depending on the details, deny their request or take additional action.
                             </p>

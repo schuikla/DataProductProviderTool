@@ -69,7 +69,7 @@ export function ArchiveManager() {
                     body: JSON.stringify({ versions: updatedVersions })
                 });
 
-                if (!response.ok) throw new Error("Failed to unretire DP");
+                if (!response.ok) throw new Error("Failed to unretire Data Product");
 
                 showAlert(`Version ${versionNum} unretired successfully!`, "success");
 
@@ -85,7 +85,7 @@ export function ArchiveManager() {
                 }
 
             } catch (error) {
-                console.error("Error unretiring DP:", error);
+                console.error("Error unretiring Data Product:", error);
                 showAlert("An error occurred while trying to unretire the Data Product.", "error");
             }
         }

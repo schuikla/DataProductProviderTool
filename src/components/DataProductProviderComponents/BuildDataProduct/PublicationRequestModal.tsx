@@ -23,7 +23,7 @@ export function PublicationRequestModal({ dpName, dpOwner, initialMessage, reque
                 
                 <div className="flex justify-between items-start p-6 border-b border-slate-100">
                     <div className="text-slate-600 text-sm space-y-1">
-                        <p><span className="font-bold text-slate-800">Subject:</span> {requestType} for {dpName || "Unnamed DP"}</p>
+                        <p><span className="font-bold text-slate-800">Subject:</span> {requestType} for {dpName || "Unnamed Data Product"}</p>
                         <p><span className="font-bold text-slate-800">Type:</span> {requestType}</p>
                         <p><span className="font-bold text-slate-800">Receiver:</span> {dpOwner || "Not assigned"}</p>
                         <p><span className="font-bold text-slate-800">Date:</span> {formattedDate}</p>

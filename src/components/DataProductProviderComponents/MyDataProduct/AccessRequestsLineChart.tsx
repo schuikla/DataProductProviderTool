@@ -44,7 +44,7 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
         };
 
         if (specificData && specificData[index]) {
-            dataPoint[specificName || "Specific DP"] = specificData[index].value;
+            dataPoint[specificName || "Specific Data Product"] = specificData[index].value;
         }
 
         return dataPoint;
@@ -92,7 +92,7 @@ export function AccessRequestsLineChart({ generalData, specificData, specificNam
                         {isComparing && (
                             <Line
                                 type="monotone"
-                                dataKey={specificName || "Specific DP"}
+                                dataKey={specificName || "Specific Data Product"}
                                 stroke="#7e22ce"
                                 strokeWidth={3}
                                 dot={false}

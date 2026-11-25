@@ -51,7 +51,7 @@ export function SentRequestModal({
                                     type="text"
                                     value={request.receiver}
                                     onChange={(e) => setRequest({ ...request, receiver: e.target.value })}
-                                    placeholder="Receiver name or DP"
+                                    placeholder="Receiver name or Data Product"
                                     className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all shadow-sm"
                                 />
                             ) : (

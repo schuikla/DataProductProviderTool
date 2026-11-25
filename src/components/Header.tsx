@@ -23,7 +23,7 @@ export function Header() {
         return (
             <header className="px-6 py-4 border-b border-gray-200 bg-white">
                 <h1 className="text-xl font-bold text-purple-700 tracking-wide">
-                    DP Management Platform
+                    Data Product Management Platform
                 </h1>
             </header>
         );
@@ -41,7 +41,7 @@ export function Header() {
                         : 'text-gray-500 hover:text-purple-600'
                         }`}
                 >
-                    DP Management Platform
+                    Data Product Management Platform
                 </Link>
 
                 {pathSegments.map((segment, index) => {

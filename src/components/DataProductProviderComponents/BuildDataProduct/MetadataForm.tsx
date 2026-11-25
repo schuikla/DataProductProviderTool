@@ -80,7 +80,7 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <FormField label="ID" value={data.id} onChange={(v) => handleChange('id', v)} info="Unique identifier of your data product, generated automatically." disabled />
                     <FormField label="Name" value={data.name} onChange={(v) => handleChange('name', v)} info="Name of your data product. It is used by consumers, so it should be descriptive." />
-                    <FormField label="DP Owner" value={data.owner} onChange={(v) => handleOwnerChange(v)} info="The person responsible for your data product." />
+                    <FormField label="Data Product Owner" value={data.owner} onChange={(v) => handleOwnerChange(v)} info="The person responsible for your data product." />
                     <FormField label="Domain" value={data.domain} onChange={(v) => handleChange('domain', v)} info="Domain your data product belongs to, generated automatically based on the data product's owner domain." disabled />
                 </div>
 
