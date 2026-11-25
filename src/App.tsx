@@ -3,7 +3,7 @@ import { Header } from './components/Header';
 import { ServicesMenu } from './pages/ServicesMenu';
 import { Login } from './pages/Login';
 import { DataMarketMenu } from "./pages/DataMarketMenu";
-import { DataProductAdminTool } from './pages/DataProductAdminTool';
+import { DataProductProviderTool } from './pages/DataProductProviderTool';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { AlertProvider } from './contexts/AlertProvider';
 
@@ -22,7 +22,7 @@ export default function App() {
                 <Route element={<ProtectedRoute />}>
                   <Route path="/services" element={<ServicesMenu />} />
                   <Route path="/services/data-marketplace" element={<DataMarketMenu />} />
-                  <Route path="/services/data-marketplace/DP-admin" element={<DataProductAdminTool />} />
+                  <Route path="/services/data-marketplace/data-product-provider-tool" element={<DataProductProviderTool />} />
 
                   <Route path="*" element={<Navigate to="/services" replace />} />
                 </Route>

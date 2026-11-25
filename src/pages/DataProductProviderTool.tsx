@@ -1,28 +1,28 @@
 import { useState } from 'react';
 import { SideTabMenuContainer } from '../components/SideTabMenuContainer';
-import { OperationTabContent } from '../components/DataProductAdminComponents/MyDataProduct/OperationTabContent';
+import { OperationTabContent } from '../components/DataProductProviderComponents/MyDataProduct/OperationTabContent';
 import type { SideTabType } from '../types/SideTabType';
-import { ReceivedRequests } from '../components/DataProductAdminComponents/MyDataProduct/ReceivedRequests';
-import { SentRequests } from '../components/DataProductAdminComponents/MyDataProduct/SentRequests';
-import { MetadataManager } from '../components/DataProductAdminComponents/BuildDataProduct/MetadataManager';
-import { ComponentsManager } from '../components/DataProductAdminComponents/BuildDataProduct/ComponentsManager';
-import { DeploymentManager } from '../components/DataProductAdminComponents/BuildDataProduct/DeploymentManager';
-import { RetirementManager } from '../components/DataProductAdminComponents/MyDataProduct/RetirementManager';
-import { ArchiveManager } from '../components/DataProductAdminComponents/MyDataProduct/ArchiveManager';
-import { InventionTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/InventionTabContent';
-import { DesignTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/DesignTabContent';
-import { ImplementationTabContent } from '../components/DataProductAdminComponents/BuildDataProduct/ImplementationTabContent';
-import { MaintenanceTabContent } from '../components/DataProductAdminComponents/MyDataProduct/MaintenanceTabContent';
-import { RetirementTabContent } from '../components/DataProductAdminComponents/MyDataProduct/RetirementTabContent';
-import { MyDataProducts } from '../components/DataProductAdminComponents/MyDataProduct/MyDataProducts';
-import { MonitoringContent } from '../components/DataProductAdminComponents/MyDataProduct/MonitoringContent';
+import { ReceivedRequests } from '../components/DataProductProviderComponents/MyDataProduct/ReceivedRequests';
+import { SentRequests } from '../components/DataProductProviderComponents/MyDataProduct/SentRequests';
+import { MetadataManager } from '../components/DataProductProviderComponents/BuildDataProduct/MetadataManager';
+import { ComponentsManager } from '../components/DataProductProviderComponents/BuildDataProduct/ComponentsManager';
+import { DeploymentManager } from '../components/DataProductProviderComponents/BuildDataProduct/DeploymentManager';
+import { RetirementManager } from '../components/DataProductProviderComponents/MyDataProduct/RetirementManager';
+import { ArchiveManager } from '../components/DataProductProviderComponents/MyDataProduct/ArchiveManager';
+import { InventionTabContent } from '../components/DataProductProviderComponents/BuildDataProduct/InventionTabContent';
+import { DesignTabContent } from '../components/DataProductProviderComponents/BuildDataProduct/DesignTabContent';
+import { ImplementationTabContent } from '../components/DataProductProviderComponents/BuildDataProduct/ImplementationTabContent';
+import { MaintenanceTabContent } from '../components/DataProductProviderComponents/MyDataProduct/MaintenanceTabContent';
+import { RetirementTabContent } from '../components/DataProductProviderComponents/MyDataProduct/RetirementTabContent';
+import { MyDataProducts } from '../components/DataProductProviderComponents/MyDataProduct/MyDataProducts';
+import { MonitoringContent } from '../components/DataProductProviderComponents/MyDataProduct/MonitoringContent';
 
 const MAIN_TABS = [
     { id: 'my-data-products', label: 'My Data Products' },
     { id: 'build-your-data-product', label: 'Build Your Own Data Product' },
 ];
 
-export function DataProductAdminTool() {
+export function DataProductProviderTool() {
     const [activeMainTab, setActiveMainTab] = useState(MAIN_TABS[0].id);
     
     const [activeMainTabId, setActiveMainTabId] = useState('operation');

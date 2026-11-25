@@ -3,10 +3,10 @@ import { ButtonMenu } from "../components/ButtonMenu";
 
 export const AVAILABLE_SERVICES: MenuOptionType[] = [
     {
-        id: 'data-product-admin-tool',
-        title: 'Data Product Admin Tool',
+        id: 'data-product-provider-tool',
+        title: 'Data Product Provider Tool',
         description: 'Manage your data products.',
-        to: '/services/data-marketplace/DP-admin',
+        to: '/services/data-marketplace/data-product-provider-tool',
     },
     {
         id: 'data-shop',
