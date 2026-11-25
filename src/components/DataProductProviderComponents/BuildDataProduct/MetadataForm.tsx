@@ -133,7 +133,7 @@ export function GlobalMetadataForm({ data, onChange, onSave }: {
                                         newContacts[index].role = e.target.value;
                                         handleChange('contacts', newContacts);
                                     }}
-                                    className="bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-sm text-slate-800 focus:border-purple-600 focus:ring-1 focus:ring-purple-600 outline-none shadow-sm"
+                                    className="bg-white truncate pr-8 border border-slate-300 rounded-xl px-3.5 py-2 text-sm text-slate-800 focus:border-purple-600 focus:ring-1 focus:ring-purple-600 outline-none shadow-sm"
                                 >
                                     <option value="" disabled>Select a role...</option>
                                     {ROLES.map(role => <option key={role} value={role}>{role}</option>)}

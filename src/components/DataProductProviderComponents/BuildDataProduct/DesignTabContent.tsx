@@ -130,7 +130,7 @@ export function DesignTabContent() {
                 <select
                     value={selectedDpId}
                     onChange={(e) => setSelectedDpId(e.target.value)}
-                    className="w-64 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm outline-none transition-all hover:border-slate-400 focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                    className="w-64 truncate pr-8 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm outline-none transition-all hover:border-slate-400 focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
                 >
                     {database.map(dp => (
                         <option key={dp.id} value={dp.id}>

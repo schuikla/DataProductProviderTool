@@ -174,7 +174,7 @@ export function RetirementManager() {
                                 setSelectedDpId(e.target.value);
                                 setSelectedVersionNum("all");
                             }}
-                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
+                            className="bg-white truncate pr-8 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                         >
                             {publishedDPs.map(dp => <option key={dp.id} value={dp.id}>{dp.name || dp.id}</option>)}
                         </select>
@@ -183,7 +183,7 @@ export function RetirementManager() {
                         <select
                             value={selectedVersionNum}
                             onChange={(e) => setSelectedVersionNum(e.target.value)}
-                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
+                            className="bg-white truncate pr-8 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                         >
                             <option value="all">All versions</option>
                             {publishedVersions.map(v => (

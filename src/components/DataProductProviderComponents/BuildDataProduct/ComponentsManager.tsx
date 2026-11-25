@@ -175,7 +175,7 @@ export function ComponentsManager() {
                         <select
                             value={selectedDpId}
                             onChange={(e) => setSelectedDpId(e.target.value)}
-                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
+                            className="bg-white truncate pr-8 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                         >
                             {database
                                 .filter(dp => dp.versions.some(v => v.deployment.requestStatus !== 'Discontinuated'))
@@ -192,7 +192,7 @@ export function ComponentsManager() {
                         <select
                             value={selectedVersionNum}
                             onChange={(e) => setSelectedVersionNum(e.target.value)}
-                            className="bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
+                            className="bg-white truncate pr-8 border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3.5 py-2 shadow-sm outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 w-64 transition-all"
                         >
                             {activeDP?.versions
                                 .filter(v => v.deployment.requestStatus !== 'Discontinuated')

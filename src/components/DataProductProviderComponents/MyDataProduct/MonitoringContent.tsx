@@ -172,7 +172,7 @@ export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab
                         <select
                             value={versionFilter}
                             onChange={(e) => setVersionFilter(e.target.value)}
-                            className="w-full bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-2 shadow-sm focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all"
+                            className="w-full truncate pr-8 bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-2 shadow-sm focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all"
                         >
                             {versionOptions.map((option) => (
                                 <option key={option} value={option}>
@@ -213,7 +213,7 @@ export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab
                     <select
                         value={metricTimeFilter}
                         onChange={(e) => setMetricTimeFilter(e.target.value as Period)}
-                        className="w-full bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-1.5 shadow-sm focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all"
+                        className="w-full truncate pr-8 bg-white border border-slate-300 text-slate-800 text-sm font-medium rounded-lg px-3 py-1.5 shadow-sm focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600 transition-all"
                     >
                         <option value="today">Today</option>
                         <option value="week">Week</option>
