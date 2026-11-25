@@ -164,7 +164,7 @@ export function DetailsModal({ dp, onClose, isArchived, onUnretire, onNavigateTa
                                         </div>
                                         
                                         <div>
-                                            <span className="block text-[10px] uppercase font-bold text-slate-500 mb-2">Access Modes Files</span>
+                                            <span className="block text-[10px] uppercase font-bold text-slate-500 mb-2">Output Ports Files</span>
                                             {activeVersionData.implementation.accessModesFile?.length > 0 ? (
                                                 <ul className="flex flex-wrap gap-2 text-slate-700">
                                                     {activeVersionData.implementation.accessModesFile.map(f => (

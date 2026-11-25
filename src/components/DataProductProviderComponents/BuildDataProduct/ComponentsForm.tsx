@@ -90,7 +90,7 @@ export function ComponentsForm({ data, onChange, onSave, currentUsername }: Comp
             />
 
             <FileUploadBlock
-                title="Implement access modes"
+                title="Implement output ports"
                 description="Once you have your desired data output, you can implement the output ports that each provide a specific access mode to your consumers. You can use the tools and infrastructure of your choice. You can choose to upload relevant artifacts below. Uploaded artifacts can be taken into consideration during the approval process and are used to document your data product to inform consumers about its inner workings."
                 fileNames={data.accessModesFile || []}
                 onChange={(names) => handleChange('accessModesFile', names)}

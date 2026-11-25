@@ -240,7 +240,7 @@ export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab
                         <MetricCard title="Data Completeness" percentage={metricsToDisplay.completeness} infoText="Shows the quality of your data based on the proportion of records without missing or null fields." />
                     )}
                     {metricsToDisplay.consumptionMode !== undefined && (
-                        <MetricPieChart title="Consumption Mode" data={metricsToDisplay.consumptionMode} infoText="Shows how your data product is being consumed across the available access methods." />
+                        <MetricPieChart title="Output Ports Usage" data={metricsToDisplay.consumptionMode} infoText="Shows how your data product is being consumed across the available access methods." />
                     )}
                 </div>
             </div>

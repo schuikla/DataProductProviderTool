@@ -1011,7 +1011,7 @@
           "metadata": {
             "versionDescription": "Version 1.0 of the \"Research and Development Sustainability Data\" Data Product.",
             "source": "Resource Documentation Database",
-            "dataModel": "RnD_Stutainability_Data_Model.json",
+            "dataModel": "RnD_Sustainability_Data_Model.json",
             "estimatedEOL": "2028-12-31",
             "slas": [
               {
