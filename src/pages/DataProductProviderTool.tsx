@@ -18,7 +18,7 @@ import { MyDataProducts } from '../components/DataProductProviderComponents/MyDa
 import { MonitoringContent } from '../components/DataProductProviderComponents/MyDataProduct/MonitoringContent';
 
 const MAIN_TABS = [
-    { id: 'my-data-products', label: 'My Data Products' },
+    { id: 'manage-my-data-products', label: 'Manage My Data Products' },
     { id: 'build-your-data-product', label: 'Build Your Own Data Product' },
 ];
 
@@ -81,7 +81,7 @@ export function DataProductProviderTool() {
         },
     ];
 
-    const activeSubTabs = activeMainTab === 'my-data-products' ? SIDE_TABS_MY_DP : SIDE_TABS_BUILD_DP;
+    const activeSubTabs = activeMainTab === 'manage-my-data-products' ? SIDE_TABS_MY_DP : SIDE_TABS_BUILD_DP;
 
     return (
         <div className="flex-1 p-8 bg-slate-50 text-slate-900 min-h-screen">
@@ -96,7 +96,7 @@ export function DataProductProviderTool() {
                                 key={tab.id}
                                 onClick={() => {
                                     setActiveMainTab(tab.id);
-                                    if (tab.id === 'my-data-products') {
+                                    if (tab.id === 'manage-my-data-products') {
                                         setActiveMainTabId('operation');
                                         setActiveSubTabId(null);
                                         setSelectedDpFilter(undefined);
