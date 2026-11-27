@@ -25,8 +25,8 @@ Follow these steps to build and launch the platform locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd data-product-management-platform
+git clone https://github.com/schuikla/DataProductProviderTool.git
+cd DataProductProviderTool
 ```
 
 ### 2. Build and Start the Containers
