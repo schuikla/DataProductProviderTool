@@ -16,6 +16,7 @@ export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string 
     const [database, setDatabase] = useState<DataProduct[]>([]);
     const [selectedDpId, setSelectedDpId] = useState<string>("");
     const [selectedVersionNum, setSelectedVersionNum] = useState<string>("");
+    const [isPublished, setIsPublished] = useState<boolean>(false);
 
     const [draftGlobal, setDraftGlobal] = useState<Omit<DataProduct, 'versions'> | null>(null);
     const [draftVersion, setDraftVersion] = useState<DataProductVersion['metadata'] | null>(null);
@@ -84,6 +85,7 @@ export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string 
             const { versions, ...globalData } = activeDP;
             setDraftGlobal(JSON.parse(JSON.stringify(globalData)));
             setDraftVersion(JSON.parse(JSON.stringify(activeVersion.metadata)));
+            setIsPublished(activeDP?.versions.some(v => v.deployment?.isPublished) ?? false);
 
             sessionStorage.setItem(LAST_SELECTED_DP, activeDP.id);
             sessionStorage.setItem(LAST_SELECTED_VER, activeVersion.versionNumber);
@@ -266,6 +268,7 @@ export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string 
                 <div className="mb-12">
                     <GlobalMetadataForm
                         data={draftGlobal}
+                        isPublished={isPublished}
                         onChange={setDraftGlobal}
                         onSave={handleSaveGlobal}
                     />

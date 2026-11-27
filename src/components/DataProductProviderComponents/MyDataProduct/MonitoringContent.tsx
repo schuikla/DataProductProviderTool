@@ -148,8 +148,13 @@ export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab
             metricsToDisplay = calculateAverageMetrics(versionsFlat, metricTimeFilter);
             ratingToDisplay = calculateAverageRating(ratingsFlat);
         } else {
-            metricsToDisplay = dpMetrics[versionFilter][metricTimeFilter];
-            ratingToDisplay = dpRatings[versionFilter];
+            metricsToDisplay = dpMetrics?.[versionFilter]?.[metricTimeFilter] ?? {
+                availability: 0,
+                completeness: 0,
+                accessRequests: [],
+                consumptionMode: []
+            };
+            ratingToDisplay = dpRatings?.[versionFilter] ?? NaN;
         }
     }
 
@@ -224,11 +229,11 @@ export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab
             </div>
 
             <div className="flex flex-col gap-4">
-                {metricsToDisplay.accessRequests !== undefined && (
+                {metricsToDisplay.accessRequests && metricsToDisplay.accessRequests.length > 0 && (
                     <AccessRequestsLineChart
                         generalData={absoluteGeneralMetrics.accessRequests}
                         specificData={filter === 'All published Data Products' ? undefined : metricsToDisplay.accessRequests}
-                        specificName={filter === 'All published Data Products' ? undefined : `${filter} ${versionFilter !== "All versions" ? `v\${versionFilter}` : ""}`}
+                        specificName={filter === 'All published Data Products' ? undefined : `${filter} ${versionFilter !== "All versions" ? `v${versionFilter}` : ""}`}
                         infoText="Shows the number of times consumers successfully accessed your data over the selected period."
                     />
                 )}
@@ -258,7 +263,8 @@ export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab
 }
 
 function calculateAverageMetrics(metricsArray: DataProductMetrics[], period: Period): Metric {
-    const total = metricsArray.length;
+    const validMetrics = metricsArray.filter(Boolean);
+    const total = validMetrics.length;
 
     if (total === 0) {
         return {
@@ -269,36 +275,44 @@ function calculateAverageMetrics(metricsArray: DataProductMetrics[], period: Per
         };
     }
 
-    const values = metricsArray.map(m => m[period]);
+    const values = validMetrics.map(m => m[period]).filter(Boolean);
+    if (values.length === 0) {
+        return {
+            availability: 0,
+            completeness: 0,
+            accessRequests: [],
+            consumptionMode: []
+        };
+    }
 
     const allConsumptionModes = Array.from(
-        new Set(values.flatMap((item) => item.consumptionMode.map((mode) => mode.name)))
+        new Set(values.flatMap((item) => (item.consumptionMode || []).map((mode) => mode.name)))
     );
 
+    const baseAccessRequests = values[0]?.accessRequests || [];
+
     return {
-        availability: values.reduce((acc, item) => acc + item.availability, 0) / total,
-        completeness: values.reduce((acc, item) => acc + item.completeness, 0) / total,
-        accessRequests: values[0].accessRequests.map((_, index) => {
-            const label = values[0].accessRequests[index].label;
+        availability: values.reduce((acc, item) => acc + (item.availability || 0), 0) / values.length,
+        completeness: values.reduce((acc, item) => acc + (item.completeness || 0), 0) / values.length,
+        accessRequests: baseAccessRequests.map((req, index) => {
             const sumOfSuccessful = values.reduce(
-                (acc, item) => acc + (item.accessRequests[index]?.value || 0),
+                (acc, item) => acc + (item.accessRequests?.[index]?.value || 0),
                 0
             );
             return {
-                label,
+                label: req.label,
                 value: sumOfSuccessful
             };
         }),
-
         consumptionMode: allConsumptionModes.map((modeName) => {
             const sum = values.reduce((acc, item) => {
-                const mode = item.consumptionMode.find((m) => m.name === modeName);
+                const mode = item.consumptionMode?.find((m) => m.name === modeName);
                 return acc + (mode?.value || 0);
             }, 0);
 
             return {
                 name: modeName,
-                value: sum / total
+                value: sum / values.length
             };
         })
     };
