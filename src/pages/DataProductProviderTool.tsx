@@ -24,7 +24,7 @@ const MAIN_TABS = [
 
 export function DataProductProviderTool() {
     const [activeMainTab, setActiveMainTab] = useState(MAIN_TABS[0].id);
-    
+
     const [activeMainTabId, setActiveMainTabId] = useState('operation');
     const [activeSubTabId, setActiveSubTabId] = useState<string | null>(null);
     const [selectedDpFilter, setSelectedDpFilter] = useState<string | undefined>(undefined);
@@ -35,7 +35,7 @@ export function DataProductProviderTool() {
         setSelectedDpFilter(selectedDpName);
     };
 
-   const handleImplementationNavigateTab = (tabName: string, selectedDpName?: string) => {
+    const handleImplementationNavigateTab = (tabName: string, selectedDpName?: string) => {
         setActiveMainTab('build-your-data-product');   
         setActiveMainTabId('implementation');
         setActiveSubTabId(tabName);
@@ -96,10 +96,13 @@ export function DataProductProviderTool() {
                                 key={tab.id}
                                 onClick={() => {
                                     setActiveMainTab(tab.id);
+                                    setSelectedDpFilter(undefined);
+                                    setActiveSubTabId(null);
+
                                     if (tab.id === 'manage-my-data-products') {
                                         setActiveMainTabId('operation');
-                                        setActiveSubTabId(null);
-                                        setSelectedDpFilter(undefined);
+                                    } else if (tab.id === 'build-your-data-product') {
+                                        setActiveMainTabId('invention');
                                     }
                                 }}
                                 className={`px-6 py-2.5 text-sm font-semibold rounded-t-xl transition-all border border-b-0 ${isActive
