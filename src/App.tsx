@@ -24,7 +24,8 @@ export default function App() {
                   <Route path="/services/data-marketplace" element={<DataMarketMenu />} />
                   <Route path="/services/data-marketplace/data-product-provider-tool" element={<DataProductProviderTool />} />
 
-                  <Route path="*" element={<Navigate to="/services" replace />} />
+                  <Route path="/" element={<Navigate to="/services/data-marketplace/data-product-provider-tool" replace />} />
+                  <Route path="*" element={<Navigate to="/services/data-marketplace/data-product-provider-tool" replace />} />
                 </Route>
               </Routes>
             </main>

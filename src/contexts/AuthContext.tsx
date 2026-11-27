@@ -18,8 +18,15 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const STORAGE_TOKEN = '@dp-management-platform:auth_token';
 const STORAGE_USER = '@dp-management-platform:user';
 
+const DEFAULT_DEMO_USER = {
+  username: "Jane Doe",
+};
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);  
+  const [user, setUser] = useState<User | null>(() => {
+    const savedUser = sessionStorage.getItem("@dp-management-platform:user");
+    return savedUser ? JSON.parse(savedUser) : DEFAULT_DEMO_USER;
+  }); 
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -34,21 +41,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (user: string, pass: string): Promise<boolean> => {
-    if (user === 'admin' && pass === '123456') {
-      const mockToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjMiLCJpYXQiOjE1MTYyMzkwMjJ9.mocksignature"; 
-      
-      const mockUser: User = { 
-        username: 'admin',
-        roles: ['Data Owner', 'Developer'],
-        domain: 'Test Domain'
-      };
-
-      localStorage.setItem(STORAGE_USER, JSON.stringify(mockUser));
-      localStorage.setItem(STORAGE_TOKEN, mockToken);
-      
-      setUser(mockUser);
-      return true;
-    }
     if (user === 'Jane Doe' && pass === '123456') {
       const mockToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjMiLCJpYXQiOjE1MTYyMzkwMjJ9.mocksignature";
       const mockUser: User = { 

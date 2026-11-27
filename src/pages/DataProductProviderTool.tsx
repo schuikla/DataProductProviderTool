@@ -26,7 +26,7 @@ export function DataProductProviderTool() {
     const [activeMainTab, setActiveMainTab] = useState(MAIN_TABS[0].id);
 
     const [activeMainTabId, setActiveMainTabId] = useState('operation');
-    const [activeSubTabId, setActiveSubTabId] = useState<string | null>(null);
+    const [activeSubTabId, setActiveSubTabId] = useState<string | null>('my-data-products');
     const [selectedDpFilter, setSelectedDpFilter] = useState<string | undefined>(undefined);
 
     const handleOperationNavigateTab = (tabName: string, selectedDpName?: string) => {

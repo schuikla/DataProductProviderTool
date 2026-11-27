@@ -5,7 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 export function Header() {
     const location = useLocation();
     const pathSegments = location.pathname.split('/').filter(Boolean);
-    const { user, logout } = useAuth();
+    const { user } = useAuth();
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
 
@@ -106,13 +106,6 @@ export function Header() {
                                     </div>
                                 )}
                             </div>
-                            
-                            <button 
-                                onClick={logout}
-                                className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors mt-1"
-                            >
-                                Logout
-                            </button>
                         </div>
                     )}
                 </div>
