@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# Data Product Provider Tool
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive prototype of the Data Product Provider Tool, supporting data product providers in designing, deploying, monitoring, and managing their data products. 
 
-Currently, two official plugins are available:
+This repository contains the complete software artifact, containerized using Docker and Docker Compose for seamless evaluation and replication.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Architecture Overview
 
-## React Compiler
+The system consists of two decoupled services orchestrated via Docker Compose:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** A Single Page Application (SPA) built with React, TypeScript, Vite, Tailwind CSS, and Recharts, served via Nginx.
+- **API Backend:** A lightweight mock backend powered by `json-server` and initialized with realistic domain data from `db.json`.
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+To run this artifact, ensure your system has the following installed:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Docker** (Engine 20.10+)
+- **Docker Compose** (v2+)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Quick Start Guide
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Follow these steps to build and launch the platform locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd data-product-management-platform
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Build and Start the Containers
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Run the following command from the project root directory:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+docker compose up -d --build
+```
+
+### 3. Access the Application
+
+Once the containers are running, access the application using the following URLs:
+
+- **Frontend UI:** [http://localhost:8081](http://localhost:8081)
+- **Mock API (Data Products):** [http://localhost:3000/dataProducts](http://localhost:3000/dataProducts)
+
+## Stopping and Cleaning Up
+
+### Stop the Containers
+
+To stop the running containers:
+
+```bash
+docker compose down
+```
+
+### Reset All Data
+
+To remove the containers and associated volumes, restoring the initial mock state on the next startup:
+
+```bash
+docker compose down -v
+```
+
+**Note:** This command removes Docker volumes associated with the Compose project. Make sure you do not have any data you want to preserve.
+
+## Project Structure
+
+```text
+data-product-management-platform/
+├── src/                  # Frontend source code (React + TypeScript)
+├── public/               # Static assets
+├── db.json               # Initial mock database
+├── Dockerfile            # Frontend Docker image
+├── Dockerfile.api        # Mock API Docker image
+├── docker-compose.yml    # Service orchestration
+├── nginx.conf            # Nginx configuration
+├── package.json          # Frontend dependencies and scripts
+├── vite.config.ts        # Vite configuration
+└── README.md             # Project documentation
 ```
