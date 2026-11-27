@@ -11,7 +11,7 @@ export function MaintenanceTabContent() {
             <div className="mt-4 w-full max-w-2xl mx-auto flex items-center justify-center p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
                 <img
                     className="w-full h-auto object-contain"
-                    src="/Maintenance.png"
+                    src="/Maintenance.svg"
                     alt="Maintenance"
                 />
             </div>
