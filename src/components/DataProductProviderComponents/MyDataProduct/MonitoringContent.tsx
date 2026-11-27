@@ -11,7 +11,7 @@ import { MetricCard } from "../../MetricCard";
 import { MetricPieChart } from "../../MetricPieChart";
 import { DetailsModal } from "./DetailsModal";
 
-export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab }: { initialDpFilter?: string | null; onNavigateImplementationTab: (tabName: string, selectedDpName?: string) => void }) {    
+export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab }: { initialDpFilter?: string | null; onNavigateImplementationTab: (tabName: string, selectedDpName?: string) => void }) {
     const { user } = useAuth();
     const [filter, setFilter] = useState(initialDpFilter || "All published Data Products");
     const [versionFilter, setVersionFilter] = useState("All versions");
@@ -159,7 +159,7 @@ export function MonitoringContent({ initialDpFilter, onNavigateImplementationTab
     );
 
     return (
-        <div className="w-full h-full flex flex-col max-w-6xl">
+        <div className="w-full flex flex-col max-w-6xl pb-6">
             <div className="flex items-center gap-4">
                 <DropDownFilter
                     options={FILTER_OPTIONS}
@@ -286,7 +286,7 @@ function calculateAverageMetrics(metricsArray: DataProductMetrics[], period: Per
             );
             return {
                 label,
-                value: sumOfSuccessful 
+                value: sumOfSuccessful
             };
         }),
 
