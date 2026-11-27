@@ -162,11 +162,21 @@ export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string 
         const dpToUpdate = database.find(dp => dp.id === selectedDpId);
         if (!dpToUpdate) return;
 
-        const updatedVersions = dpToUpdate.versions.map(v =>
-            v.versionNumber === selectedVersionNum
-                ? { ...v, deployment: { ...v.deployment, hasUnpublishedChanges: true } }
-                : v
-        );
+        const updatedVersions = dpToUpdate.versions.map(v => {
+            if (v.versionNumber !== selectedVersionNum) return v;
+
+            return {
+                ...v,
+                deployment: {
+                    ...v.deployment,
+                    hasUnpublishedChanges: true,
+                    ...(v.deployment.isPublished ? {
+                        requestStatus: "Not created",
+                        requestMessage: ""
+                    } : {})
+                }
+            };
+        });
 
         const updatedDP = { ...draftGlobal, versions: updatedVersions };
 
@@ -190,11 +200,22 @@ export function MetadataManager({ initialDpFilter }: { initialDpFilter?: string 
         const dpToUpdate = database.find(dp => dp.id === selectedDpId);
         if (!dpToUpdate) return;
 
-        const updatedVersions = dpToUpdate.versions.map(v =>
-            v.versionNumber === selectedVersionNum
-                ? { ...v, metadata: draftVersion, deployment: { ...v.deployment, hasUnpublishedChanges: true } }
-                : v
-        );
+        const updatedVersions = dpToUpdate.versions.map(v => {
+            if (v.versionNumber !== selectedVersionNum) return v;
+
+            return {
+                ...v,
+                metadata: draftVersion,
+                deployment: {
+                    ...v.deployment,
+                    hasUnpublishedChanges: true,
+                    ...(v.deployment.isPublished ? {
+                        requestStatus: "Not created",
+                        requestMessage: ""
+                    } : {})
+                }
+            };
+        });
         const updatedDP = { ...dpToUpdate, versions: updatedVersions };
 
         try {

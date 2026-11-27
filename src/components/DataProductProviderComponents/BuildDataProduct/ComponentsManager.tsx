@@ -139,9 +139,22 @@ export function ComponentsManager() {
         const dpToUpdate = database.find(dp => dp.id === selectedDpId);
         if (!dpToUpdate) return;
 
-        const updatedVersions = dpToUpdate.versions.map(v =>
-            v.versionNumber === selectedVersionNum ? { ...v, implementation: draftImplementation } : v
-        );
+        const updatedVersions = dpToUpdate.versions.map(v => {
+            if (v.versionNumber !== selectedVersionNum) return v;
+
+            return {
+                ...v,
+                implementation: draftImplementation,
+                deployment: {
+                    ...v.deployment,
+                    hasUnpublishedChanges: true,
+                    ...(v.deployment.isPublished ? {
+                        requestStatus: "Not created",
+                        requestMessage: ""
+                    } : {})
+                }
+            };
+        });
         const updatedDP = { ...dpToUpdate, versions: updatedVersions };
 
         try {
