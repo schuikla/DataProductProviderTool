@@ -66,7 +66,7 @@ export function RetirementManager() {
     }, [database, selectedDpId, publishedDPs]);
 
     const getReceivers = () => {
-        if (modalTarget === "consumers") return "Leonard Labes, Jan Schneider";
+        if (modalTarget === "consumers") return "Max Mustermann, Jean Dupont";
         if (modalTarget === "providers") {
             const versionToCheck = selectedVersionNum === "all"
                 ? publishedVersions[0]
